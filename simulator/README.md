@@ -4,7 +4,7 @@ Tools to exercise the Halo Jarvis bridge without glasses. Stdlib only.
 
 | Tool | Purpose |
 |---|---|
-| `halo_sim.py` | One ask (text or image file) to the gateway; prints the JSON answer. |
+| `halo_sim.py` | One ask (text/image) or a Jarvis/REA scenario pack; prints JSON. |
 | `mock_unsloth.py` | Tiny OpenAI-compatible mock model server for gateway integration tests. |
 | `stress.py` | Stress/latency harness: sequential, burst, soak, mixed text/vision, streaming TTFT. |
 
@@ -42,6 +42,28 @@ HALO_BRIDGE_TOKEN=... python3 simulator/stress.py \
   --max-rps 1 --real-model-ack \
   --budget-ttft-p95-ms 1500 --budget-p95-ms 6000
 ```
+
+## Jarvis / REA scenarios
+
+Read-only prompt packs proving each skill shape end to end before hardware:
+`rea` (awareness brief), `bench` (bench copilot, vision), `stack` (read-only
+stack sentinel), `drill` (Security+ teach-back), `family` (family caption
+layer), `translate` (HUD-short translation). Default transport is the proven
+text/voice/vision wire modes with a `[MODE]` prompt tag; `--wire-mode` sends
+the scenario name as gateway `mode` once the gateway accepts skill modes.
+
+```bash
+python3 simulator/halo_sim.py --list-scenarios
+HALO_BRIDGE_TOKEN=test-token python3 simulator/halo_sim.py \
+  --gateway http://127.0.0.1:18766 --scenario all
+HALO_BRIDGE_TOKEN=test-token python3 simulator/halo_sim.py \
+  --gateway http://127.0.0.1:18766 --scenario rea --stream
+```
+
+Proven 2026-12-22 against mock gateway: **6/6 scenarios passed**, streaming
+REA TTFT 31 ms client-side (mock; not glasses latency). Bench degrades to
+text without `--image` and asks for a photo. No scenario grants shell,
+spending, seeds, or passwords; model output is not proof of action.
 
 See `docs/stress-testing.md` for scenario definitions and safety rules,
 and `docs/latency.md` for the latency budget and optimization levers.

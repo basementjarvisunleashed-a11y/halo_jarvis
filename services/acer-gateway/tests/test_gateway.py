@@ -97,3 +97,48 @@ class GatewayStreamTests(unittest.TestCase):
         self.assertIn("hello stream", events[-1][1]["answer"])
         self.assertIn("ttft_ms", events[-1][1])
         self.assertTrue(gateway.warmup()["ok"])
+
+
+class JarvisModeTests(unittest.TestCase):
+    def setUp(self):
+        config = Config(bridge_token="test-token", mock_model=True, unsloth_model="mock-jarvis")
+        self.gateway = HaloGateway(config)
+
+    def test_each_jarvis_mode_mock_ask(self):
+        from halo_gateway.server import JARVIS_MODES
+        for mode, (_, hud_limit) in JARVIS_MODES.items():
+            with self.subTest(mode=mode):
+                body = self.gateway.ask(
+                    {"prompt": f"{mode} check", "mode": mode, "session_id": f"mode-{mode}"}
+                )
+                self.assertEqual(body["mode"], mode)
+                self.assertIn(f"{mode} check", body["answer"])
+                self.assertLessEqual(len(body["display_text"]), hud_limit)
+
+    def test_mode_system_prompt_injected(self):
+        *_, messages, hud_limit = self.gateway._prepare(
+            {"prompt": "status", "mode": "stack"}
+        )
+        self.assertIn("read-only status only", messages[0]["content"])
+        self.assertEqual(hud_limit, 200)
+
+    def test_base_modes_still_work(self):
+        for mode in ("text", "voice"):
+            body = self.gateway.ask({"prompt": "hello", "mode": mode})
+            self.assertEqual(body["mode"], mode)
+        with self.assertRaises(ValueError):
+            self.gateway.ask({"prompt": "see", "mode": "vision"})
+
+    def test_invalid_mode_rejected(self):
+        with self.assertRaises(ValueError):
+            self.gateway.ask({"prompt": "hello", "mode": "bogus"})
+
+    def test_mode_stream_done(self):
+        events = list(self.gateway.ask_stream({"prompt": "drill me", "mode": "drill"}))
+        self.assertEqual(events[-1][1]["mode"], "drill")
+
+    def test_status_lists_modes(self):
+        modes = self.gateway.status()["modes"]
+        for mode in ("rea", "bench", "stack", "drill", "family",
+                     "translate", "compass", "memory", "text", "voice", "vision"):
+            self.assertIn(mode, modes)

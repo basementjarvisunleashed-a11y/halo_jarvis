@@ -51,6 +51,14 @@ function clear_display()
 	end
 end
 
+-- REA (reverse-engineering assistant) mode: phone sends control strings
+-- "REA:ON"/"REA:OFF" (never drawn) and pages prefixed "REA TARGET",
+-- "REA FINDINGS" or "REA NEXT". Header turns amber in REA mode.
+-- Safety law: own devices/lab only; no seeds/passwords on glasses;
+-- model output is a hypothesis, never proof. See docs/rea-mode.md.
+local rea_mode = false
+local REA_AMBER = 0xFFB000
+
 -- Draw one HUD page: JARVIS header + up to 7 lines inside the round display.
 function print_text(parsed_data)
 	clear_display()
@@ -58,7 +66,7 @@ function print_text(parsed_data)
 		return
 	end
 	if IS_HALO then
-		frame.display.text("JARVIS", 100, 28, 0x87CEEB)
+		frame.display.text(rea_mode and "JARVIS REA" or "JARVIS", 84, 28, rea_mode and REA_AMBER or 0x87CEEB)
 		local i = 0
 		for line in parsed_data.string:gmatch("([^\n]*)\n?") do
 			if line ~= "" and i < 7 then
@@ -81,7 +89,7 @@ end
 local handlers = {}
 
 handlers[CAPTURE_SETTINGS_MSG] = function(parsed_data)
-	print_text({string = "Looking..."})
+	print_text({string = rea_mode and "REA capture..." or "Looking..."})
 	local rc, err
 	if IS_HALO then
 		rc, err = pcall(camera.capture_and_send,
@@ -110,6 +118,15 @@ handlers[MANUAL_EXP_SETTINGS_MSG] = function(parsed_data)
 end
 
 handlers[TEXT_MSG] = function(parsed_data)
+	if parsed_data.string == "REA:ON" then
+		rea_mode = true
+		print_text({string = "REA TARGET\nPoint at target\nLong-click: capture\nClick: findings\n2-click: back"})
+		return
+	elseif parsed_data.string == "REA:OFF" then
+		rea_mode = false
+		print_text({string = "Jarvis ready\nLong-click: photo ask\nClick: next page\n2-click: prev page"})
+		return
+	end
 	print_text(parsed_data)
 end
 

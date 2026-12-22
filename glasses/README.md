@@ -42,3 +42,12 @@ copies identical). For hardware-free iteration, the SDK's
 `halo-emulator` can run device-side Lua; the full loop still needs the
 phone bridge for BLE + gateway. Not tested on physical Halo yet —
 no glasses in hand at time of writing.
+
+## REA mode
+
+Phone control strings `REA:ON` / `REA:OFF` switch the HUD to
+reverse-engineering assistant mode: amber "JARVIS REA" header,
+"REA capture..." state, TARGET / FINDINGS / NEXT pages paged by
+click / double-click, long-click captures for REA. Safety law and
+prompt contract: `docs/rea-mode.md`. Proof:
+`python3 simulator/rea_scenarios.py`.

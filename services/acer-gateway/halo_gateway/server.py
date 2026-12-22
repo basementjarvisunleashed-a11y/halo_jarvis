@@ -18,6 +18,36 @@ from . import __version__
 from .config import Config
 from .unsloth import UnslothClient, UpstreamError
 
+
+# Jarvis feature modes: name -> (system-prompt suffix, HUD display limit).
+# Base modes text/voice/vision keep the configured system prompt unchanged.
+JARVIS_MODES: dict[str, tuple[str, int]] = {
+    "rea": ("REA mode: real-estate and surroundings awareness. Identify what is "
+            "seen or asked about, state risks and next actions plainly, never "
+            "invent prices, ownership, or legal facts.", 280),
+    "bench": ("Bench mode: hands-on engineering copilot. One safe step at a "
+              "time, name the tool and the check, warn before anything "
+              "irreversible, never claim a step worked without proof.", 240),
+    "stack": ("Stack mode: read-only status only. Summarise the Bitcoin node, "
+              "Lightning, gateway, and model state from what is supplied; "
+              "never instruct spending, channel, seed, or password actions.", 200),
+    "drill": ("Drill mode: Security+ teach-back. Ask one question, wait, then "
+              "grade the answer, correct it, and give one memory hook. Short "
+              "questions, no lecture dumps.", 280),
+    "family": ("Family mode: warm, simple, child-safe. Short sentences, no "
+               "scary detail, suggest a shared activity when it fits.", 200),
+    "translate": ("Translate mode: give the translation first, then one line "
+                  "of pronunciation or usage only if useful. Preserve names "
+                  "and numbers exactly.", 280),
+    "compass": ("Compass mode: orientation only. Direction, landmark, and "
+                "next turn in the fewest words; say when heading is unknown "
+                "instead of guessing.", 160),
+    "memory": ("Memory mode: recall prompt. Surface what was supplied in this "
+               "session, label uncertainty, never fabricate personal facts.", 240),
+}
+BASE_MODES = {"text", "voice", "vision"}
+ALL_MODES = BASE_MODES | set(JARVIS_MODES)
+
 SESSIONS: dict[str, deque[dict[str, Any]]] = {}
 SESSION_LOCK = threading.Lock()
 RATE: dict[str, deque[float]] = defaultdict(deque)
@@ -87,6 +117,7 @@ class HaloGateway:
             "unsloth_base_url": self.config.unsloth_base_url,
             "upstream": upstream,
             "metrics": self.metrics_snapshot(),
+            "modes": sorted(ALL_MODES),
             "limits": {
                 "max_tokens": self.config.max_tokens,
                 "session_turns": self.config.session_turns,
@@ -121,8 +152,8 @@ class HaloGateway:
         if len(prompt) > self.config.max_prompt_chars:
             raise ValueError(f"prompt exceeds {self.config.max_prompt_chars} characters.")
         mode = str(payload.get("mode") or "text").lower()
-        if mode not in {"text", "vision", "voice"}:
-            raise ValueError("mode must be text, vision, or voice.")
+        if mode not in ALL_MODES:
+            raise ValueError(f"mode must be one of: {', '.join(sorted(ALL_MODES))}.")
         session_id = str(payload.get("session_id") or "default")[:128]
         image_url = validate_image(payload.get("image_base64"), self.config.max_image_bytes)
         if mode == "vision" and not image_url:
@@ -138,12 +169,14 @@ class HaloGateway:
             history_content = prompt
         with SESSION_LOCK:
             history = list(SESSIONS.get(session_id, ()))
+        suffix, hud_limit = JARVIS_MODES.get(mode, ("", 280))
+        system = self.config.system_prompt + (f" {suffix}" if suffix else "")
         messages: list[dict[str, Any]] = [
-            {"role": "system", "content": self.config.system_prompt},
+            {"role": "system", "content": system},
             *history,
             {"role": "user", "content": user_content},
         ]
-        return prompt, mode, session_id, history_content, messages
+        return prompt, mode, session_id, history_content, messages, hud_limit
 
     def _remember(self, session_id: str, history_content: str, answer: str) -> None:
         with SESSION_LOCK:
@@ -154,7 +187,7 @@ class HaloGateway:
             turns.append({"role": "assistant", "content": answer})
 
     def ask(self, payload: dict[str, Any]) -> dict[str, Any]:
-        _, mode, session_id, history_content, messages = self._prepare(payload)
+        _, mode, session_id, history_content, messages, hud_limit = self._prepare(payload)
         if not self.ask_slots.acquire(timeout=30):
             raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
         started = time.monotonic()
@@ -171,7 +204,7 @@ class HaloGateway:
         return {
             "request_id": str(uuid.uuid4()),
             "answer": answer,
-            "display_text": display_text(answer),
+            "display_text": display_text(answer, hud_limit),
             "model": model,
             "mode": mode,
             "latency_ms": latency_ms,
@@ -179,7 +212,7 @@ class HaloGateway:
         }
 
     def ask_stream(self, payload: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
-        _, mode, session_id, history_content, messages = self._prepare(payload)
+        _, mode, session_id, history_content, messages, hud_limit = self._prepare(payload)
         if not self.ask_slots.acquire(timeout=30):
             raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
         started = time.monotonic()
@@ -208,7 +241,7 @@ class HaloGateway:
         yield "done", {
             "request_id": str(uuid.uuid4()),
             "answer": answer,
-            "display_text": display_text(answer),
+            "display_text": display_text(answer, hud_limit),
             "model": model,
             "mode": mode,
             "latency_ms": latency_ms,

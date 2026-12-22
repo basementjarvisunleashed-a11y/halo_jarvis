@@ -10,6 +10,7 @@ Updated: 2026-12-22
 - Mock end-to-end: simulator -> gateway -> mock model -> answer/display text.
 - HTTP integration end-to-end: simulator -> gateway -> mock Unsloth OpenAI-compatible server -> answer/display text.
 - Auth, image validation, vision-requires-image, display truncation, health endpoint tested.
+- Jarvis/REA scenario pack in simulator (`rea/bench/stack/drill/family/translate`): 6/6 passed vs mock gateway 2026-12-22, streaming REA client TTFT 31 ms (mock). Prompt-pack proof only; real data/device proof pending.
 - Halo Lua HUD proven in the official halo-emulator (2026-12-22, `simulator/hud_emulator_proof.py`): boots to the Jarvis ready page, click-subscribe + single click reports `0x0b 0x01` to the phone, text message redraws the answer page. Framebuffer proof in `simulator/proof/hud-ready.png` and `simulator/proof/hud-answer.png`.
 
 ## Built but unproven
@@ -21,6 +22,7 @@ Updated: 2026-12-22
 - Real Unsloth ask: needs Acer awake, model loaded, API key created by HgX, gateway deployed.
 - Vision ask: needs a vision-capable loaded model.
 - Voice: phone STT/TTS path first; Halo mic duplex/LC3 not yet proven.
+- Jarvis/REA skills on device: scenario prompts proven in sim; HUD/phone wiring and real status feeds unproven.
 
 ## Not built / not claimed
 

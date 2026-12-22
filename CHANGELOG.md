@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-12-22
+- Jarvis/REA simulator scenarios: rea/bench/stack/drill/family/translate,
+  `--scenario all`, `--list-scenarios`, `--wire-mode` for gateway skill modes.
+  Mock proof 6/6; honest counts updated (sim-proven, device proof pending).
+
 ## v0.2.0 — 2026-12-22
 - Streaming asks with TTFT, warmup, one-time pairing codes.
 - iPhone Pro Max primary, iPad console, Apple Watch companion, Android backup.

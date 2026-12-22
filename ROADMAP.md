@@ -12,10 +12,11 @@ through Acer Unsloth, latency measured end to end, Watch paired.
 Vision model proof, Halo mic/speaker duplex, wake/button flows,
 photo-to-answer latency budget under 6 seconds p95.
 
-## v0.5 — Jarvis skills
-Read-only stack sentinel, Security+ teach-back, bench copilot,
-translation/compass, family narrative layer. Every skill read-only
-until separately approved with proof.
+## v0.5 — Jarvis / REA skills
+Simulator prompt packs landed early (2026-12-22, 6/6 mock-proven): rea,
+bench, stack, drill, family, translate. Remaining: HUD/phone wiring,
+real read-only status feeds, compass/memory prompts, device proof.
+Every skill read-only until separately approved with proof.
 
 ## v1.0 — Sovereign wearable platform
 Doctoral evidence hooks, bracelet integration, reproducible build,

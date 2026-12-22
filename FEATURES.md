@@ -14,6 +14,7 @@ awaiting device/compile proof. **Roadmap** = designed, not built.
 - Halo Lua HUD proven in the official emulator (ready page, click report,
   answer redraw).
 - Gateway test suite: 8 tests passing.
+- Jarvis/REA simulator scenarios (rea/bench/stack/drill/family/translate): 6/6 mock-proven.
 
 ## Built (awaiting device proof)
 
@@ -32,8 +33,9 @@ awaiting device/compile proof. **Roadmap** = designed, not built.
 - Real Unsloth ask proof (API key + idle GPU), vision model proof.
 - Flutter/Xcode compile, TestFlight, Halo + Watch physical pairing.
 - Halo microphone/speaker duplex (phone mic/TTS today).
-- Jarvis skills on HUD: stack sentinel, Security+ drill, bench copilot,
-  translation, compass/memory prompts — read-only first, no spending authority.
+- Jarvis/REA skills on HUD/device (sim-proven prompt packs today): REA brief,
+  stack sentinel, Security+ drill, bench copilot, family layer, translation,
+  compass/memory prompts — read-only first, no spending authority.
 - Bracelet integration, doctoral evidence package hooks.
 
 ## Security invariants
