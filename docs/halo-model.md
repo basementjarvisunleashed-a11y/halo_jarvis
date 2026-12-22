@@ -30,3 +30,11 @@ all in VRAM, no RAM offload, vision included (Halo camera asks).
 
 Real TTFT/decode numbers after last 21 Sats paste: HgX grants GPU access,
 then benchmark text + vision asks through gateway, record p50/p95 here.
+
+## Fastest-at-all-times amendment (HgX, 2026-12-22)
+
+Speed is the law. Q4_K_M (2.5 GB) also downloaded to Acer halo folder.
+When GPU access grants: benchmark Q4_K_M vs Q6_K text+vision TTFT/decode,
+run the faster as Halo default. Settings for speed: context 4096, all
+layers GPU, flash attention, KV q8, 220 token cap, temp 0.3, warmup on.
+Quality gate: REA/OCR sample must stay correct; if Q4 fails, Q6 stands.
