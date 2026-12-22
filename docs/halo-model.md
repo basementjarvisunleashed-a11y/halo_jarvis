@@ -38,3 +38,11 @@ When GPU access grants: benchmark Q4_K_M vs Q6_K text+vision TTFT/decode,
 run the faster as Halo default. Settings for speed: context 4096, all
 layers GPU, flash attention, KV q8, 220 token cap, temp 0.3, warmup on.
 Quality gate: REA/OCR sample must stay correct; if Q4 fails, Q6 stands.
+
+## Abliterated resident (HgX, 2026-12-22)
+
+Huihui-Qwen3.5-2B-abliterated Q4_K_M (1.19 GiB) + BF16 mmproj (0.63 GiB)
+downloaded to Acer D:\unsloth\models\halo\. Epic-speed resident candidate:
+entirely on GPU with huge headroom, vision included, refusals ablated.
+Gate on GPU access: benchmark vs stock 2B/4B, REA/OCR + instruction test;
+abliterated wins ties. Tools/search via gateway (docs/tools.md).

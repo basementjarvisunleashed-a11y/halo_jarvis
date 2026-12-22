@@ -16,6 +16,7 @@ from typing import Any, Iterator
 
 from . import __version__
 from .config import Config
+from .tools import TOOL_LINE, TOOL_NAMES, TOOL_SYSTEM_SUFFIX, ToolError, ToolRunner, deterministic_tool, format_tool_result
 from .unsloth import UnslothClient, UpstreamError
 
 
@@ -97,7 +98,8 @@ class HaloGateway:
         self.ask_slots = threading.BoundedSemaphore(max(1, config.max_concurrent_asks))
         self.metrics_lock = threading.Lock()
         self.pairing_used = False
-        self.metrics = {"asks": 0, "errors": 0, "latency_ms_total": 0, "ttft_ms_total": 0, "streams": 0}
+        self.metrics = {"asks": 0, "errors": 0, "latency_ms_total": 0, "ttft_ms_total": 0, "streams": 0, "tool_calls": 0}
+        self.tool_runner = ToolRunner()  # injectable in tests (fake search)
         self._system_by_mode = {
             mode: config.system_prompt + f" {suffix}"
             for mode, (suffix, _limit) in JARVIS_MODES.items()
@@ -129,6 +131,7 @@ class HaloGateway:
             "upstream": upstream,
             "metrics": self.metrics_snapshot(),
             "modes": sorted(ALL_MODES),
+            "tools": list(TOOL_NAMES),
             "limits": {
                 "max_tokens": self.config.max_tokens,
                 "mode_max_tokens": {m: min(self.config.max_tokens, mt) for m, mt in MODE_MAX_TOKENS.items()},
@@ -168,6 +171,9 @@ class HaloGateway:
         if mode not in ALL_MODES:
             raise ValueError(f"mode must be one of: {', '.join(sorted(ALL_MODES))}.")
         session_id = str(payload.get("session_id") or "default")[:128]
+        use_tools = payload.get("tools", False)
+        if not isinstance(use_tools, bool):
+            raise ValueError("tools must be a boolean.")
         image_url = validate_image(payload.get("image_base64"), self.config.max_image_bytes)
         if mode == "vision" and not image_url:
             raise ValueError("vision mode requires image_base64.")
@@ -189,7 +195,7 @@ class HaloGateway:
             *history,
             {"role": "user", "content": user_content},
         ]
-        return prompt, mode, session_id, history_content, self._client_by_mode[mode], messages, hud_limit
+        return prompt, mode, session_id, history_content, self._client_by_mode[mode], use_tools, messages, hud_limit
 
     def _remember(self, session_id: str, history_content: str, answer: str) -> None:
         with SESSION_LOCK:
@@ -200,13 +206,116 @@ class HaloGateway:
             turns.append({"role": "user", "content": history_content[: self.config.history_user_chars]})
             turns.append({"role": "assistant", "content": answer[: self.config.history_answer_chars]})
 
-    def ask(self, payload: dict[str, Any]) -> dict[str, Any]:
-        _, mode, session_id, history_content, client, messages, hud_limit = self._prepare(payload)
+    # ------------------------------------------------------------ tools
+    def _run_tool(self, name: str, argument: str,
+                  tools_used: list[dict[str, Any]],
+                  sources: list[dict[str, str]]) -> str:
+        with self.metrics_lock:
+            self.metrics["tool_calls"] += 1
+        try:
+            result = self.tool_runner.run(name, argument)
+        except ToolError as exc:
+            tools_used.append({"name": name, "argument": argument[:200],
+                               "ok": False, "error": str(exc)})
+            return (f"[tool {name} failed: {exc}] Answer without it and "
+                    "say the lookup failed; do not invent facts.")
+        tools_used.append({"name": name, "argument": argument[:200], "ok": True})
+        for src in result.get("sources", []):
+            if src.get("url") and all(s["url"] != src["url"] for s in sources):
+                sources.append({"title": str(src.get("title", ""))[:160],
+                                "url": str(src["url"])})
+        del sources[5:]
+        return format_tool_result(result)
+
+    def _ask_with_tools(self, client, messages, prompt):
+        """Max 2 tool rounds. Deterministic trigger first (saves a model
+        round on obvious search/time/math asks); else the model may emit
+        one TOOL:<name>:<argument> line per round."""
+        msgs = [dict(m) for m in messages]
+        msgs[0] = {"role": "system",
+                   "content": str(msgs[0]["content"]) + TOOL_SYSTEM_SUFFIX}
+        tools_used: list[dict[str, Any]] = []
+        sources: list[dict[str, str]] = []
+        rounds = 0
+        det = deterministic_tool(prompt)
+        if det is not None:
+            injected = self._run_tool(det[0], det[1], tools_used, sources)
+            msgs.append({"role": "user", "content": injected})
+            rounds = 1
+        while True:
+            answer, model = client.chat(msgs)
+            match = TOOL_LINE.search(answer)
+            if match is None or rounds >= 2:
+                answer = TOOL_LINE.sub("", answer).strip() or answer.strip()
+                return answer, model, tools_used, sources
+            injected = self._run_tool(match.group(1).lower(), match.group(2),
+                                      tools_used, sources)
+            rounds += 1
+            msgs.append({"role": "assistant", "content": answer})
+            msgs.append({"role": "user", "content": injected +
+                         "\nNow give the final short answer."})
+
+    @staticmethod
+    def _display_with_sources(answer: str, hud_limit: int,
+                              sources: list[dict[str, str]]) -> str:
+        if not sources:
+            return display_text(answer, hud_limit)
+        hosts: list[str] = []
+        for src in sources:
+            host = src["url"].split("/")[2] if "://" in src["url"] else src["url"]
+            host = host.removeprefix("www.")
+            if host not in hosts:
+                hosts.append(host)
+        suffix = " Sources: " + ", ".join(hosts[:3])
+        return display_text(answer, max(40, hud_limit - len(suffix))) + suffix
+
+    def _ask_stream_with_tools(self, prompt, mode, session_id, history_content,
+                               client, messages, hud_limit):
+        # Tool rounds need whole answers to detect TOOL lines, so the
+        # final answer is replayed as token events; tool events first.
         if not self.ask_slots.acquire(timeout=30):
             raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
         started = time.monotonic()
         try:
-            answer, model = client.chat(messages)
+            answer, model, tools_used, sources = self._ask_with_tools(
+                client, messages, prompt)
+        except Exception:
+            self._record(round((time.monotonic() - started) * 1000), error=True)
+            raise
+        finally:
+            self.ask_slots.release()
+        latency_ms = round((time.monotonic() - started) * 1000)
+        for used in tools_used:
+            yield "tool", used
+        words = answer.split(" ")
+        for i, word in enumerate(words):
+            yield "token", {"text": word if i == 0 else f" {word}"}
+        self._remember(session_id, history_content, answer)
+        self._record(latency_ms, latency_ms)
+        yield "done", {
+            "request_id": str(uuid.uuid4()),
+            "answer": answer,
+            "display_text": self._display_with_sources(answer, hud_limit, sources),
+            "model": model,
+            "mode": mode,
+            "latency_ms": latency_ms,
+            "ttft_ms": latency_ms,
+            "tools_used": tools_used,
+            "sources": sources,
+        }
+
+    def ask(self, payload: dict[str, Any]) -> dict[str, Any]:
+        prompt, mode, session_id, history_content, client, use_tools, messages, hud_limit = self._prepare(payload)
+        if not self.ask_slots.acquire(timeout=30):
+            raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
+        started = time.monotonic()
+        tools_used: list[dict[str, Any]] = []
+        sources: list[dict[str, str]] = []
+        try:
+            if use_tools:
+                answer, model, tools_used, sources = self._ask_with_tools(client, messages, prompt)
+            else:
+                answer, model = client.chat(messages)
         except Exception:
             self._record(round((time.monotonic() - started) * 1000), error=True)
             raise
@@ -215,18 +324,26 @@ class HaloGateway:
         latency_ms = round((time.monotonic() - started) * 1000)
         self._remember(session_id, history_content, answer)
         self._record(latency_ms)
-        return {
+        body: dict[str, Any] = {
             "request_id": str(uuid.uuid4()),
             "answer": answer,
-            "display_text": display_text(answer, hud_limit),
+            "display_text": self._display_with_sources(answer, hud_limit, sources),
             "model": model,
             "mode": mode,
             "latency_ms": latency_ms,
             "ttft_ms": latency_ms,
         }
+        if use_tools:
+            body["tools_used"] = tools_used
+            body["sources"] = sources
+        return body
 
     def ask_stream(self, payload: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
-        _, mode, session_id, history_content, client, messages, hud_limit = self._prepare(payload)
+        prompt, mode, session_id, history_content, client, use_tools, messages, hud_limit = self._prepare(payload)
+        if use_tools:
+            yield from self._ask_stream_with_tools(
+                prompt, mode, session_id, history_content, client, messages, hud_limit)
+            return
         if not self.ask_slots.acquire(timeout=30):
             raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
         started = time.monotonic()
