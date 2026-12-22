@@ -12,7 +12,6 @@ import uuid
 from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Iterator
-from urllib.parse import urlparse
 
 from . import __version__
 from .config import Config
@@ -54,8 +53,19 @@ RATE: dict[str, deque[float]] = defaultdict(deque)
 RATE_LOCK = threading.Lock()
 
 
+_WS = re.compile(r"\s+")
+
+
 def display_text(answer: str, limit: int = 280) -> str:
-    compact = re.sub(r"\s+", " ", answer).strip()
+    # Fast path: only the head can survive truncation, so never regex the
+    # whole answer. Fall back to full normalisation only when long
+    # whitespace runs make the head too short to decide.
+    if len(answer) > limit:
+        head = _WS.sub(" ", answer[: limit + 64]).strip()
+        if len(head) > limit:
+            cut = head[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:")
+            return f"{cut}…"
+    compact = _WS.sub(" ", answer).strip()
     if len(compact) <= limit:
         return compact
     cut = compact[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:")
@@ -97,6 +107,11 @@ class HaloGateway:
         self.metrics_lock = threading.Lock()
         self.pairing_used = False
         self.metrics = {"asks": 0, "errors": 0, "latency_ms_total": 0, "ttft_ms_total": 0, "streams": 0}
+        self._system_by_mode = {
+            mode: config.system_prompt + (f" {suffix}" if suffix else "")
+            for mode, (suffix, _limit) in JARVIS_MODES.items()
+        }
+        self._hud_by_mode = {mode: limit for mode, (_s, limit) in JARVIS_MODES.items()}
 
     def status(self) -> dict[str, Any]:
         upstream: dict[str, Any] = {"reachable": False}
@@ -169,8 +184,8 @@ class HaloGateway:
             history_content = prompt
         with SESSION_LOCK:
             history = list(SESSIONS.get(session_id, ()))
-        suffix, hud_limit = JARVIS_MODES.get(mode, ("", 280))
-        system = self.config.system_prompt + (f" {suffix}" if suffix else "")
+        hud_limit = self._hud_by_mode.get(mode, 280)
+        system = self._system_by_mode.get(mode, self.config.system_prompt)
         messages: list[dict[str, Any]] = [
             {"role": "system", "content": system},
             *history,
@@ -269,6 +284,8 @@ class HaloGateway:
 
 
 def make_handler(gateway: HaloGateway):
+    _expected_auth = f"Bearer {gateway.config.bridge_token}"
+
     class Handler(BaseHTTPRequestHandler):
         server_version = "HaloJarvisGateway/0.2"
         protocol_version = "HTTP/1.1"
@@ -281,24 +298,25 @@ def make_handler(gateway: HaloGateway):
                 pass
 
         def log_message(self, fmt: str, *args: Any) -> None:
-            # Never log headers, prompts, images, or tokens.
-            print(f"{self.address_string()} {fmt % args}", flush=True)
+            # Access log disabled: a flushed print per request costs more
+            # than the gateway work itself. Errors still print in do_POST.
+            pass
 
         def _send(self, status: int, payload: dict[str, Any]) -> None:
-            body = json.dumps(payload).encode("utf-8")
-            self.send_response(status)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(body)
+            body = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+            head = (
+                f"HTTP/1.1 {status} {self.responses.get(status, ('',))[0]}\r\n"
+                "Content-Type: application/json\r\n"
+                f"Content-Length: {len(body)}\r\n"
+                "Cache-Control: no-store\r\n\r\n"
+            ).encode("ascii")
+            self.wfile.write(head + body)
 
         def _authorized(self) -> bool:
             if gateway.config.allow_no_auth and not gateway.config.bridge_token:
                 return True
             supplied = self.headers.get("Authorization", "")
-            expected = f"Bearer {gateway.config.bridge_token}"
-            return hmac.compare_digest(supplied, expected)
+            return hmac.compare_digest(supplied, _expected_auth)
 
         def _rate_limited(self) -> bool:
             now = time.monotonic()
@@ -323,10 +341,16 @@ def make_handler(gateway: HaloGateway):
             self.send_header("Transfer-Encoding", "chunked")
             self.end_headers()
             try:
+                write = self.wfile.write
+                flush = self.wfile.flush
                 for event, data in events:
-                    chunk = f"event: {event}\ndata: {json.dumps(data)}\n\n".encode("utf-8")
-                    self.wfile.write(f"{len(chunk):X}\r\n".encode("ascii") + chunk + b"\r\n")
-                    self.wfile.flush()
+                    chunk = (
+                        f"event: {event}\ndata: ".encode("ascii")
+                        + json.dumps(data, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+                        + b"\n\n"
+                    )
+                    write(b"%X\r\n" % len(chunk) + chunk + b"\r\n")
+                    flush()
             except (BrokenPipeError, ConnectionResetError):
                 return
             except Exception as exc:
@@ -344,7 +368,7 @@ def make_handler(gateway: HaloGateway):
                     pass
 
         def do_GET(self) -> None:  # noqa: N802
-            path = urlparse(self.path).path
+            path = self.path.split("?", 1)[0]
             if path == "/health":
                 self._send(200, {"ok": True, "service": "halo-jarvis-acer-gateway", "version": __version__})
                 return
@@ -363,7 +387,7 @@ def make_handler(gateway: HaloGateway):
             self._send(404, {"error": "not found"})
 
         def do_POST(self) -> None:  # noqa: N802
-            path = urlparse(self.path).path
+            path = self.path.split("?", 1)[0]
             if path not in {"/v1/halo/ask", "/v1/halo/ask/stream", "/v1/halo/warmup", "/v1/halo/pair"}:
                 self._send(404, {"error": "not found"})
                 return
@@ -382,7 +406,7 @@ def make_handler(gateway: HaloGateway):
                 return
             try:
                 raw = self.rfile.read(length)
-                payload = json.loads(raw.decode("utf-8")) if raw.strip() else {}
+                payload = json.loads(raw) if raw.strip() else {}
                 if not isinstance(payload, dict):
                     raise ValueError("JSON object required.")
                 if path == "/v1/halo/pair":

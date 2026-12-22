@@ -142,3 +142,40 @@ class JarvisModeTests(unittest.TestCase):
         for mode in ("rea", "bench", "stack", "drill", "family",
                      "translate", "compass", "memory", "text", "voice", "vision"):
             self.assertIn(mode, modes)
+
+
+class LatencyOptTests(unittest.TestCase):
+    def test_display_text_matches_reference(self):
+        import re as _re
+        def ref(answer, limit=280):
+            compact = _re.sub(r"\s+", " ", answer).strip()
+            if len(compact) <= limit:
+                return compact
+            return compact[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+        cases = [
+            "short answer", "word " * 200, "a  b\n\n c\t" * 100,
+            "x" * 500, " " * 400 + "hello world " * 60,
+            "hello, " * 80, "  padded  ", "one " + "y" * 400,
+        ]
+        for limit in (160, 200, 240, 280):
+            for case in cases:
+                self.assertEqual(display_text(case, limit), ref(case, limit))
+
+    def test_http_stream_chunked_intact(self):
+        config = Config(bridge_token="test-token", mock_model=True,
+                        unsloth_model="mock-jarvis", rate_limit_per_minute=10000)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(HaloGateway(config)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            req = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_address[1]}/v1/halo/ask/stream",
+                data=json.dumps({"prompt": "hi there", "mode": "text"}).encode(),
+                method="POST")
+            req.add_header("Authorization", "Bearer test-token")
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                body = resp.read().decode()
+            self.assertIn("event: token", body)
+            self.assertIn("event: done", body)
+            self.assertIn("hi there", body)
+        finally:
+            server.shutdown(); server.server_close()

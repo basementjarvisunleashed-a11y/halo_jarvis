@@ -38,6 +38,9 @@ class UnslothClient:
         self._model_lock = threading.Lock()
         self._cached_model: str = ""
         self._cached_at: float = 0.0
+        self._headers_cache = {"Content-Type": "application/json", "Connection": "keep-alive"}
+        if config.unsloth_api_key:
+            self._headers_cache["Authorization"] = f"Bearer {config.unsloth_api_key}"
 
     def _connection(self) -> http.client.HTTPConnection:
         conn = getattr(self._local, "conn", None)
@@ -63,15 +66,12 @@ class UnslothClient:
             self._local.conn = None
 
     def _headers(self) -> dict[str, str]:
-        headers = {"Content-Type": "application/json", "Connection": "keep-alive"}
-        if self.config.unsloth_api_key:
-            headers["Authorization"] = f"Bearer {self.config.unsloth_api_key}"
-        return headers
+        return self._headers_cache
 
     def _raw_request(
         self, method: str, path: str, payload: dict[str, Any] | None = None
     ) -> http.client.HTTPResponse:
-        body = None if payload is None else json.dumps(payload).encode("utf-8")
+        body = None if payload is None else json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         url = f"{self.base_path}{path}"
         last_exc: Exception | None = None
         # One retry only for a stale keepalive socket that never sent.
@@ -105,7 +105,7 @@ class UnslothClient:
                 f"Unsloth returned HTTP {response.status}: {detail[:500]}", status=502
             )
         try:
-            parsed = json.loads(body.decode("utf-8"))
+            parsed = json.loads(body)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise UpstreamError("Unsloth returned non-JSON data.", status=502) from exc
         if not isinstance(parsed, dict):
@@ -212,11 +212,10 @@ class UnslothClient:
             line = response.readline()
             if not line:
                 break
-            text = line.decode("utf-8", "replace").strip()
-            if not text.startswith("data:"):
+            if not line.startswith(b"data:"):
                 continue
-            data = text[5:].strip()
-            if data == "[DONE]":
+            data = line[5:].strip()
+            if data == b"[DONE]":
                 break
             try:
                 chunk = json.loads(data)

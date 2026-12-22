@@ -109,7 +109,7 @@ class WatchTokenRelay {
   WatchTokenRelay({
     required this.bridge,
     required this.targetId,
-    this.interval = const Duration(milliseconds: 150),
+    this.interval = const Duration(milliseconds: 100),
   });
 
   final WatchBridge bridge;
