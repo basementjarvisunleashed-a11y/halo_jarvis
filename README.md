@@ -1,5 +1,7 @@
 # J.A.R.V.I.S. on Halo
 
+> **SPEED IS THE LAW.** This project is about speed: smallest fast vision model entirely on GPU, streaming, sentence-early speech, instant HUD. See docs/halo-model.md.
+
 **Joint-Ambient-Ready-Variance-Intelligence-System — sovereign wearable edition.**
 
 Brilliant Labs Halo glasses talking to your own local model. No cloud brain,
