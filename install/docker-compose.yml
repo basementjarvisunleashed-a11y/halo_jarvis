@@ -1,0 +1,46 @@
+# Halo Jarvis gateway via Docker.
+#
+# Setup:
+#   1. Create install/.env (never commit it):
+#        HALO_BRIDGE_TOKEN=<long random token>
+#        HALO_PAIRING_CODE=<8 digits, one-time per container start>
+#        UNSLOTH_API_KEY=<key from Unsloth Settings -> API>
+#      Generate values:
+#        python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+#        python3 -c "import secrets; print(f'{secrets.randbelow(100000000):08d}')"
+#   2. docker compose -f install/docker-compose.yml up -d --build
+#   3. On the host, expose to your tailnet only (never Funnel):
+#        tailscale serve --bg --https=8443 http://127.0.0.1:8765
+#   4. Pair the phone app with https://<host>.<tailnet>.ts.net:8443
+#      and the pairing code. Re-pairing needs a fresh code + restart:
+#        docker compose -f install/docker-compose.yml restart
+#
+# The port is published on host loopback ONLY. Do not change the binding
+# to 0.0.0.0: the gateway must not be reachable from LAN or internet.
+# Unsloth runs on the host; the container reaches it via
+# host.docker.internal (mapped to host-gateway on Linux below).
+
+services:
+  gateway:
+    build:
+      context: ..
+      dockerfile: install/Dockerfile.gateway
+    image: halo-jarvis-gateway
+    container_name: halo-jarvis-gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HALO_GATEWAY_HOST: "0.0.0.0"
+      HALO_GATEWAY_PORT: "8765"
+      UNSLOTH_BASE_URL: "${UNSLOTH_BASE_URL:-http://host.docker.internal:8888/v1}"
+      HALO_MOCK_MODEL: "${HALO_MOCK_MODEL:-0}"
+    ports:
+      - "127.0.0.1:8765:8765"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

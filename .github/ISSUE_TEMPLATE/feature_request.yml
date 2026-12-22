@@ -1,0 +1,32 @@
+name: Feature request
+description: Propose a capability for the sovereign Halo Jarvis platform
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Design law: Halo is an untrusted sensor/display peripheral. No seeds,
+        passwords, spending authority, shell access, or public internet path
+        will be added to the glasses. Proposals must keep the local model and
+        gateway on the owner's hardware, reachable over the tailnet only.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Which surface owns it (Halo, iPhone, iPad, Watch, Acer, Android backup) and what the core loop looks like.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: How would we prove it?
+      description: Test, simulator scenario, or device check that separates live from roadmap.
+    validations:
+      required: true

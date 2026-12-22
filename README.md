@@ -1,68 +1,90 @@
-# Halo Jarvis Bridge
+# J.A.R.V.I.S. on Halo
 
-Sovereign wearable platform for Brilliant Labs Halo:
+**Joint-Ambient-Ready-Variance-Intelligence-System — sovereign wearable edition.**
+
+Brilliant Labs Halo glasses talking to your own local model. No cloud brain,
+no subscription gatekeeper, no data leaving your tailnet.
 
 ```text
-Halo glasses
-  | Bluetooth LE (official Brilliant SDK, Lua HUD)
-iPhone Pro Max bridge app (Flutter, primary) + iPad console + Apple Watch companion
-  | WatchConnectivity to iPhone; Android bridge is backup only
-  | Tailscale only
-Acer gateway (Python, loopback + Tailscale Serve)
+Halo glasses (Lua HUD, camera, button)
+  | Bluetooth LE
+iPhone Pro Max bridge (primary) ---- Apple Watch companion (glance + trigger)
+iPad console (universal)              Android bridge (backup only)
+  | Tailscale only (Serve HTTPS, never Funnel)
+Acer gateway (Python, loopback, DPAPI secrets)
   | loopback OpenAI-compatible API
-Unsloth Studio/Desktop local model
+Unsloth local model (your hardware, your weights, your rules)
 ```
+
+## Why
+
+AI glasses should be a sensor and display for intelligence you own — not a
+terminal for someone else's cloud. Halo is open hardware with a Lua VM;
+this project builds the entire sovereign stack around it: glasses HUD,
+phone bridge, watch companion, tailnet gateway, local model, deployment,
+simulation, and stress testing.
 
 ## Core loop
 
-1. Long-click Halo to capture a photo and ask the local model what you are seeing, or use phone voice/text.
-2. Phone bridge sends prompt + optional image to the Acer gateway over Tailscale.
-3. Gateway authenticates the bridge token, calls Unsloth, returns a spoken answer plus HUD-safe short text.
-4. Phone speaks the answer and pages short text on the Halo display. Single/double click page through it.
+1. Long-click Halo: photo + "What am I looking at?" — or ask by voice/text,
+   or tap the Watch.
+2. iPhone bridge streams the ask over Tailscale to the Acer gateway.
+3. Gateway authenticates, calls Unsloth, streams tokens back (TTFT measured).
+4. First sentence is spoken while the rest streams; HUD pages short text.
+   Single/double click pages. Watch shows status, latency, and answers.
+
+## Status — honest count
+
+Live and proven (2026-12-22): Acer gateway running as a scheduled task,
+health through Tailscale Serve, streaming/TTFT, pairing, stress harness
+(8,252 mock requests, 0 errors), emulator HUD proof, 8 gateway tests.
+
+Built, awaiting device proof: iPhone/iPad Flutter bridge, Apple Watch app,
+Android backup, physical Halo pairing, real Unsloth ask.
+
+Full ledger: [FEATURES.md](FEATURES.md) · [docs/STATUS.md](docs/STATUS.md) ·
+[ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## Repository map
 
-- `apps/phone_bridge/` — Flutter bridge app: iPhone Pro Max primary, iPad universal, Android backup.
-- `apps/watch_bridge/` — SwiftUI Apple Watch companion via WatchConnectivity to iPhone.
-- `glasses/` — Halo Lua HUD application and notes.
-- `services/acer-gateway/` — zero-dependency Python gateway for the Acer.
-- `protocol/` — phone/gateway wire contract.
-- `simulator/` — CLI simulator for gateway testing without glasses.
-- `deploy/acer/` — Windows PowerShell preflight/install/Tailscale/rollback scripts.
-- `docs/` — architecture, phone, Acer/Tailscale, security, threat model, status.
+- `apps/phone_bridge/` — Flutter: iPhone primary, iPad universal, Android backup
+- `apps/watch_bridge/` — SwiftUI Apple Watch companion + complication
+- `glasses/` — Halo Lua HUD
+- `services/acer-gateway/` — zero-dependency Python gateway
+- `protocol/` — wire contracts (gateway + WatchConnectivity)
+- `simulator/` — simulator, mock Unsloth, stress harness, HUD proof
+- `deploy/acer/` — PowerShell preflight/install/Serve/rollback suite
+- `docs/` — architecture, latency, security, threat model, runbooks, Pages site
 
-## Local proof without hardware
+## Quick proof (no hardware)
 
 ```bash
 cd services/acer-gateway
 python3 -m unittest discover -s tests -v
-
-HALO_BRIDGE_TOKEN=test-token HALO_MOCK_MODEL=1 HALO_GATEWAY_PORT=8765 \
-  python3 run_gateway.py
+HALO_BRIDGE_TOKEN=dev-token HALO_MOCK_MODEL=1 python3 run_gateway.py
 ```
-
-In another terminal:
 
 ```bash
-HALO_BRIDGE_TOKEN=test-token python3 simulator/halo_sim.py \
-  --gateway http://127.0.0.1:8765 \
-  --prompt "Status report, Jarvis."
+HALO_BRIDGE_TOKEN=dev-token python3 simulator/halo_sim.py \
+  --gateway http://127.0.0.1:8765 --prompt "Status report, Jarvis." --stream
 ```
 
-## Real Acer path
+## Real path
 
-1. Run Unsloth on the Acer and load the chosen local model.
-2. Create an Unsloth API key in Settings → API.
-3. Follow `docs/acer-tailscale-runbook.md` to install the gateway and expose it only through Tailscale Serve.
-4. Build/install the phone bridge, enter the Acer MagicDNS gateway URL and bridge token.
-5. Pair Halo, grant Bluetooth permissions, test text, then voice, then photo/vision.
+Follow [docs/acer-tailscale-runbook.md](docs/acer-tailscale-runbook.md):
+Unsloth loaded on the Acer, gateway installed, Serve on 8443, phone paired
+with the one-time code, Halo paired over BLE. First text, then voice,
+then vision.
 
-## Honest status
+## Security invariants
 
-Built and locally tested: gateway incl. streaming TTFT path, protocol, simulator, mock end-to-end ask.
+Halo and Watch hold no seeds, keys, passwords, shell, or spending authority.
+Phone holds only a revocable bridge token. The Unsloth key never leaves the
+Acer. Gateway binds loopback; Tailscale Serve is the only door; Funnel is
+forbidden for the gateway. No cloud fallback by default.
 
-Built but unproven until hardware/toolchain proof: Flutter phone bridge compilation, iOS signing/background BLE, Halo pairing, Lua HUD on physical glasses, Halo microphone duplex/LC3 voice path, Acer deployment, real Unsloth model latency/vision.
+## Licence
 
-Not built: public cloud service, Noa replacement account system, always-on covert recording, payment/secrets handling on glasses.
+MIT — HGX Engineering. Open source from day one.
 
-See `docs/STATUS.md` for the proof/gap ledger.
+@basementjarvisu · basementjarvisunleashed@gmail.com

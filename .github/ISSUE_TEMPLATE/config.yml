@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/basementjarvisunleashed-a11y/halo_jarvis/blob/main/SECURITY.md
+    about: Read the security policy before reporting a vulnerability. Never post secrets in a public issue.
+  - name: Status and proof ledger
+    url: https://github.com/basementjarvisunleashed-a11y/halo_jarvis/blob/main/docs/STATUS.md
+    about: Check what is proven, built-but-unproven, and roadmap before filing.

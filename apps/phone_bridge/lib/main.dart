@@ -898,7 +898,7 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
           keyboardType: TextInputType.url,
           decoration: const InputDecoration(
             labelText: 'Gateway base URL (Tailscale)',
-            hintText: 'https://hgx.tailnet.ts.net:8443',
+            hintText: 'https://your-machine.your-tailnet.ts.net:8443',
             border: OutlineInputBorder(),
           ),
         ),
