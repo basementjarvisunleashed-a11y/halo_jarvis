@@ -1,0 +1,388 @@
+from __future__ import annotations
+
+import base64
+import binascii
+import hmac
+import json
+import re
+import socket
+import threading
+import time
+import uuid
+from collections import defaultdict, deque
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, Iterator
+from urllib.parse import urlparse
+
+from . import __version__
+from .config import Config
+from .unsloth import UnslothClient, UpstreamError
+
+SESSIONS: dict[str, deque[dict[str, Any]]] = {}
+SESSION_LOCK = threading.Lock()
+RATE: dict[str, deque[float]] = defaultdict(deque)
+RATE_LOCK = threading.Lock()
+
+
+def display_text(answer: str, limit: int = 280) -> str:
+    compact = re.sub(r"\s+", " ", answer).strip()
+    if len(compact) <= limit:
+        return compact
+    cut = compact[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return f"{cut}…"
+
+
+def validate_image(value: Any, max_bytes: int) -> str | None:
+    if value in (None, ""):
+        return None
+    if not isinstance(value, str):
+        raise ValueError("image_base64 must be a string.")
+    encoded = value.split(",", 1)[1] if value.startswith("data:") and "," in value else value
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise ValueError("image_base64 is not valid base64.") from exc
+    if len(raw) > max_bytes:
+        raise ValueError(f"Image exceeds {max_bytes} bytes.")
+    if raw.startswith(b"\xff\xd8\xff"):
+        mime = "image/jpeg"
+    elif raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        mime = "image/png"
+    elif raw.startswith((b"GIF87a", b"GIF89a")):
+        mime = "image/gif"
+    elif raw.startswith(b"RIFF") and raw[8:12] == b"WEBP":
+        mime = "image/webp"
+    else:
+        raise ValueError("Unsupported image type. Use JPEG, PNG, GIF, or WebP.")
+    return f"data:{mime};base64,{encoded}"
+
+
+class HaloGateway:
+    def __init__(self, config: Config):
+        config.validate()
+        self.config = config
+        self.client = UnslothClient(config)
+        self.started_at = time.time()
+        self.ask_slots = threading.BoundedSemaphore(max(1, config.max_concurrent_asks))
+        self.metrics_lock = threading.Lock()
+        self.pairing_used = False
+        self.metrics = {"asks": 0, "errors": 0, "latency_ms_total": 0, "ttft_ms_total": 0, "streams": 0}
+
+    def status(self) -> dict[str, Any]:
+        upstream: dict[str, Any] = {"reachable": False}
+        try:
+            models = self.client.models().get("data") or []
+            upstream = {
+                "reachable": True,
+                "models": [str(m.get("id")) for m in models if isinstance(m, dict) and m.get("id")],
+                "configured_model": self.config.unsloth_model or None,
+                "mock": self.config.mock_model,
+            }
+        except UpstreamError as exc:
+            upstream = {"reachable": False, "error": str(exc), "mock": self.config.mock_model}
+        return {
+            "service": "halo-jarvis-acer-gateway",
+            "version": __version__,
+            "uptime_seconds": round(time.time() - self.started_at, 1),
+            "unsloth_base_url": self.config.unsloth_base_url,
+            "upstream": upstream,
+            "metrics": self.metrics_snapshot(),
+            "limits": {
+                "max_tokens": self.config.max_tokens,
+                "session_turns": self.config.session_turns,
+                "max_concurrent_asks": self.config.max_concurrent_asks,
+            },
+        }
+
+    def metrics_snapshot(self) -> dict[str, Any]:
+        with self.metrics_lock:
+            m = dict(self.metrics)
+        asks = max(1, m["asks"])
+        streams = max(1, m["streams"])
+        m["avg_latency_ms"] = round(m["latency_ms_total"] / asks)
+        m["avg_ttft_ms"] = round(m["ttft_ms_total"] / streams) if m["streams"] else None
+        return m
+
+    def _record(self, latency_ms: int, ttft_ms: int | None = None, error: bool = False) -> None:
+        with self.metrics_lock:
+            self.metrics["asks"] += 1
+            self.metrics["latency_ms_total"] += latency_ms
+            if error:
+                self.metrics["errors"] += 1
+            if ttft_ms is not None:
+                self.metrics["streams"] += 1
+                self.metrics["ttft_ms_total"] += ttft_ms
+
+    def _prepare(self, payload: dict[str, Any]):
+        prompt = payload.get("prompt")
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("prompt is required.")
+        prompt = prompt.strip()
+        if len(prompt) > self.config.max_prompt_chars:
+            raise ValueError(f"prompt exceeds {self.config.max_prompt_chars} characters.")
+        mode = str(payload.get("mode") or "text").lower()
+        if mode not in {"text", "vision", "voice"}:
+            raise ValueError("mode must be text, vision, or voice.")
+        session_id = str(payload.get("session_id") or "default")[:128]
+        image_url = validate_image(payload.get("image_base64"), self.config.max_image_bytes)
+        if mode == "vision" and not image_url:
+            raise ValueError("vision mode requires image_base64.")
+        if image_url:
+            user_content: Any = [
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": image_url}},
+            ]
+            history_content = prompt + " [image supplied]"
+        else:
+            user_content = prompt
+            history_content = prompt
+        with SESSION_LOCK:
+            history = list(SESSIONS.get(session_id, ()))
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": self.config.system_prompt},
+            *history,
+            {"role": "user", "content": user_content},
+        ]
+        return prompt, mode, session_id, history_content, messages
+
+    def _remember(self, session_id: str, history_content: str, answer: str) -> None:
+        with SESSION_LOCK:
+            turns = SESSIONS.setdefault(
+                session_id, deque(maxlen=max(2, self.config.session_turns * 2))
+            )
+            turns.append({"role": "user", "content": history_content})
+            turns.append({"role": "assistant", "content": answer})
+
+    def ask(self, payload: dict[str, Any]) -> dict[str, Any]:
+        _, mode, session_id, history_content, messages = self._prepare(payload)
+        if not self.ask_slots.acquire(timeout=30):
+            raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
+        started = time.monotonic()
+        try:
+            answer, model = self.client.chat(messages)
+        except Exception:
+            self._record(round((time.monotonic() - started) * 1000), error=True)
+            raise
+        finally:
+            self.ask_slots.release()
+        latency_ms = round((time.monotonic() - started) * 1000)
+        self._remember(session_id, history_content, answer)
+        self._record(latency_ms)
+        return {
+            "request_id": str(uuid.uuid4()),
+            "answer": answer,
+            "display_text": display_text(answer),
+            "model": model,
+            "mode": mode,
+            "latency_ms": latency_ms,
+            "ttft_ms": latency_ms,
+        }
+
+    def ask_stream(self, payload: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
+        _, mode, session_id, history_content, messages = self._prepare(payload)
+        if not self.ask_slots.acquire(timeout=30):
+            raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
+        started = time.monotonic()
+        ttft_ms: int | None = None
+        parts: list[str] = []
+        model = ""
+        try:
+            for token, model in self.client.chat_stream(messages):
+                if ttft_ms is None:
+                    ttft_ms = round((time.monotonic() - started) * 1000)
+                parts.append(token)
+                yield "token", {"text": token}
+        except Exception:
+            self._record(round((time.monotonic() - started) * 1000), ttft_ms, error=True)
+            raise
+        finally:
+            self.ask_slots.release()
+        answer = "".join(parts).strip()
+        if not answer:
+            raise UpstreamError("Unsloth returned an empty answer.", status=502)
+        latency_ms = round((time.monotonic() - started) * 1000)
+        if ttft_ms is None:
+            ttft_ms = latency_ms
+        self._remember(session_id, history_content, answer)
+        self._record(latency_ms, ttft_ms)
+        yield "done", {
+            "request_id": str(uuid.uuid4()),
+            "answer": answer,
+            "display_text": display_text(answer),
+            "model": model,
+            "mode": mode,
+            "latency_ms": latency_ms,
+            "ttft_ms": ttft_ms,
+        }
+
+    def pair(self, payload: dict[str, Any]) -> dict[str, Any]:
+        code = str(payload.get("code") or "")
+        if not self.config.pairing_code or self.pairing_used:
+            raise UpstreamError("Pairing is not open. Restart gateway with a fresh pairing code.", status=403)
+        if not hmac.compare_digest(code, self.config.pairing_code):
+            raise UpstreamError("Invalid pairing code.", status=401)
+        self.pairing_used = True
+        return {"bridge_token": self.config.bridge_token, "paired": True}
+
+    def warmup(self) -> dict[str, Any]:
+        started = time.monotonic()
+        model = self.client.loaded_model_id()
+        return {
+            "ok": True,
+            "model": model,
+            "warmup_ms": round((time.monotonic() - started) * 1000),
+            "note": "Model ID cached and upstream connection opened. No generation performed.",
+        }
+
+
+def make_handler(gateway: HaloGateway):
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "HaloJarvisGateway/0.2"
+        protocol_version = "HTTP/1.1"
+
+        def setup(self) -> None:
+            super().setup()
+            try:
+                self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            except OSError:
+                pass
+
+        def log_message(self, fmt: str, *args: Any) -> None:
+            # Never log headers, prompts, images, or tokens.
+            print(f"{self.address_string()} {fmt % args}", flush=True)
+
+        def _send(self, status: int, payload: dict[str, Any]) -> None:
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _authorized(self) -> bool:
+            if gateway.config.allow_no_auth and not gateway.config.bridge_token:
+                return True
+            supplied = self.headers.get("Authorization", "")
+            expected = f"Bearer {gateway.config.bridge_token}"
+            return hmac.compare_digest(supplied, expected)
+
+        def _rate_limited(self) -> bool:
+            now = time.monotonic()
+            key = self.client_address[0]
+            with RATE_LOCK:
+                bucket = RATE[key]
+                while bucket and now - bucket[0] > 60:
+                    bucket.popleft()
+                if len(bucket) >= gateway.config.rate_limit_per_minute:
+                    return True
+                bucket.append(now)
+            return False
+
+        def _send_stream(self, payload: dict[str, Any]) -> None:
+            # Validate before committing to SSE headers where possible.
+            events = gateway.ask_stream(payload)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "keep-alive")
+            self.send_header("X-Accel-Buffering", "no")
+            self.send_header("Transfer-Encoding", "chunked")
+            self.end_headers()
+            try:
+                for event, data in events:
+                    chunk = f"event: {event}\ndata: {json.dumps(data)}\n\n".encode("utf-8")
+                    self.wfile.write(f"{len(chunk):X}\r\n".encode("ascii") + chunk + b"\r\n")
+                    self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                return
+            except Exception as exc:
+                try:
+                    chunk = f"event: error\ndata: {json.dumps({'error': str(exc)})}\n\n".encode("utf-8")
+                    self.wfile.write(f"{len(chunk):X}\r\n".encode("ascii") + chunk + b"\r\n")
+                    self.wfile.flush()
+                except OSError:
+                    pass
+            finally:
+                try:
+                    self.wfile.write(b"0\r\n\r\n")
+                    self.wfile.flush()
+                except OSError:
+                    pass
+
+        def do_GET(self) -> None:  # noqa: N802
+            path = urlparse(self.path).path
+            if path == "/health":
+                self._send(200, {"ok": True, "service": "halo-jarvis-acer-gateway", "version": __version__})
+                return
+            if path in {"/v1/halo/status", "/v1/models"}:
+                if not self._authorized():
+                    self._send(401, {"error": "unauthorized"})
+                    return
+                try:
+                    if path == "/v1/models":
+                        self._send(200, gateway.client.models())
+                    else:
+                        self._send(200, gateway.status())
+                except UpstreamError as exc:
+                    self._send(exc.status, {"error": str(exc)})
+                return
+            self._send(404, {"error": "not found"})
+
+        def do_POST(self) -> None:  # noqa: N802
+            path = urlparse(self.path).path
+            if path not in {"/v1/halo/ask", "/v1/halo/ask/stream", "/v1/halo/warmup", "/v1/halo/pair"}:
+                self._send(404, {"error": "not found"})
+                return
+            if path != "/v1/halo/pair" and not self._authorized():
+                self._send(401, {"error": "unauthorized"})
+                return
+            if self._rate_limited():
+                self._send(429, {"error": "rate limited"})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                length = 0
+            if length < 0 or length > gateway.config.max_body_bytes or (length == 0 and path != "/v1/halo/warmup"):
+                self._send(413, {"error": "invalid or oversized body"})
+                return
+            try:
+                raw = self.rfile.read(length)
+                payload = json.loads(raw.decode("utf-8")) if raw.strip() else {}
+                if not isinstance(payload, dict):
+                    raise ValueError("JSON object required.")
+                if path == "/v1/halo/pair":
+                    self._send(200, gateway.pair(payload))
+                elif path == "/v1/halo/warmup":
+                    self._send(200, gateway.warmup())
+                elif path == "/v1/halo/ask/stream":
+                    self._send_stream(payload)
+                else:
+                    self._send(200, gateway.ask(payload))
+            except ValueError as exc:
+                self._send(400, {"error": str(exc)})
+            except UpstreamError as exc:
+                self._send(exc.status, {"error": str(exc)})
+            except Exception as exc:  # keep service alive; do not leak internals
+                print(f"gateway error: {type(exc).__name__}: {exc}", flush=True)
+                self._send(500, {"error": "internal gateway error"})
+
+    return Handler
+
+
+def serve(config: Config) -> None:
+    gateway = HaloGateway(config)
+    server = ThreadingHTTPServer((config.host, config.port), make_handler(gateway))
+    server.daemon_threads = True
+    print(
+        f"Halo Jarvis gateway listening on http://{config.host}:{config.port} "
+        f"(mock={config.mock_model})",
+        flush=True,
+    )
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()

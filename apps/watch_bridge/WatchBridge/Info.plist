@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merge into the Xcode-generated watch app Info.plist. Modern Xcode
+     generates most keys; the load-bearing ones here are WKApplication,
+     WKCompanionAppBundleIdentifier, and the usage descriptions. -->
+<plist version="1.0">
+<dict>
+	<key>WKApplication</key>
+	<true/>
+	<!-- Must match the iPhone bridge app bundle ID. -->
+	<key>WKCompanionAppBundleIdentifier</key>
+	<string>com.hgx.halojarvis</string>
+	<key>CFBundleDisplayName</key>
+	<string>Jarvis</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Dictate questions to Jarvis on your Acer through the iPhone bridge.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Turn dictated questions into text for Jarvis.</string>
+</dict>
+</plist>

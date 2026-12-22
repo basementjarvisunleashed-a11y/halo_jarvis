@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- App Group shared between the watch app and the complication
+     extension so the complication can read the status snapshot.
+     Register the same group ID in the Apple Developer portal / Xcode
+     Signing & Capabilities for BOTH targets. No other entitlements:
+     the watch holds no bridge token and makes no network calls. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.hgx.halojarvis</string>
+	</array>
+</dict>
+</plist>

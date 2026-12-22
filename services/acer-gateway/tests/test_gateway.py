@@ -1,0 +1,99 @@
+import base64
+import json
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
+
+from halo_gateway.config import Config
+from halo_gateway.server import HaloGateway, display_text, make_handler, validate_image
+
+
+class GatewayUnitTests(unittest.TestCase):
+    def test_display_text_truncates(self):
+        self.assertLessEqual(len(display_text("word " * 200)), 280)
+
+    def test_validate_jpeg(self):
+        encoded = base64.b64encode(b"\xff\xd8\xff\xe0hello").decode()
+        self.assertTrue(validate_image(encoded, 1024).startswith("data:image/jpeg"))
+
+    def test_validate_rejects_unknown_image(self):
+        encoded = base64.b64encode(b"not an image").decode()
+        with self.assertRaises(ValueError):
+            validate_image(encoded, 1024)
+
+
+class GatewayHttpTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        config = Config(bridge_token="test-token", mock_model=True, unsloth_model="mock-jarvis")
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(HaloGateway(config)))
+        cls.port = cls.server.server_address[1]
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def request(self, path, payload=None, token=None):
+        data = None if payload is None else json.dumps(payload).encode()
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}{path}",
+            data=data,
+            method="GET" if payload is None else "POST",
+        )
+        req.add_header("Content-Type", "application/json")
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
+        try:
+            with urllib.request.urlopen(req, timeout=5) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read())
+
+    def test_health(self):
+        status, body = self.request("/health")
+        self.assertEqual(status, 200)
+        self.assertTrue(body["ok"])
+
+    def test_auth_required(self):
+        status, _ = self.request("/v1/halo/ask", {"prompt": "hello"})
+        self.assertEqual(status, 401)
+
+    def test_mock_ask(self):
+        status, body = self.request(
+            "/v1/halo/ask",
+            {"prompt": "status report", "mode": "voice", "session_id": "test"},
+            token="test-token",
+        )
+        self.assertEqual(status, 200)
+        self.assertIn("status report", body["answer"])
+        self.assertEqual(body["model"], "mock-jarvis")
+        self.assertIn("display_text", body)
+
+    def test_vision_requires_image(self):
+        status, body = self.request(
+            "/v1/halo/ask",
+            {"prompt": "what is this", "mode": "vision"},
+            token="test-token",
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("image", body["error"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class GatewayStreamTests(unittest.TestCase):
+    def test_stream_events_and_warmup(self):
+        config = Config(bridge_token="test-token", mock_model=True, unsloth_model="mock-jarvis")
+        gateway = HaloGateway(config)
+        events = list(gateway.ask_stream({"prompt": "hello stream", "mode": "text"}))
+        self.assertEqual(events[-1][0], "done")
+        self.assertIn("hello stream", events[-1][1]["answer"])
+        self.assertIn("ttft_ms", events[-1][1])
+        self.assertTrue(gateway.warmup()["ok"])

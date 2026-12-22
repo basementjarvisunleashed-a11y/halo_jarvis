@@ -1,0 +1,45 @@
+name: halo_jarvis_bridge
+description: "Jarvis bridge: Halo glasses (BLE) -> phone -> Acer gateway over Tailscale -> Unsloth local model"
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.4.4 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Official Brilliant SDK, vendored in this repo (commit 8825583).
+  # Path deps keep phone + glasses code pinned to the inspected SDK.
+  simple_brilliant_app:
+    path: ../../vendor/brilliant_sdk/flutter/packages/simple_brilliant_app
+  brilliant_ble:
+    path: ../../vendor/brilliant_sdk/flutter/packages/brilliant_ble
+  brilliant_msg:
+    path: ../../vendor/brilliant_sdk/flutter/packages/brilliant_msg
+  http: ^1.2.2
+  # Already in the SDK dependency tree (brilliant_msg/simple_brilliant_app);
+  # declared directly for photo downscale before upload.
+  image: ^4.2.0
+  logging: ^1.3.0
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.2
+  flutter_tts: ^4.0.2
+  speech_to_text: ^6.6.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Device-side Lua libraries shipped by brilliant_msg; SimpleFrameAppState
+    # uploads every .lua asset to the glasses on Start.
+    - packages/brilliant_msg/lua/battery.min.lua
+    - packages/brilliant_msg/lua/camera.min.lua
+    - packages/brilliant_msg/lua/code.min.lua
+    - packages/brilliant_msg/lua/data.min.lua
+    - packages/brilliant_msg/lua/plain_text.min.lua
+    - assets/frame_app.lua
