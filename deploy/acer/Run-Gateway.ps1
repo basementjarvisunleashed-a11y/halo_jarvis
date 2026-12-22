@@ -94,9 +94,14 @@ Write-Log ("Starting gateway: {0} {1} (bind {2}:{3}, unsloth {4})" -f $pythonExe
 Set-Location $paths.GatewayDir
 
 # Run in the foreground; the scheduled task restarts this wrapper on failure.
-& $pythonExe @pythonArgs $entryPath 2>&1 | ForEach-Object {
-    Add-Content -LiteralPath $logFile -Value ("[{0}] {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $_) -Encoding ASCII
-}
-$exitCode = $LASTEXITCODE
+# Redirect to files (not a pipeline): piping Python stdout through
+# ForEach-Object can terminate the gateway when the pipe closes.
+$stdoutLog = Join-Path $paths.LogDir 'gateway-stdout.log'
+$stderrLog = Join-Path $paths.LogDir 'gateway-stderr.log'
+$proc = Start-Process $pythonExe -ArgumentList (@($pythonArgs) + @($entryPath)) `
+    -WorkingDirectory $paths.GatewayDir -WindowStyle Hidden -PassThru `
+    -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
+$proc.WaitForExit()
+$exitCode = $proc.ExitCode
 Write-Log ("Gateway exited with code {0}." -f $exitCode)
 exit $exitCode

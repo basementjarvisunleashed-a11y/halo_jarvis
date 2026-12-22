@@ -56,3 +56,12 @@ Updated: 2026-12-22
 - PATH `python` is the Microsoft Store stub; real CPython 3.12/3.13 is bundled with Unsloth. Deploy scripts now detect it.
 - Existing Tailscale Funnel exposes the 21 Sats service on 2121. Halo Serve uses its own tailnet-only port and must never Funnel 8765; scripts patched accordingly.
 - Warning: Unsloth listens on LAN and tailnet addresses as well as loopback. Gateway design still keeps its key on the Acer; tightening Unsloth bind is a separate approved change.
+
+## Live Acer deployment (2026-12-22)
+
+- Gateway installed on Acer as scheduled task `HaloJarvisGateway`, running.
+- Health proven locally and through Tailscale Serve HTTPS 8443 (tailnet only).
+- Existing 21 Sats Funnel on 443/2121 untouched; Halo gateway is not Funnel-exposed.
+- Pairing code issued to HgX for phone pairing (single-use per gateway restart).
+- GitHub: https://github.com/basementjarvisunleashed-a11y/halo_jarvis (public)
+- Remaining live proof: real Unsloth ask (GPU was busy with local model work; Unsloth API key not yet created), Flutter/iOS build, Halo arrival/pairing, Watch pairing.
