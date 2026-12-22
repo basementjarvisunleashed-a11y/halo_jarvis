@@ -118,3 +118,24 @@ curl.exe -L -o D:\unsloth\models\halo\Qwen3.5-2B-Q4_K_M.gguf "$base/Qwen3.5-2B-G
 curl.exe -L -o D:\unsloth\models\halo\Qwen3.5-2B-mmproj-F16.gguf "$base/Qwen3.5-2B-GGUF/resolve/main/mmproj-F16.gguf"
 Get-ChildItem D:\unsloth\models\halo | Select-Object Name, Length
 ```
+
+## Epic-speed ruling (HgX, 2026-12-22 17:20 ET) — supersedes the above
+
+"Epic speed only." The resident model flips to the speed challenger:
+**Qwen3.5-2B Q4_K_M + mmproj-F16** (~1.9 GB total, entirely on the 6 GB
+RTX 2060). Qwen3.5-4B Q4_K_M becomes the fallback, loaded only if the 2B
+fails the REA/OCR + instruction gate on real Acer numbers. No Q6, no
+quality-first quant, no big context.
+
+Epic-speed profile, all of it, no exceptions without a measurement:
+- Context 4096, all layers GPU, flash attention, KV q8, thinking OFF.
+- Answer caps: vision 64 tokens, voice/text 80, detail only on request.
+- History: 2 turns, truncated answers stored, stable short system prefix.
+- Photo: 480-512px, JPEG q60-65, centre-crop; OCR exception only.
+- Warmup = real 1-token generation on connect; model stays resident;
+  concurrency 1; phone cancel propagates upstream; nothing else on GPU.
+- Stream tokens, speak first sentence, HUD pages as text arrives.
+- Test MTP/speculative decoding if the Unsloth build exposes it for
+  Qwen3.5 — measure, never assume.
+- Shootout order when GPU access grants: 2B first, gate it, then 4B only
+  as the correctness fallback. Faster correct model is the resident model.

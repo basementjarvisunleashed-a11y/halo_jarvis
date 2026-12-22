@@ -108,7 +108,7 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
       _visionPromptCtrl.text = s.visionPrompt;
     });
     await _tts.setLanguage('en-GB');
-    await _tts.setSpeechRate(0.5);
+    await _tts.setSpeechRate(0.55); // epic-speed: slightly faster speech
     // Sentence-queue TTS: speak() completes per utterance so queued
     // sentences play in order while the rest of the answer streams in.
     await _tts.awaitSpeakCompletion(true);
@@ -324,7 +324,7 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
 
   /// Streaming ask with latency shaving:
   /// - HUD "Jarvis thinking..." is shown before any network/save work.
-  /// - Tokens render to phone/HUD throttled to 80ms (coalesced, trailing
+  /// - Tokens render to phone/HUD throttled to 60ms (coalesced, trailing
   ///   render scheduled) or sentence ends.
   /// - TTS starts on the first clause of >=6 words, then per sentence.
   /// - Cancel aborts the stream; a stream failure before any token
@@ -367,7 +367,12 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
         : '${_systemPromptCtrl.text.trim()}\n\nUser: $prompt';
     final sessionId = _settings?.sessionId ?? 'halo-session';
     final uploadBytes =
-        imageBytes == null ? null : await optimizeImageForUpload(imageBytes);
+        imageBytes == null
+          ? null
+          : await optimizeImageForUpload(imageBytes,
+              policy: mode == 'rea'
+                  ? CapturePolicy.reaOcr
+                  : CapturePolicy.general);
     if (!mounted || generation != _askGeneration) return;
 
     var streamed = '';
@@ -422,11 +427,11 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
           streamed.trimRight().endsWith('.') ||
               streamed.trimRight().endsWith('!') ||
               streamed.trimRight().endsWith('?');
-      if (!force && !sentenceBoundary && nowMs - lastHudMs < 80) {
+      if (!force && !sentenceBoundary && nowMs - lastHudMs < 60) {
         // Coalesce: one trailing render with the latest text, so a
         // paused stream never leaves the HUD stale.
         hudTimer ??= Timer(
-          Duration(milliseconds: 80 - (nowMs - lastHudMs)),
+          Duration(milliseconds: 60 - (nowMs - lastHudMs)),
           () {
             hudTimer = null;
             if (generation == _askGeneration) {

@@ -59,6 +59,7 @@ end
 local rea_mode = false
 local REA_AMBER = 0xFFB000
 
+-- Epic-speed: general capture 480px (REA/OCR 640px), instant Looking state.
 -- Draw one HUD page: JARVIS header + up to 7 lines inside the round display.
 function print_text(parsed_data)
 	clear_display()
@@ -93,7 +94,7 @@ handlers[CAPTURE_SETTINGS_MSG] = function(parsed_data)
 	local rc, err
 	if IS_HALO then
 		rc, err = pcall(camera.capture_and_send,
-			{resolution = 640, quality = parsed_data.quality})
+			{resolution = rea_mode and 640 or 480, quality = parsed_data.quality})
 	else
 		rc, err = pcall(camera.capture_and_send, parsed_data)
 	end

@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 /// Transport only: envelopes in/out over the native WCSession handler
 /// (ios/Runner/WatchConnectivityHandler.swift). Ask routing, streaming,
 /// and HUD/TTS live in main.dart; this class builds/parses envelopes and
-/// throttles token relay to the watch (max one message per 150 ms,
+/// throttles token relay to the watch (max one message per 80 ms,
 /// coalescing deltas, seq starting at 1).
 class WatchBridge {
   WatchBridge({
@@ -103,13 +103,13 @@ class WatchBridge {
 }
 
 /// Coalesces streamed token deltas for the watch: at most one `token`
-/// message per [interval] (150 ms per contract), seq from 1 upward.
+/// message per [interval] (80 ms, epic-speed calibration), seq from 1 upward.
 /// Call [flush] before sending the final answer so no delta is lost.
 class WatchTokenRelay {
   WatchTokenRelay({
     required this.bridge,
     required this.targetId,
-    this.interval = const Duration(milliseconds: 100),
+    this.interval = const Duration(milliseconds: 80),
   });
 
   final WatchBridge bridge;

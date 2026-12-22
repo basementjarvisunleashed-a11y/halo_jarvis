@@ -76,10 +76,17 @@ def tailscale_ms(rng, scenario: str, keepalive: bool) -> float:
 def gateway_ms(rng):            # MEASURED mock: p50 0.24, burst p95 4.22
     return logn(rng, 0.4, 0.9)
 
-def ttft_ms(rng, vision: bool, warm: bool) -> float:
+def ttft_ms(rng, vision: bool, warm: bool, model: str = "35b") -> float:
+    if model == "4b":
+        # ESTIMATE: Qwen3-VL-4B Q4_K_M entirely on RTX 2060 6 GB,
+        # 4096 context, flash attention, warm KV/prefix cache.
+        base = logn(rng, 250, 0.45)
+        if vision:
+            base += logn(rng, 350, 0.5)
+        if not warm:
+            base += tri(rng, 200, 600, 1800)
+        return base
     # ESTIMATE: Qwen4-35B-A3B UD-Q4_K_M, RTX 2060 6 GB, heavy RAM offload.
-    # Short prompt prefill; vision adds image-token prefill. Cold = model
-    # cache / connection / KV cold after idle.
     base = logn(rng, 1400, 0.55)
     if vision:
         base += logn(rng, 1100, 0.6)
@@ -87,7 +94,10 @@ def ttft_ms(rng, vision: bool, warm: bool) -> float:
         base += tri(rng, 600, 1800, 5000)
     return base
 
-def decode_tok_s(rng) -> float:
+def decode_tok_s(rng, model: str = "35b") -> float:
+    if model == "4b":
+        # ESTIMATE: 4B Q4_K_M fully GPU-resident on RTX 2060.
+        return tri(rng, 25, 40, 65)
     # ESTIMATE: A3B active params but RAM-offloaded on RTX 2060 6 GB.
     return tri(rng, 4, 9, 18)
 
@@ -98,7 +108,7 @@ def tts_first_ms(rng):          # ESTIMATE: phone TTS synth to first audio
 
 def simulate(rng: random.Random, *, vision=True, scenario="city",
              streaming=True, sentence_tts=True, token_cap=220,
-             downscale=True, warm=True, keepalive=True) -> dict:
+             downscale=True, warm=True, keepalive=True, model="35b") -> dict:
     """One end-to-end sample. Returns component + milestone times (ms)."""
     c = {}
     c["capture"] = capture_ms(rng) if vision else tri(rng, 30, 60, 140)
@@ -107,9 +117,9 @@ def simulate(rng: random.Random, *, vision=True, scenario="city",
     c["phone"] = phone_ms(rng, downscale and vision)
     c["tailscale"] = tailscale_ms(rng, scenario, keepalive)
     c["gateway"] = gateway_ms(rng)
-    c["ttft"] = ttft_ms(rng, vision, warm)
-    rate = decode_tok_s(rng)
-    first_sentence_tokens = tri(rng, 14, 24, 40)
+    c["ttft"] = ttft_ms(rng, vision, warm, model)
+    rate = decode_tok_s(rng, model)
+    first_sentence_tokens = tri(rng, 8, 12, 18) if model == "4b" else tri(rng, 14, 24, 40)
     total_tokens = min(token_cap, tri(rng, 90, 170, 320)) if token_cap else tri(rng, 200, 380, 650)
     c["decode_first_sentence"] = first_sentence_tokens / rate * 1000
     c["decode_full"] = total_tokens / rate * 1000
@@ -171,10 +181,15 @@ def main() -> None:
             "decode_first_sentence", "decode_full", "tts_first",
             "hud_thinking", "first_token", "first_spoken", "full_answer"]
     opt = run(n, seed, **OPTIMIZED)
+    epic = run(n, seed, model="4b", **OPTIMIZED)
+    epic_text = run(n, seed, model="4b", vision=False, **OPTIMIZED)
     base = run(n, seed, **BASELINE)
     result = {
         "runs": n, "seed": seed,
         "optimized_vision_city": summarize(opt, keys),
+        "epic_speed_4b_vision_city": summarize(epic, keys),
+        "epic_speed_4b_text_city": summarize(epic_text, ["first_token", "first_spoken", "full_answer"]),
+        "epic_tok_s": summarize(epic, ["tok_s"]),
         "baseline_naive": summarize(base, ["first_token", "first_spoken", "full_answer"]),
         "sensitivity_first_spoken": sensitivity(opt),
         "jpeg_kb": summarize(opt, ["jpeg_kb"]),
@@ -233,6 +248,15 @@ def main() -> None:
         print(f"  {name:<32} p50 {v['p50_shaved_s']:6.2f}s  p95 {v['p95_shaved_s']:6.2f}s")
     b = result["baseline_naive"]["first_spoken"]
     o = result["optimized_vision_city"]["first_spoken"]
+    e = result["epic_speed_4b_vision_city"]
+    et = result["epic_speed_4b_text_city"]
+    print("\nEPIC SPEED: Qwen3-VL-4B Q4_K_M entirely on GPU (ESTIMATES)")
+    print(f"  vision first token  p50 {s(e['first_token']['p50'])}  p95 {s(e['first_token']['p95'])}")
+    print(f"  vision first spoken p50 {s(e['first_spoken']['p50'])}  p95 {s(e['first_spoken']['p95'])}")
+    print(f"  vision full answer  p50 {s(e['full_answer']['p50'])}  p95 {s(e['full_answer']['p95'])}")
+    print(f"  text   first token  p50 {s(et['first_token']['p50'])}  p95 {s(et['first_token']['p95'])}")
+    print(f"  text   first spoken p50 {s(et['first_spoken']['p50'])}  p95 {s(et['first_spoken']['p95'])}")
+    print(f"  decode p50 {result['epic_tok_s']['tok_s']['p50']:.0f} tok/s (ESTIMATE)")
     print(f"\nNaive first-spoken p50 {s(b['p50'])} p95 {s(b['p95'])} -> "
           f"optimized p50 {s(o['p50'])} p95 {s(o['p95'])}")
 
