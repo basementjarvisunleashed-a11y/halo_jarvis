@@ -75,3 +75,46 @@ vision TTFT, and answer correctness on a fixed photo set at 640px vs 512px.
 - No tuning claim without the before/after numbers in this file.
 
 @basementjarvisu · basementjarvisunleashed@gmail.com
+
+## Model shootout amendment (2026-12-22, Unsloth room)
+
+Requirement restated: RTX 2060 **6 GB VRAM** (DXDIAG-verified), weights +
+mmproj + KV entirely on GPU, vision included, speed law with REA/OCR
+quality gate. The earlier Qwen3-VL-4B pick is now the control, not the
+presumed winner — a newer generation fits the same envelope:
+
+| Candidate (Unsloth GGUF) | Weights | mmproj-F16 | Total | Vendor vision scores |
+|---|---:|---:|---:|---|
+| **Qwen3.5-4B Q4_K_M** | 2.74 GB | 0.67 GB | **3.41 GB** | MMMU 77.6, RealWorldQA 79.5, OCRBench 85.0 |
+| Qwen3.5-2B Q4_K_M | 1.19 GiB | 0.62 GiB | ~1.9 GB | MMMU 64.2, RealWorldQA 74.5, OCRBench 84.5 |
+| Qwen3-VL-4B Q4_K_M (control, on Acer) | 2.5 GB | 0.84 GB | 3.34 GB | MMMU 70.8, RealWorldQA 73.2, OCRBench 80.8 |
+| Gemma 4 E2B QAT UD-Q4_K_XL | 2.62 GB | ~0.99 GB | ~3.6 GB | audio-native; OCR/instruction behind Qwen |
+| Gemma 4 E4B Q4_K_M | 4.98 GB | ~0.99 GB | ~6.0 GB + KV | does not fit 6 GB with KV — out |
+
+Ruling: **Qwen3.5-4B Q4_K_M + mmproj-F16 is the predicted resident model** —
+same footprint as the Qwen3-VL-4B control, a generation newer, materially
+stronger on the glasses-relevant scores, hybrid architecture with a smaller
+KV footprint. Qwen3.5-2B is the speed challenger: it takes the resident slot
+only if it passes the REA/OCR + instruction gate *and* beats the 4B by >30%
+on TTFT-to-first-sentence; a fast wrong answer is still wrong. Q6_K of
+either is a quality fallback, not the speed default.
+
+Settings for the shootout (identical for every candidate): context 4096,
+all layers GPU, flash attention on, KV q8 if offered, thinking OFF,
+temperature 0.3, mode caps per move 3 above, warmup generation before
+timing, concurrency 1, GPU otherwise idle. Measure text TTFT, vision TTFT
+(512px photo), decode tok/s, first-sentence time, complete-answer p50/p95,
+peak VRAM, and a fixed REA/OCR photo set scored pass/fail. Record results
+here; no resident-model claim until this table has real Acer numbers.
+
+Download (only after HgX grants GPU access; Acer PowerShell paste):
+
+```powershell
+New-Item -ItemType Directory -Force D:\unsloth\models\halo | Out-Null
+$base = 'https://huggingface.co/unsloth'
+curl.exe -L -o D:\unsloth\models\halo\Qwen3.5-4B-Q4_K_M.gguf "$base/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf"
+curl.exe -L -o D:\unsloth\models\halo\Qwen3.5-4B-mmproj-F16.gguf "$base/Qwen3.5-4B-GGUF/resolve/main/mmproj-F16.gguf"
+curl.exe -L -o D:\unsloth\models\halo\Qwen3.5-2B-Q4_K_M.gguf "$base/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf"
+curl.exe -L -o D:\unsloth\models\halo\Qwen3.5-2B-mmproj-F16.gguf "$base/Qwen3.5-2B-GGUF/resolve/main/mmproj-F16.gguf"
+Get-ChildItem D:\unsloth\models\halo | Select-Object Name, Length
+```

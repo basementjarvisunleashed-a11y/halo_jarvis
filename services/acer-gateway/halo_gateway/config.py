@@ -32,7 +32,7 @@ class Config:
     max_body_bytes: int = 8 * 1024 * 1024
     max_image_bytes: int = 4 * 1024 * 1024
     max_prompt_chars: int = 8000
-    session_turns: int = 4
+    session_turns: int = 2  # history diet: fewer prefill tokens
     max_tokens: int = 220
     temperature: float = 0.3
     model_cache_seconds: int = 300
@@ -40,10 +40,14 @@ class Config:
     max_concurrent_asks: int = 2
     mock_token_delay_ms: int = 0
     pairing_code: str = ""
+    history_answer_chars: int = 320
+    history_user_chars: int = 240
+    warmup_interval_seconds: int = 240
+    # Static-first, prefix-cache friendly: never interpolate time/user data.
     system_prompt: str = (
-        "You are Jarvis on Halo glasses. Answer in one to three short sentences "
-        "unless detail is requested. With an image, state only visible facts and "
-        "flag uncertainty. Never claim an action happened without tool proof."
+        "Jarvis on Halo glasses. First sentence <=12 words. "
+        "1-3 short sentences total. Image: visible facts only, flag doubt. "
+        "Never claim an action happened without proof."
     )
 
     @classmethod
@@ -63,7 +67,7 @@ class Config:
             max_body_bytes=_int("HALO_MAX_BODY_BYTES", 8 * 1024 * 1024),
             max_image_bytes=_int("HALO_MAX_IMAGE_BYTES", 4 * 1024 * 1024),
             max_prompt_chars=_int("HALO_MAX_PROMPT_CHARS", 8000),
-            session_turns=_int("HALO_SESSION_TURNS", 4),
+            session_turns=_int("HALO_SESSION_TURNS", 2),
             max_tokens=_int("HALO_MAX_TOKENS", 220),
             temperature=float(os.getenv("HALO_TEMPERATURE", "0.3")),
             model_cache_seconds=_int("HALO_MODEL_CACHE_SECONDS", 300),
@@ -71,6 +75,9 @@ class Config:
             max_concurrent_asks=_int("HALO_MAX_CONCURRENT_ASKS", 2),
             mock_token_delay_ms=_int("HALO_MOCK_TOKEN_DELAY_MS", 0),
             pairing_code=os.getenv("HALO_PAIRING_CODE", ""),
+            history_answer_chars=_int("HALO_HISTORY_ANSWER_CHARS", 320),
+            history_user_chars=_int("HALO_HISTORY_USER_CHARS", 240),
+            warmup_interval_seconds=_int("HALO_WARMUP_INTERVAL_SECONDS", 240),
             system_prompt=os.getenv("HALO_SYSTEM_PROMPT", cls.system_prompt),
         )
 

@@ -10,6 +10,7 @@ import threading
 import time
 import uuid
 from collections import defaultdict, deque
+from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Iterator
 
@@ -18,32 +19,22 @@ from .config import Config
 from .unsloth import UnslothClient, UpstreamError
 
 
-# Jarvis feature modes: name -> (system-prompt suffix, HUD display limit).
-# Base modes text/voice/vision keep the configured system prompt unchanged.
+# Jarvis modes: name -> (short static suffix, HUD limit, max_tokens).
+# Static-first prompts: base + suffix is byte-identical per mode, so the
+# upstream prefix/KV cache hits; history and user turn come after.
 JARVIS_MODES: dict[str, tuple[str, int]] = {
-    "rea": ("REA mode: real-estate and surroundings awareness. Identify what is "
-            "seen or asked about, state risks and next actions plainly, never "
-            "invent prices, ownership, or legal facts.", 280),
-    "bench": ("Bench mode: hands-on engineering copilot. One safe step at a "
-              "time, name the tool and the check, warn before anything "
-              "irreversible, never claim a step worked without proof.", 240),
-    "stack": ("Stack mode: read-only status only. Summarise the Bitcoin node, "
-              "Lightning, gateway, and model state from what is supplied; "
-              "never instruct spending, channel, seed, or password actions.", 200),
-    "drill": ("Drill mode: Security+ teach-back. Ask one question, wait, then "
-              "grade the answer, correct it, and give one memory hook. Short "
-              "questions, no lecture dumps.", 280),
-    "family": ("Family mode: warm, simple, child-safe. Short sentences, no "
-               "scary detail, suggest a shared activity when it fits.", 200),
-    "translate": ("Translate mode: give the translation first, then one line "
-                  "of pronunciation or usage only if useful. Preserve names "
-                  "and numbers exactly.", 280),
-    "compass": ("Compass mode: orientation only. Direction, landmark, and "
-                "next turn in the fewest words; say when heading is unknown "
-                "instead of guessing.", 160),
-    "memory": ("Memory mode: recall prompt. Surface what was supplied in this "
-               "session, label uncertainty, never fabricate personal facts.", 240),
+    "rea": ("REA: seen facts, risks, next action. Never invent price/owner/legal facts.", 280),
+    "bench": ("Bench: one safe step, tool + check, warn before irreversible.", 240),
+    "stack": ("Stack: read-only status only, from supplied data. No spend/seed/password actions.", 200),
+    "drill": ("Drill: Security+ teach-back. One short question or grade + hook.", 280),
+    "family": ("Family: warm, simple, child-safe, short.", 200),
+    "translate": ("Translate: translation first, one usage line max.", 280),
+    "compass": ("Compass: direction, landmark, next turn. Fewest words.", 160),
+    "memory": ("Memory: supplied facts only, label doubt, never fabricate.", 240),
 }
+MODE_MAX_TOKENS = {"rea": 160, "bench": 160, "stack": 120, "drill": 80,
+                   "family": 100, "translate": 60, "compass": 40, "memory": 120,
+                   "text": 160, "voice": 120, "vision": 160}
 BASE_MODES = {"text", "voice", "vision"}
 ALL_MODES = BASE_MODES | set(JARVIS_MODES)
 
@@ -108,10 +99,15 @@ class HaloGateway:
         self.pairing_used = False
         self.metrics = {"asks": 0, "errors": 0, "latency_ms_total": 0, "ttft_ms_total": 0, "streams": 0}
         self._system_by_mode = {
-            mode: config.system_prompt + (f" {suffix}" if suffix else "")
+            mode: config.system_prompt + f" {suffix}"
             for mode, (suffix, _limit) in JARVIS_MODES.items()
         }
         self._hud_by_mode = {mode: limit for mode, (_s, limit) in JARVIS_MODES.items()}
+        # Per-mode clients carry per-mode max_tokens (client reads config).
+        self._client_by_mode = {
+            mode: UnslothClient(replace(config, max_tokens=min(config.max_tokens, mt)))
+            for mode, mt in MODE_MAX_TOKENS.items()
+        }
 
     def status(self) -> dict[str, Any]:
         upstream: dict[str, Any] = {"reachable": False}
@@ -135,6 +131,8 @@ class HaloGateway:
             "modes": sorted(ALL_MODES),
             "limits": {
                 "max_tokens": self.config.max_tokens,
+                "mode_max_tokens": {m: min(self.config.max_tokens, mt) for m, mt in MODE_MAX_TOKENS.items()},
+                "warmup_interval_seconds": self.config.warmup_interval_seconds,
                 "session_turns": self.config.session_turns,
                 "max_concurrent_asks": self.config.max_concurrent_asks,
             },
@@ -191,23 +189,24 @@ class HaloGateway:
             *history,
             {"role": "user", "content": user_content},
         ]
-        return prompt, mode, session_id, history_content, messages, hud_limit
+        return prompt, mode, session_id, history_content, self._client_by_mode[mode], messages, hud_limit
 
     def _remember(self, session_id: str, history_content: str, answer: str) -> None:
         with SESSION_LOCK:
             turns = SESSIONS.setdefault(
                 session_id, deque(maxlen=max(2, self.config.session_turns * 2))
             )
-            turns.append({"role": "user", "content": history_content})
-            turns.append({"role": "assistant", "content": answer})
+            # History diet: truncated turns = fewer prefill tokens next ask.
+            turns.append({"role": "user", "content": history_content[: self.config.history_user_chars]})
+            turns.append({"role": "assistant", "content": answer[: self.config.history_answer_chars]})
 
     def ask(self, payload: dict[str, Any]) -> dict[str, Any]:
-        _, mode, session_id, history_content, messages, hud_limit = self._prepare(payload)
+        _, mode, session_id, history_content, client, messages, hud_limit = self._prepare(payload)
         if not self.ask_slots.acquire(timeout=30):
             raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
         started = time.monotonic()
         try:
-            answer, model = self.client.chat(messages)
+            answer, model = client.chat(messages)
         except Exception:
             self._record(round((time.monotonic() - started) * 1000), error=True)
             raise
@@ -227,7 +226,7 @@ class HaloGateway:
         }
 
     def ask_stream(self, payload: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
-        _, mode, session_id, history_content, messages, hud_limit = self._prepare(payload)
+        _, mode, session_id, history_content, client, messages, hud_limit = self._prepare(payload)
         if not self.ask_slots.acquire(timeout=30):
             raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
         started = time.monotonic()
@@ -235,7 +234,7 @@ class HaloGateway:
         parts: list[str] = []
         model = ""
         try:
-            for token, model in self.client.chat_stream(messages):
+            for token, model in client.chat_stream(messages):
                 if ttft_ms is None:
                     ttft_ms = round((time.monotonic() - started) * 1000)
                 parts.append(token)
@@ -428,8 +427,20 @@ def make_handler(gateway: HaloGateway):
     return Handler
 
 
+def _warmup_loop(gateway: HaloGateway) -> None:
+    # Keep model-id cache + upstream connection hot; no generation.
+    while True:
+        time.sleep(max(30, gateway.config.warmup_interval_seconds))
+        try:
+            gateway.warmup()
+        except Exception:
+            pass
+
+
 def serve(config: Config) -> None:
     gateway = HaloGateway(config)
+    if config.warmup_interval_seconds > 0 and not config.mock_model:
+        threading.Thread(target=_warmup_loop, args=(gateway,), daemon=True).start()
     server = ThreadingHTTPServer((config.host, config.port), make_handler(gateway))
     server.daemon_threads = True
     print(

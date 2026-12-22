@@ -9,12 +9,14 @@ class HudPager {
 
   List<String> _lines = [];
   int _page = 0;
+  String _lastText = '';
 
   int get pageCount =>
       _lines.isEmpty ? 1 : (_lines.length + linesPerPage - 1) ~/ linesPerPage;
   int get pageIndex => _page;
 
   void setText(String text) {
+    _lastText = text;
     _lines = _wrap(text);
     _page = 0;
   }
@@ -22,12 +24,15 @@ class HudPager {
   /// Streaming update: replace text without yanking the reader back to
   /// page 1 on every token batch. Page is clamped to the new page count.
   void updateStreamingText(String text) {
+    if (text == _lastText) return; // coalesced render, nothing new
+    _lastText = text;
     _lines = _wrap(text);
     if (_page >= pageCount) _page = pageCount - 1;
     if (_page < 0) _page = 0;
   }
 
   void clear() {
+    _lastText = '';
     _lines = [];
     _page = 0;
   }

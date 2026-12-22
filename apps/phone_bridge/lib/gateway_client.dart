@@ -46,8 +46,14 @@ class GatewayClient {
     return Uri.parse('$base$path');
   }
 
+  // Connection reuse: keep-alive + gzip responses. Request bodies are NOT
+  // gzipped by decision: payload is base64 JPEG (incompressible, +33%
+  // already) and the gateway has no request-decode path; compression
+  // would burn phone CPU for ~0 bytes. See docs/latency-layers-transport.md.
   Map<String, String> get _headers => {
         'Content-Type': 'application/json',
+        'Connection': 'keep-alive',
+        'Accept-Encoding': 'gzip',
         if (token.isNotEmpty) 'Authorization': 'Bearer $token',
       };
 
@@ -125,15 +131,48 @@ class GatewayClient {
   /// Fire-and-forget connection warm-up: establishes/reuses the keep-alive
   /// connection so the first real ask skips handshake latency. Errors are
   /// swallowed; the real ask surfaces them properly.
+  /// DNS + TLS + Tailscale path warmup. One /health round trip resolves
+  /// MagicDNS, completes the TLS handshake, and parks a keep-alive
+  /// connection in the shared client pool, so the first ask pays none of
+  /// it. Call on app launch, settings save, and Halo connect.
   Future<void> warmUp() async {
     try {
       await health();
+      _lastWarmUp = DateTime.now();
     } catch (_) {
       // best effort only
     }
   }
 
+  DateTime? _lastWarmUp;
+
+  /// True when a warmup landed recently enough that the pooled
+  /// connection is likely still alive (server keep-alive window).
+  bool get connectionWarm =>
+      _lastWarmUp != null &&
+      DateTime.now().difference(_lastWarmUp!) < const Duration(seconds: 55);
+
+  /// Non-streaming ask with one retry on transport failure. Safe: no
+  /// answer was received, so no duplicate speech/HUD state can occur.
+  /// HTTP errors (4xx/5xx) are never retried.
   Future<HaloAnswer> ask({
+    required String prompt,
+    required String mode,
+    required String sessionId,
+    Uint8List? imageBytes,
+  }) async {
+    try {
+      return await _askOnce(
+          prompt: prompt, mode: mode, sessionId: sessionId, imageBytes: imageBytes);
+    } on GatewayException {
+      rethrow;
+    } catch (_) {
+      return _askOnce(
+          prompt: prompt, mode: mode, sessionId: sessionId, imageBytes: imageBytes);
+    }
+  }
+
+  Future<HaloAnswer> _askOnce({
     required String prompt,
     required String mode, // text | vision | voice
     required String sessionId,
@@ -158,7 +197,29 @@ class GatewayClient {
   /// [HaloDoneEvent]. Throws [GatewayException] on HTTP/SSE error so the
   /// caller can fall back to [ask] when no token was received yet.
   /// Cancelling the subscription aborts the HTTP response stream.
+  /// Streaming ask with one retry ONLY before the first token. After a
+  /// token, retrying would duplicate speech, so errors propagate.
   Stream<HaloStreamEvent> askStream({
+    required String prompt,
+    required String mode,
+    required String sessionId,
+    Uint8List? imageBytes,
+  }) async* {
+    var sawToken = false;
+    try {
+      await for (final e in _askStreamOnce(
+          prompt: prompt, mode: mode, sessionId: sessionId, imageBytes: imageBytes)) {
+        if (e is HaloTokenEvent) sawToken = true;
+        yield e;
+      }
+    } catch (_) {
+      if (sawToken) rethrow;
+      yield* _askStreamOnce(
+          prompt: prompt, mode: mode, sessionId: sessionId, imageBytes: imageBytes);
+    }
+  }
+
+  Stream<HaloStreamEvent> _askStreamOnce({
     required String prompt,
     required String mode,
     required String sessionId,

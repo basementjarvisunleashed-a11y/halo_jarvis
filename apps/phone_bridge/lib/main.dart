@@ -80,6 +80,9 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
   String? _activeWatchAskId;
   Future<void> Function()? _pendingWatchAsk;
   Future<void> _ttsQueue = Future<void>.value();
+  // Bumped on every new ask/cancel so queued utterances from a stale
+  // answer can never speak over the current one.
+  int _ttsGeneration = 0;
 
   _HaloJarvisAppState() {
     Logger.root.level = Level.INFO;
@@ -109,6 +112,14 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
     // Sentence-queue TTS: speak() completes per utterance so queued
     // sentences play in order while the rest of the answer streams in.
     await _tts.awaitSpeakCompletion(true);
+    // Pre-warm the speech engine at launch: first real utterance then
+    // skips synthesizer/voice cold-start (est. 200-400ms saved).
+    unawaited(() async {
+      try {
+        await _tts.speak(' ');
+        await _tts.stop();
+      } catch (_) {}
+    }());
     _speechReady = await _speech.initialize(
       onError: (e) => _setError('Speech input: ${e.errorMsg}'),
       onStatus: (status) {
@@ -313,8 +324,9 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
 
   /// Streaming ask with latency shaving:
   /// - HUD "Jarvis thinking..." is shown before any network/save work.
-  /// - Tokens render to phone/HUD throttled to ~120ms or sentence ends.
-  /// - TTS starts on the first complete sentence, queued in order.
+  /// - Tokens render to phone/HUD throttled to 80ms (coalesced, trailing
+  ///   render scheduled) or sentence ends.
+  /// - TTS starts on the first clause of >=6 words, then per sentence.
   /// - Cancel aborts the stream; a stream failure before any token
   ///   falls back to the non-streaming ask (no duplicate speech).
   Future<void> _ask({
@@ -342,6 +354,8 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
     });
     // Immediate feedback before save/network: perceived latency starts here.
     unawaited(_showHud('Jarvis thinking...'));
+    // New ask kills any stale speech queue from the previous answer.
+    _ttsGeneration++;
     await _tts.stop();
     _ttsQueue = Future<void>.value();
     await _saveSettings();
@@ -363,19 +377,31 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
     final hudClock = Stopwatch()..start();
     var lastHudMs = -1000;
 
+    final ttsGen = _ttsGeneration;
     void queueSpeech(String sentence) {
       final text = sentence.trim();
       if (text.isEmpty) return;
       spokeAnything = true;
       _ttsQueue = _ttsQueue.then((_) async {
-        if (generation != _askGeneration) return;
+        if (generation != _askGeneration || ttsGen != _ttsGeneration) return;
         await _tts.speak(text);
       });
     }
 
-    // Speak every complete sentence currently in the buffer; keep the
-    // trailing fragment for the next token batch / final flush.
+    // First speech starts at the first clause of >=6 words (comma /
+    // semicolon / colon / dash boundary), not the full sentence: at
+    // ~10 tok/s decode that shaves an estimated 0.5-2s to first audio.
+    // Later speech drains per complete sentence to avoid choppiness.
     void drainSentences({bool flush = false}) {
+      if (!spokeAnything && !flush) {
+        final clause =
+            RegExp(r"""^[^.!?,;:]+[,;:—-]\s*""").matchAsPrefix(ttsBuffer);
+        if (clause != null &&
+            clause.group(0)!.trim().split(RegExp(r'\s+')).length >= 6) {
+          queueSpeech(clause.group(0)!);
+          ttsBuffer = ttsBuffer.substring(clause.end);
+        }
+      }
       final pattern = RegExp(r"""[^.!?]+[.!?]+["')\]]*\s*""");
       var match = pattern.matchAsPrefix(ttsBuffer);
       while (match != null) {
@@ -389,13 +415,29 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
       }
     }
 
+    Timer? hudTimer;
     Future<void> renderStream({required bool force}) async {
       final nowMs = hudClock.elapsedMilliseconds;
       final sentenceBoundary =
           streamed.trimRight().endsWith('.') ||
               streamed.trimRight().endsWith('!') ||
               streamed.trimRight().endsWith('?');
-      if (!force && !sentenceBoundary && nowMs - lastHudMs < 120) return;
+      if (!force && !sentenceBoundary && nowMs - lastHudMs < 80) {
+        // Coalesce: one trailing render with the latest text, so a
+        // paused stream never leaves the HUD stale.
+        hudTimer ??= Timer(
+          Duration(milliseconds: 80 - (nowMs - lastHudMs)),
+          () {
+            hudTimer = null;
+            if (generation == _askGeneration) {
+              unawaited(renderStream(force: true));
+            }
+          },
+        );
+        return;
+      }
+      hudTimer?.cancel();
+      hudTimer = null;
       lastHudMs = nowMs;
       if (mounted) setState(() => _answer = streamed);
       _pager.updateStreamingText(streamed);
@@ -404,6 +446,8 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
 
     Future<void> finishWith(HaloAnswer res, {bool fallback = false}) async {
       if (!mounted || generation != _askGeneration) return;
+      hudTimer?.cancel();
+      hudTimer = null;
       // Speak any tail the stream had not delivered yet, without repeats.
       if (res.answer.startsWith(streamed) && res.answer.length > streamed.length) {
         ttsBuffer += res.answer.substring(streamed.length);
@@ -503,6 +547,7 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
     await _askSub?.cancel();
     _askSub = null;
     if (_askDone != null && !_askDone!.isCompleted) _askDone!.complete();
+    _ttsGeneration++;
     await _tts.stop();
     _ttsQueue = Future<void>.value();
     if (mounted) setState(() => _busy = false);
@@ -865,7 +910,7 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
         if (_answer.isEmpty)
           const Text(
             'Answers stream here token by token. Speech starts on the '
-            'first complete sentence.',
+            'first clause, then sentences.',
             style: TextStyle(color: Colors.grey),
           )
         else
