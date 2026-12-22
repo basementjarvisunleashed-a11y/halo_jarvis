@@ -1,0 +1,32 @@
+# Halo model — small, fast, entirely on GPU
+
+GPU: RTX 2060, 6144 MiB. Requirement: weights + vision projector + KV cache
+all in VRAM, no RAM offload, vision included (Halo camera asks).
+
+## Pick: unsloth/Qwen3-VL-4B-Instruct-GGUF, Q6_K
+
+- Model file 3.08 GiB + mmproj-F16 0.78 GiB = 3.86 GiB on disk (downloaded
+  to Acer D:\unsloth\models\halo\, 2026-12-22)
+- Leaves ~2.2 GiB for KV cache at 8K context + runtime: entirely on GPU
+- Vision-language: camera asks, OCR/REA, bench; strong instruction following
+- Q6_K near-lossless vs Q4, still fast; Q8_0 (4.3+0.84) too tight with KV
+
+## Alternatives considered
+
+| Model | Fit 6GB | Vision | Verdict |
+|---|---|---|---|
+| Qwen3-VL-8B Q3_K_M | ~6.0 GiB @8K, no headroom | yes | smarter, borderline, slower |
+| Qwen3-VL-4B Q6_K | ~3.9 GiB + KV | yes | **pick: speed + headroom** |
+| Gemma 3 4B Q4 | fits | yes | weaker OCR/instructions |
+| Text-only 8B Q4 | fits | no | no camera asks |
+
+## Run settings (Unsloth)
+
+- Load Qwen3-VL-4B-Instruct-Q6_K.gguf + mmproj-F16.gguf
+- Context 8192, all layers GPU, flash attention on, KV cache q8 if offered
+- Gateway defaults already: 220 max tokens, temp 0.3, streaming
+
+## Proof pending
+
+Real TTFT/decode numbers after last 21 Sats paste: HgX grants GPU access,
+then benchmark text + vision asks through gateway, record p50/p95 here.
