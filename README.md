@@ -24,14 +24,14 @@
 </div>
 
 ```text
-Halo glasses (Lua HUD, camera, button)
+Halo glasses (Lua HUD)
   | Bluetooth LE
-iPhone Pro Max bridge (primary) ---- Apple Watch companion (glance + trigger)
-iPad console (universal)              Android bridge (backup only)
-  | Tailscale only (Serve HTTPS, never Funnel)
-Acer gateway (Python, loopback, DPAPI secrets)
-  | loopback OpenAI-compatible API
-Unsloth local model (your hardware, your weights, your rules)
+iPhone bridge + Watch
+iPad console / Android
+  | Tailscale Serve only
+Acer gateway (loopback)
+  | loopback API
+Unsloth abliterated model
 ```
 
 ## MuseLink extraction (2026-12-23)
