@@ -430,10 +430,18 @@ class MemoryCardStore:
     via the API (deliberate capture), never auto-harvested. In-memory,
     capped, newest first; search is substring over title/body/tags."""
 
-    def __init__(self, cap: int = 500) -> None:
+    def __init__(self, cap: int = 0, path: str | None = None) -> None:
+        # cap 0 = unlimited (local disk is the only limit).
+        # path / HALO_MEMORY_FILE = JSON persistence across restarts.
         self._lock = threading.Lock()
         self._cards: list[dict[str, Any]] = []
         self._cap = cap
+        self._path = path or os.environ.get("HALO_MEMORY_FILE")
+        if self._path and os.path.exists(self._path):
+            try:
+                self._cards = json.loads(open(self._path).read())
+            except Exception:
+                self._cards = []
 
     def add(self, title: str, body: str, tags: list[str] | None = None) -> dict[str, Any]:
         card = {"id": uuid.uuid4().hex[:12], "title": str(title)[:120],
@@ -442,7 +450,10 @@ class MemoryCardStore:
                 "created_at": time.time()}
         with self._lock:
             self._cards.insert(0, card)
-            del self._cards[self._cap:]
+            if self._cap:
+                del self._cards[self._cap:]
+            if self._path:
+                atomic_write_json(self._path, self._cards)
         return card
 
     def list(self, query: str = "") -> list[dict[str, Any]]:
