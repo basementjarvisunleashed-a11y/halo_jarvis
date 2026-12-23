@@ -61,3 +61,15 @@ project. This file is your mission after the MuseLink extraction
   HALO_SYSTEM_PROMPT (one-two sentences, never mention images unless provided).
 - Clipboard trap: copying a script overwrites a copied API key. Save the key
   to a temp file first, run the script, delete the temp file.
+
+## MuseLink tailnet-only — proven 2026-12-23
+- MuseLink switched Funnel (public) -> Tailscale Serve (tailnet-only),
+  HTTPS port 10000, same address. Remote-approval high-risk PIN set.
+- Jarvis cloud VM is tailnet-enrolled; connector helper reaches MuseLink
+  only through the runtime proxy port 3130 (ordinary networking cannot).
+  Health + connection verified after switch: exposure tailnet,
+  tailnet_only true, pin_configured true.
+- Serve switch via API confirmation dialog did not surface; GUI
+  Connection tab (Provider -> Tailscale Serve, port 10000, Apply) worked.
+- Port map: 8443 Halo gateway Serve, 10000 MuseLink Serve, 8888 Unsloth
+  loopback, 8765 gateway loopback. Never Funnel for gateway or MuseLink.
