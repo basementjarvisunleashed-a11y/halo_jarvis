@@ -1,3 +1,5 @@
+# /console dashboard: MuseLink-inspired, zero external assets,
+# token in memory only, no CDN/telemetry. Tailnet door only.
 """Halo console: frontend inspired by MuseLink's dashboard (MIT).
 
 Dark sidebar workbench, overview cards, task/feed/token/policy panels.

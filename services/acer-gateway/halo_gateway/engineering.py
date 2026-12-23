@@ -1,3 +1,6 @@
+# Engineering extraction layer: tokens/tasks/uploads/search/audit.
+# Patterns ported natively from MuseLink (MIT); see docs/engineering-extraction.md.
+# Invariants: exec fail-closed, hashes at rest, idempotency everywhere.
 """Engineering extracted from MuseLink (MIT, Copyright (c) 2026 Aenvo).
 
 Upstream source vendored verbatim in third_party/muselink/ (see

@@ -28,6 +28,17 @@ timed grants, approval tiers, fail-closed exec, audit/redaction), and a
 MuseLink-inspired `/console` dashboard. Local model orders:
 `docs/UNSLOTH.md`. Full map: `docs/engineering-extraction.md`.
 
+
+## Proven numbers (2026-12-23, real Acer hardware)
+TTFT ~74 ms median, decode ~130 tok/s, gateway ask 375-413 ms,
+vision OCR 5/5 at 566-976 ms, VRAM 3.2/6 GiB. Full method:
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+## Platforms
+Linux, Windows (Acer-proven), macOS, Steam Deck, iPhone/iPad, Android:
+[platforms/README.md](platforms/README.md) · [docs/PLATFORMS.md](docs/PLATFORMS.md).
+Discussion seeds: [docs/DISCUSSIONS.md](docs/DISCUSSIONS.md).
+
 ## Why
 
 AI glasses should be a sensor and display for intelligence you own — not a

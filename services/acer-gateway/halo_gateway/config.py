@@ -1,3 +1,5 @@
+# Gateway config: env-driven, epic-speed defaults (max_tokens 64).
+# Secrets never live here; DPAPI file on Windows, env elsewhere.
 from __future__ import annotations
 
 import os
