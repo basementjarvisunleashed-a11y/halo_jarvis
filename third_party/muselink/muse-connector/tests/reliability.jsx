@@ -1,0 +1,241 @@
+// Browser-only fixture. Nothing reaches native IPC, a real service, or a user profile.
+import { createRoot } from "react-dom/client";
+import { useState } from "react";
+import { flushSync } from "react-dom";
+import Tasks from "@/pages/tasks";
+import Connect from "@/components/local-mcp-card";
+import Roots from "@/pages/roots";
+import Logs from "@/pages/logs";
+import Settings from "@/pages/settings";
+import { ConfirmAction } from "@/components/feedback";
+import { GrantAnnouncements, GrantTime } from "@/components/grant-time";
+import ClearLogsDialog from "@/components/clear-logs-dialog";
+import LogExportDialog, { parseLog, filterLogRows } from "@/components/log-export-dialog";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { LanguageProvider } from "@/lib/i18n";
+import { useBridge } from "@/lib/use-bridge";
+import "@/index.css";
+
+const root = createRoot(document.getElementById("root"));
+const listeners = {};
+window.isTauri = true;
+window.calls = [];
+window.reads = [];
+window.batches = { audit: [], runtime: [] };
+window.pendingSnapshots = [];
+window.__TAURI_INTERNALS__ = {
+  metadata: { currentWindow: { label: "test" } },
+  transformCallback: fn => fn,
+  async invoke(command, args) {
+    if (command === "plugin:event|listen") {
+      listeners[args.event] = args.handler;
+      return 1;
+    }
+    if (command === "plugin:window|is_visible") return true;
+    if (command === "can_prune_audit") {
+      if (window.deferCanPrune) return new Promise(resolve => { window.resolveCanPrune = resolve; });
+      return !window.unreadableStore;
+    }
+    if (command === "list_agent_tasks") return state.taskRows;
+    if (command === "cli_model_config") {
+      return {
+        configured: { codex: { name: "local-profile", source: "user", alias: false, effort: "medium" } },
+        recent: { codex: ["custom/model"] },
+        available: { codex: ["gpt-6.3-astra"], claude: ["sonnet", "opus"] },
+        model_labels: { antigravity: { "model-one": "Model One (High)" } },
+        effort_options: {
+          codex: { "gpt-6.3-astra": ["low", "high", "xhigh", "persistent"], "__default__": ["low", "medium", "high"] },
+          claude: { "__default__": ["low", "medium", "high", "xhigh", "max"] },
+          antigravity: { "__default__": ["none", "low", "medium", "high", "xhigh", "max"] },
+        },
+      };
+    }
+    if (command === "agy_models") {
+      return [
+        { id: "model-one", label: "Model One" },
+        { id: "model-two", label: "Model Two" },
+      ];
+    }
+    if (command === "check_legacy") return null;
+    if (command === "get_snapshot") return new Promise(resolve => window.pendingSnapshots.push(resolve));
+    if (command === "list_network_mounts") {
+      if (state.mounts === null) throw new Error("unavailable");
+      return state.mounts ?? [];
+    }
+    if (command === "open_network_finder") return;
+    if (command === "list_local_disks") return ["drive-c", "drive-d"];
+    if (command === "get_logs" || command === "read_export_logs") {
+      window.reads.push({ command, args });
+      const entries = await window.batches[args.kind];
+      if (entries === "reject") throw new Error("read failed");
+      if (!Array.isArray(entries)) return entries;
+      return { entries, last_seq: entries.at(-1)?.seq ?? 0, gap: false, error: null };
+    }
+    if (command === "open_log_history") {
+      if (window.rejectOpenHistory) throw new Error(window.rejectOpenHistory);
+      const summary = { errors: {}, truncated: [], owners: {} };
+      window.archive = [];
+      for (const kind of ["audit", "runtime"]) {
+        const batch = await window.batches[kind];
+        if (batch === "reject" || batch.error) summary.errors[kind] = "read failed";
+        if (batch.truncated) summary.truncated.push(kind);
+        for (const row of Array.isArray(batch) ? batch : batch.entries ?? []) {
+          const parsed = parseLog(row);
+          window.archive.push(parsed);
+          const obj = parsed.object;
+          if (obj?.token_id) summary.owners["id:" + obj.token_id] = obj.token_name;
+        }
+      }
+      return summary;
+    }
+    if (command === "close_log_history") return;
+    if (command === "pick_executable") {
+      window.calls.push({ command, args });
+      return window.pickedExecutable ?? "C:\\Tools\\arke-wrapper.exe";
+    }
+    if (command === "test_external_search") {
+      window.calls.push({ command, args });
+      return window.testSearchResponse ?? {
+        ok: true,
+        duration_ms: 42,
+        raw_count: 5,
+        matched_count: 2,
+        complete: true,
+        sample_paths: ["work/alpha.txt", "work/beta.txt"],
+        error: null,
+      };
+    }
+    if (command === "preview_log_history") {
+      const f = args.filter;
+      const matches = filterLogRows(window.archive, f.scope, f.query, "all", f.result, Date.now(), f.token);
+      return { count: matches.length, unsaved: matches.some(r => !r.record.persisted) };
+    }
+    if (command === "export_logs") {
+      if (args.filter && !args.filter.query && window.archive.reduce((n, r) => n + r.record.text.length, 0) > 32 * 1024 * 1024) throw "EXPORT_TOO_LARGE";
+      window.calls.push({ command, args });
+      if (window.failSave) throw new Error("Disk full");
+      return null;
+    }
+    throw new Error(command);
+  },
+};
+window.emitClear = () => listeners["bridge-log-gap"]({ payload: "cleared" });
+window.emitLog = payload => listeners["bridge-log"]({ payload });
+
+const state = {
+  view: "roots", open: true, tokens: [], timed_grants: [],
+  file_access: { mode: "folders", roots: { one: "/qa/one", two: "/qa/two" },
+    search: "folders", read: "folders", write: "folders" },
+};
+window.renderQA = (patch) => {
+  Object.assign(state, patch);
+  const bridge = {
+    snapshot: {
+      profile: "development", platform: "macos", everything_bundled: false,
+      desktop: { exec_enabled: true, search_backend: { mode: "auto", external: { executable: "", args: [], fallback_to_built_in: true } } },
+      token_store_state: "loaded", agent_enabled: true, exec_available: true, exec_enabled: true, exec_supported: true,
+      index_status: { state: "ready", bytes: 1024 }, home: "/qa/home", log_bytes: 0,
+      exec_sessions: [], ...state, agent_tokens: state.tokens,
+    },
+    windowVisible: true,
+    async run(_, command, args) {
+      window.calls.push({ command, args });
+      if (command === "resolve_network_folder") return args.path.startsWith("/Volumes/")
+        ? { ok: true, data: args.path } : { ok: false, error: "invalid mount" };
+      if (command === "pick_directory") return { ok: true, data: state.path ?? null };
+      if (command === "save_file_access") {
+        if (state.fail) return { ok: false, error: "save failed" };
+        window.renderQA({ file_access: args.policy });
+      }
+      if (command === "set_cli_models") {
+        const models = { ...state.desktop.agent_task_cli_models };
+        const efforts = { ...state.desktop.agent_task_cli_efforts };
+        for (const [tool, name] of Object.entries(args.changes ?? {})) {
+          if (name) models[tool] = name;
+          else delete models[tool];
+        }
+        for (const [tool, level] of Object.entries(args.effortChanges ?? {})) {
+          if (level) efforts[tool] = level;
+          else delete efforts[tool];
+        }
+        window.renderQA({
+          desktop: {
+            ...state.desktop,
+            agent_task_cli_models: models,
+            agent_task_cli_efforts: efforts,
+          },
+        });
+      }
+      if (command === "save_search_backend") {
+        if (state.failSearchBackend) return { ok: false, error: "invalid executable" };
+        const nextDesktop = { ...(bridge.snapshot.desktop ?? {}), search_backend: args.settings };
+        window.renderQA({ desktop: nextDesktop });
+        return { ok: true, data: args.settings };
+      }
+      if (command === "clear_logs") {
+        return { ok: true, data: { removed: state.clearRemoved ?? 2 } };
+      }
+      return { ok: true, data: { revoked_grants: 1, skipped_grants: 0, aborted_jobs: 0, cleared_sessions: 0 } };
+    },
+  };
+  flushSync(() => root.render(
+    <LanguageProvider language={state.language ?? "zh-CN"}>
+      <TooltipProvider>
+        {state.view === "connect" ? (
+          <div className="mx-auto max-w-3xl">
+            <Connect bridge={bridge} snapshot={bridge.snapshot} confirm={() => {}} />
+          </div>
+        ) : state.view === "page" ? (
+          <div className="flex h-screen"><Tasks bridge={bridge} confirm={() => {}} /></div>
+        ) : state.view === "timer" ? (
+          <>
+            <GrantAnnouncements snapshot={bridge.snapshot} />
+            {state.timed_grants.map(grant => <GrantTime key={grant.grant_id} snapshot={bridge.snapshot} expires={grant.expires_at_ms} />)}
+          </>
+        ) : state.view === "bridge" ? <BridgeTest /> : state.view === "logs" ? (
+          <>
+            <Logs
+              selected
+              bridge={bridge}
+              onOpenClearLogs={() => window.renderQA({ clearOpen: true, clearDefaultScope: "deleted_muses" })}
+            />
+            <ClearLogsDialog
+              open={Boolean(state.clearOpen)}
+              onOpenChange={clearOpen => window.renderQA({ clearOpen })}
+              bridge={bridge}
+              defaultScope={state.clearDefaultScope ?? "all"}
+            />
+          </>
+        ) : state.view === "settings" ? (
+          <SettingsTest bridge={bridge} />
+        ) :
+          state.view === "export" ? <LogExportDialog open={state.open} bridge={bridge}
+            onOpenChange={open => window.renderQA({ open })} initialTokenFilter={state.filter} /> :
+            <Roots bridge={bridge} />}
+      </TooltipProvider>
+    </LanguageProvider>,
+  ));
+};
+
+function SettingsTest({ bridge }) {
+  const [confirmation, setConfirmation] = useState(null);
+  return (
+    <>
+      <Settings bridge={bridge} confirm={setConfirmation} onManageTokens={() => {}} />
+      <ConfirmAction
+        value={confirmation}
+        close={() => setConfirmation(null)}
+        busy={!!bridge.busy}
+        error={bridge.error}
+        restoreFocus={() => {}}
+      />
+    </>
+  );
+}
+
+function BridgeTest() {
+  const { snapshot, refresh } = useBridge();
+  window.refreshState = () => { void refresh(); };
+  window.snapshotEvent = payload => listeners["bridge-snapshot"]({ payload });
+  return <output id="bridge">{JSON.stringify(snapshot)}</output>;
+}
