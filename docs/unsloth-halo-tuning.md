@@ -139,3 +139,20 @@ Epic-speed profile, all of it, no exceptions without a measurement:
   Qwen3.5 — measure, never assume.
 - Shootout order when GPU access grants: 2B first, gate it, then 4B only
   as the correctness fallback. Faster correct model is the resident model.
+
+## Real Acer benchmark — 2026-12-23 (first numbers, epic speed proven)
+- Model: Huihui-Qwen3.5-2B-abliterated Q4_K_M + BF16 mmproj, epic-speed profile
+  (ctx 4096, KV q8_0, flash-attn on, MTP speculative, reasoning budget 0,
+  parallel slots 1, mlock, vision on, temp 0.2, max tokens 64, idle
+  auto-unload 0, switch-by-request off).
+- API: http://127.0.0.1:8888/v1 (loopback, API key required even on loopback,
+  Global HTTPS off). Model id: Huihui-Qwen3.5-2B-abliterated.Q4_K_M
+- Text streaming, 10 runs warmup-excluded: TTFT 66-84 ms (median ~74 ms),
+  decode ~125-134 tok/s, complete short answer 202-487 ms.
+- VRAM: model ~1.58 GiB, total 3.11-3.21 / 6.00 GiB on RTX 2060.
+- Gateway ask through halo gateway: 413 ms total, clean one-sentence answer
+  (max_tokens 64, temp 0.2, short system prompt).
+- Vision gate: 512px JPEG OCR via gateway, 5/5 correct, total 566-976 ms.
+  First vision warmup returned 503 (cold vision encoder): warmup MUST
+  include a vision ask, not only text.
+- Resident model crowned on evidence. Qwen3.5-4B fallback not needed.

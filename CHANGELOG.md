@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — 2026-12-23 (Acer epic-speed proof)
+- Resident model crowned on real Acer numbers: Huihui Qwen3.5-2B abliterated
+  Q4_K_M + BF16 mmproj, TTFT 66-84 ms, decode ~130 tok/s, gateway ask 413 ms,
+  vision OCR gate 5/5 at 566-976 ms. Details in docs/unsloth-halo-tuning.md.
+- Gateway wired to Unsloth API (loopback 8888, key required); DPAPI secrets
+  format, venv Python, restart and clipboard lessons in docs/UNSLOTH.md.
+- Gateway default max_tokens 220 -> 64 (epic-speed answer cap).
+- MuseLink v0.7.3 installed on Acer, connected, Codex local agent verified
+  (11 MCP tools); first dispatched task completed with honest blocked result.
+
 ## Unreleased — 2026-12-23
 - MuseLink extraction (HgX order): upstream v0.7.3 vendored MIT in
   third_party/muselink; gateway engineering module (binary/chunked

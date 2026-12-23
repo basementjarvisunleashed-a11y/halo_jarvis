@@ -43,3 +43,21 @@ project. This file is your mission after the MuseLink extraction
    untrusted sensor: no seeds, keys, shell, or spending from glasses.
 7. MuseLink sidecar on the Acer: desktop app only until HgX scopes it.
    Do not enable its exec, tunnels, or tokens on your own authority.
+
+## Acer gateway wiring — proven 2026-12-23
+- Gateway config: C:\ProgramData\HaloJarvis\config\config.json
+  (unslothBaseUrl http://127.0.0.1:8888/v1,
+  unslothModel Huihui-Qwen3.5-2B-abliterated.Q4_K_M).
+- Secrets: config\secrets.dpapi.json, fields unslothApiKey / gatewayToken /
+  pairingCode, PowerShell SecureString DPAPI format
+  (ConvertFrom-SecureString), NOT raw base64 ProtectedData.
+- Python: use the Unsloth Studio venv python
+  (E:\Unsloth Studio (Desktop)\Unsloth\studio\unsloth_studio\Scripts\python.exe).
+  The bundled cpython-3.13.17 python.exe has no Lib/encodings and fails.
+  Never set PYTHONHOME/PYTHONPATH machine-wide for the gateway.
+- Restart: Stop-ScheduledTask does not kill the running gateway python;
+  kill the process listening on 8765, then Start-ScheduledTask.
+- Env defaults: HALO_MAX_TOKENS=64, HALO_TEMPERATURE=0.2, short
+  HALO_SYSTEM_PROMPT (one-two sentences, never mention images unless provided).
+- Clipboard trap: copying a script overwrites a copied API key. Save the key
+  to a temp file first, run the script, delete the temp file.

@@ -33,7 +33,7 @@ class Config:
     max_image_bytes: int = 4 * 1024 * 1024
     max_prompt_chars: int = 8000
     session_turns: int = 2  # history diet: fewer prefill tokens
-    max_tokens: int = 220
+    max_tokens: int = 64
     temperature: float = 0.2  # epic-speed: less sampling wander, shorter answers
     model_cache_seconds: int = 300
     rate_limit_per_minute: int = 120
@@ -73,7 +73,7 @@ class Config:
             max_image_bytes=_int("HALO_MAX_IMAGE_BYTES", 4 * 1024 * 1024),
             max_prompt_chars=_int("HALO_MAX_PROMPT_CHARS", 8000),
             session_turns=_int("HALO_SESSION_TURNS", 2),
-            max_tokens=_int("HALO_MAX_TOKENS", 220),
+            max_tokens=_int("HALO_MAX_TOKENS", 64),
             temperature=float(os.getenv("HALO_TEMPERATURE", "0.2")),
             model_cache_seconds=_int("HALO_MODEL_CACHE_SECONDS", 300),
             rate_limit_per_minute=_int("HALO_RATE_LIMIT_PER_MINUTE", 120),
