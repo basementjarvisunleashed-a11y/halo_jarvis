@@ -31,3 +31,12 @@ a vision ask. Mock stress (2026-12-22): 8,252 req, 0 errors, p95 12.65ms
   safety rejects, prompt contract).
 - Official halo-emulator HUD proof: PASS boot ready page, click
   subscribe+single-click, text answer redraw (256x256 framebuffer).
+
+## Epic 1-hour stress — LIVE (started 2026-12-23 14:49 ET)
+Phased: text 0-15m, vision 15-30m, memory 30-45m, mixed 45-60m.
+- 14:49:55 text 60 asks 0 fails median 156ms p95 181ms GPU 46.6C 3437MiB
+- 14:50:35 text 120 asks 0 fails median 154ms p95 180ms GPU 49.4C 3422MiB
+- 14:51:15 text 180 asks 0 fails median 156ms p95 177ms GPU 50.7C 3406MiB
+- Unsloth monitor at 51 requests: 0 errors, avg latency 143ms,
+  first token 101ms, generation 130 tok/s avg, GPU 50C.
+Final report replaces this section when DONE line lands.
