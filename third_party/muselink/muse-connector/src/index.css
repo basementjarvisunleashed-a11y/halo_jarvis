@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root, .dark {
+  color-scheme: dark;
+  --background: #080808;
+  --surface-rail: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #0f0f10;
+  --card-foreground: #fafafa;
+  --popover: #141416;
+  --popover-foreground: #fafafa;
+  --tooltip-bg: #0a0a0c;
+  --tooltip-fg: #fafafa;
+  --tooltip-border: rgba(255, 255, 255, 0.24);
+  --primary: #ededed;
+  --primary-foreground: #101010;
+  --secondary: #1d1d20;
+  --secondary-foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #26262a;
+  --accent-foreground: #fafafa;
+  --destructive: #ededed;
+  --destructive-foreground: #101010;
+  --border: #26262a;
+  --resize-border: #4d4d52;
+  --canvas-dot: #44444a;
+  --canvas-edge: #313133;
+  --input: #34343a;
+  --ring: #a1a1aa;
+  --status-success: #4ade80;
+  --status-warning: #facc15;
+  --status-error: #f87171;
+  --switch-checked: #48c52c;
+  --link-accent: #22bee9;
+  --segmented-bg: #121317;
+  --banner-full-bg: #6b151b;
+  --banner-full-fg: #fff1f2;
+  --banner-sandbox-bg: #693f08;
+  --banner-sandbox-fg: #fffbeb;
+  --danger-surface: #472125;
+  --danger-surface-hover: #5c282d;
+  --danger-border: #7f2e34;
+  --danger-foreground: #fecaca;
+  --warning-foreground: #fde68a;
+  --status-improve: #a78bfa;
+  --improve-surface: #2e1f47;
+  --improve-foreground: #ddd6fe;
+  --checkbox-info: #1d70d7;
+  --checkbox-danger: #ef4444;
+  --scrollbar-thumb: var(--border);
+  --scrollbar-thumb-hover: var(--input);
+  --scrollbar-thumb-strong: #5c5c64;
+  --scrollbar-thumb-strong-hover: #85858f;
+  --radius: 0.625rem;
+  --chart-1: #ededed;
+  --chart-2: #999999;
+  --chart-3: #666666;
+  --chart-4: #bfbfbf;
+  --chart-5: #777777;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-surface-rail: var(--surface-rail);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-tooltip-bg: var(--tooltip-bg);
+  --color-tooltip-fg: var(--tooltip-fg);
+  --color-tooltip-border: var(--tooltip-border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-resize-border: var(--resize-border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --color-switch-checked: var(--switch-checked);
+  --color-link-accent: var(--link-accent);
+  --color-segmented-bg: var(--segmented-bg);
+  --color-banner-full-bg: var(--banner-full-bg);
+  --color-banner-full-fg: var(--banner-full-fg);
+  --color-banner-sandbox-bg: var(--banner-sandbox-bg);
+  --color-banner-sandbox-fg: var(--banner-sandbox-fg);
+  --color-danger-surface: var(--danger-surface);
+  --color-danger-surface-hover: var(--danger-surface-hover);
+  --color-danger-border: var(--danger-border);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-status-improve: var(--status-improve);
+  --color-improve-surface: var(--improve-surface);
+  --color-improve-foreground: var(--improve-foreground);
+  --color-checkbox-info: var(--checkbox-info);
+  --color-checkbox-danger: var(--checkbox-danger);
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.6;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.5;
+  --color-scrollbar-thumb: var(--scrollbar-thumb);
+  --color-scrollbar-thumb-hover: var(--scrollbar-thumb-hover);
+  --color-scrollbar-thumb-strong: var(--scrollbar-thumb-strong);
+  --color-scrollbar-thumb-strong-hover: var(--scrollbar-thumb-strong-hover);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { @apply bg-background text-foreground text-sm; margin: 0; font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  /* 统一全仓 Lucide 图标线宽，对齐 Vercel Geist 细线精致感 */
+  svg.lucide { stroke-width: 1.6; }
+  /* Without a CJK fallback per locale, Windows renders ja/ko text with Microsoft YaHei's Chinese glyph shapes. */
+  :lang(ja) body { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif; }
+  :lang(ko) body { font-family: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; }
+  button, input, select { font: inherit; }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([data-disabled]),
+  [role="switch"]:not(:disabled),
+  [role="menuitem"]:not([data-disabled]),
+  [role="option"]:not([data-disabled]),
+  [role="checkbox"]:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  :focus-visible:not(:is(input, textarea, select, [contenteditable="true"], [data-slot="select-trigger"], [data-slot="tabs-trigger"], [data-slot="button"], [data-slot="switch"], [data-slot="badge"])) { outline: 2px solid var(--ring); outline-offset: 3px; }
+  /* The selected tab is its own focus indicator. Keep keyboard focus visible
+     only when it rests on an inactive tab, without stacking both states. */
+  [data-slot="tabs-trigger"]:focus { outline: none; }
+  [data-slot="tabs-trigger"][data-state="inactive"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  /* Editing focus changes the existing border. Pressing and opening remain separate states. */
+  :is(input, textarea, select, [contenteditable="true"], [data-slot="select-trigger"]):focus {
+    outline: none;
+    box-shadow: none;
+    border-color: var(--ring);
+  }
+  :is(input, textarea, select, [contenteditable="true"], [data-slot="select-trigger"]):active {
+    border-color: var(--foreground);
+  }
+}
+/* Portaled dialogs, selects and horizontal tables share the app scrollbar.
+   The page itself uses the existing Radix ScrollArea hover scrollbar. */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+}
+html:hover::-webkit-scrollbar-thumb, html:hover *::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+}
+html:hover::-webkit-scrollbar-thumb:hover, html:hover *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+[data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="select-content"] {
+  overscroll-behavior: contain;
+}
+.app-shell { --app-gutter: 24px; width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--app-gutter); }
+.app-scroll > [data-slot="scroll-area-viewport"] { scroll-padding-block-end: var(--setup-guide-space, 0px); overscroll-behavior: contain; }
+.app-page { padding-block: 24px calc(var(--app-gutter) + var(--setup-guide-space, 0px)); }
+.page-stack { display: flex; flex-direction: column; gap: 20px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); row-gap: 20px; column-gap: 24px; }
+.detail-grid > div { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+.detail-grid dt { font-size: var(--text-caption); line-height: 1.6; }
+.detail-grid dd { margin: 0; font-size: var(--text-sm); line-height: 1.6; }
+.metric-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; }
+.status-badge[data-tone="success"] { color: var(--status-success); }
+.status-badge[data-tone="warning"] { color: var(--status-warning); }
+.status-badge[data-tone="error"] { color: var(--status-error); }
+.status-badge[data-tone="neutral"] { color: var(--muted-foreground); }
+.log-row { content-visibility: auto; contain-intrinsic-size: auto 60px; }
+.setup-guide { position: fixed; inset-inline-end: 24px; inset-block-end: 16px; z-index: 30; }
+.update-notice { position: fixed; inset-inline-end: 24px; inset-block-end: calc(16px + var(--setup-guide-space, 0px)); z-index: 31; width: min(20rem, calc(100vw - 2rem)); }
+.setup-guide-expanded { width: min(21rem, calc(100vw - 2rem)); }
+.setup-guide-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: min(26rem, calc(100dvh - 9rem));
+}
+.setup-guide-panel > [data-slot="card-header"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+}
+.setup-guide-panel > [data-slot="scroll-area"] { display: flex; flex-direction: column; }
+.setup-guide-panel > [data-slot="scroll-area"] > [data-slot="scroll-area-viewport"] { height: auto; min-height: 0; flex: 1; }
+.setup-guide-panel > .setup-guide-footer { padding: 8px 12px; }
+.setup-guide-step { position: relative; }
+.setup-guide-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 19px;
+  inset-block: 26px -7px;
+  width: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+.setup-guide-step-trigger { position: relative; }
+.setup-guide-marker { display: grid; width: 23px; height: 23px; flex: none; place-items: center; border-radius: 50%; font-size: 0.75rem; }
+.setup-guide-marker svg { width: 14px; height: 14px; }
+@media (max-width: 600px) { .app-shell { --app-gutter: 16px; } .detail-grid { grid-template-columns: minmax(0,1fr); } .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px), (max-height: 480px) {
+  .setup-guide { inset-inline-end: 16px; }
+  .update-notice { inset-inline-end: 16px; width: min(19rem, calc(100vw - 2rem)); }
+  .setup-guide-expanded { width: min(19rem, calc(100vw - 2rem)); }
+  .setup-guide-panel { max-height: min(24rem, calc(100dvh - 10rem)); }
+}
+@media (max-width: 600px) {
+  [data-sonner-toast].setup-guide-toast { max-width: calc(100vw - 9rem); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
