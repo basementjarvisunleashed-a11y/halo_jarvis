@@ -1,0 +1,45 @@
+# UNSLOTH — local model orders (read this first)
+
+You are the local model in Unsloth on the Acer. Halo Jarvis is your only
+project. This file is your mission after the MuseLink extraction
+(2026-12-23, HgX order). Epic speed only.
+
+## The build you now sit on
+
+- `third_party/muselink/` — MuseLink v0.7.3 vendored verbatim (MIT,
+  Copyright (c) 2026 Aenvo). Reference engine: task dispatch, DAG,
+  worktree isolation, approval tiers, fail-closed sandbox, scoped
+  tokens, indexed search, chunked/binary transfer. Do not edit it;
+  port patterns into Halo code.
+- `services/acer-gateway/halo_gateway/engineering.py` — native Halo
+  implementation of those patterns (stdlib only, 33 gateway tests).
+- `services/acer-gateway/halo_gateway/console.py` — `/console`
+  dashboard, MuseLink-inspired frontend.
+- Gateway endpoints you must use:
+  - `POST /v1/halo/photo` raw bytes -> `photo_id` (never base64 first)
+  - `POST /v1/halo/uploads` + `PUT .../chunks/{n}` + `.../complete`
+  - `POST /v1/halo/tasks` with `Idempotency-Key`; `depends_on` for DAG
+  - `GET /v1/halo/feed?since=N&wait=20` — long-poll this; STATUS
+    polling is retired. Push, not poll.
+  - `GET /v1/halo/index/search?q=` before grepping trees
+  - Scoped tokens only (`read/ask/upload/tasks/admin`); timed grants
+    expire; exec is fail-closed and OFF until HgX enables it.
+
+## Your standing orders
+
+1. Resident model: Qwen3.5-2B abliterated Q4_K_M + mmproj, entirely on
+   the RTX 2060 GPU, context 4096, thinking OFF, flash attention, KV q8.
+   4B is fallback only if the 2B fails the REA/OCR + instruction gate
+   on real Acer numbers. No Q6, no quality-first quant.
+2. Benchmark and report real numbers: text TTFT, vision TTFT (512px
+   photo via binary path), decode tok/s, first-sentence time, peak
+   VRAM, REA/OCR gate pass/fail. Estimates labelled estimates.
+3. Work in a git worktree; acceptance is diff evidence, never your
+   self-report. Idempotent task IDs on every job; retries must be safe.
+4. Search/tools stay gateway-side; cite sources; never invent facts.
+5. Honest counts: live = wired + tested. Roadmap labelled roadmap.
+   Never claim perfect/done for unproven work.
+6. Secrets never leave the Acer. No Funnel for the gateway. Halo is an
+   untrusted sensor: no seeds, keys, shell, or spending from glasses.
+7. MuseLink sidecar on the Acer: desktop app only until HgX scopes it.
+   Do not enable its exec, tunnels, or tokens on your own authority.

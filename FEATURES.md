@@ -13,7 +13,11 @@ awaiting device/compile proof. **Roadmap** = designed, not built.
 - Simulator, mock Unsloth, stress harness (8,252 mock requests, 0 errors).
 - Halo Lua HUD proven in the official emulator (ready page, click report,
   answer redraw).
-- Gateway test suite: 8 tests passing.
+- Gateway test suite: 33 tests passing (incl. MuseLink extraction).
+- MuseLink engineering: binary/chunked photo, idempotent DAG tasks +
+  push feed, indexed search, scoped hashed tokens, timed grants,
+  approval tiers, fail-closed exec, /console dashboard; upstream MIT
+  code vendored in third_party/muselink (device/Acer proof pending).
 - Jarvis/REA simulator scenarios (rea/bench/stack/drill/family/translate): 6/6 mock-proven.
 
 ## Built (awaiting device proof)

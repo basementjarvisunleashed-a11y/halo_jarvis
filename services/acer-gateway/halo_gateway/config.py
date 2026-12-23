@@ -40,6 +40,8 @@ class Config:
     max_concurrent_asks: int = 2
     mock_token_delay_ms: int = 0
     pairing_code: str = ""
+    index_root: str = ""  # repo/docs tree for indexed search
+    audit_path: str = ""  # optional JSONL audit log path
     # Epic-speed Halo model: small vision model entirely on 6GB GPU.
     halo_model_name: str = "unsloth/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M"
     model_context_tokens: int = 4096
@@ -78,6 +80,8 @@ class Config:
             max_concurrent_asks=_int("HALO_MAX_CONCURRENT_ASKS", 2),
             mock_token_delay_ms=_int("HALO_MOCK_TOKEN_DELAY_MS", 0),
             pairing_code=os.getenv("HALO_PAIRING_CODE", ""),
+            index_root=os.getenv("HALO_INDEX_ROOT", ""),
+            audit_path=os.getenv("HALO_AUDIT_PATH", ""),
             halo_model_name=os.getenv(
                 "HALO_MODEL_NAME", "unsloth/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M"
             ),
