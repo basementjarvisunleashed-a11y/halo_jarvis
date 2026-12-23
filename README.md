@@ -1,11 +1,27 @@
-# J.A.R.V.I.S. on Halo
+<div align="center">
 
-> **SPEED IS THE LAW.** This project is about speed: smallest fast vision model entirely on GPU, streaming, sentence-early speech, instant HUD. See docs/halo-model.md.
+# 🔵 Halo Jarvis
 
-**Joint-Ambient-Ready-Variance-Intelligence-System — sovereign wearable edition.**
+### J.A.R.V.I.S. on Brilliant Labs Halo — sovereign, local, epic speed
 
-Brilliant Labs Halo glasses talking to your own local model. No cloud brain,
-no subscription gatekeeper, no data leaving your tailnet.
+[![TTFT](https://img.shields.io/badge/TTFT-74ms-6ee7ff)](docs/BENCHMARKS.md)
+[![Decode](https://img.shields.io/badge/decode-130_tok%2Fs-6ee7ff)](docs/BENCHMARKS.md)
+[![OCR](https://img.shields.io/badge/OCR_gate-5%2F5-green)](docs/BENCHMARKS.md)
+[![Stress](https://img.shields.io/badge/stress-60%2F60_0_fails-green)](docs/BENCHMARKS.md)
+[![Tailnet](https://img.shields.io/badge/tailnet-only-blue)](docs/UNSLOTH.md)
+[![Platforms](https://img.shields.io/badge/platforms-6-purple)](docs/PLATFORMS.md)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+
+**[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
+[Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
+[Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases)**
+
+| 74 ms TTFT | 130 tok/s | 156 ms median ask | 52 °C · 39 W |
+|---|---|---|---|
+| first token | RTX 2060 6 GB | epic stress, 0 fails | sovereign local |
+
+</div>
 
 ```text
 Halo glasses (Lua HUD, camera, button)
