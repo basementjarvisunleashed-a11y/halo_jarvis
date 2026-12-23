@@ -22,3 +22,12 @@ a vision ask. Mock stress (2026-12-22): 8,252 req, 0 errors, p95 12.65ms
 - Hard OCR (512px boarding-pass style): flight/gate/seat/time correct;
   price "$312.99" read as ".99" — small currency text is the weak spot.
   Mitigation: OCR exception capture at 640px for documents/prices.
+
+## Stress + emulator — 2026-12-23
+- GPU stress: 60/60 asks ok, 0 fails, wall 14.5 s, median 179 ms,
+  p95 488 ms (vision every 5th), max 596 ms. GPU 37.6->47.7 C,
+  VRAM stable ~3.4 GiB. No throttling, no leak.
+- REA scenarios: PASS (page shaping, click flow, long-click capture,
+  safety rejects, prompt contract).
+- Official halo-emulator HUD proof: PASS boot ready page, click
+  subscribe+single-click, text answer redraw (256x256 framebuffer).
