@@ -13,10 +13,14 @@ from collections import defaultdict, deque
 from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Iterator
+from urllib.parse import parse_qs, urlparse
 
 from . import __version__
 from .config import Config
 from .tools import TOOL_LINE, TOOL_NAMES, TOOL_SYSTEM_SUFFIX, ToolError, ToolRunner, deterministic_tool, format_tool_result
+from .console import CONSOLE_HTML
+from .engineering import (AuditLog, SearchIndex, TaskStore, TokenStore,
+                          UploadStore, sandbox_probe)
 from .unsloth import UnslothClient, UpstreamError
 
 
@@ -100,6 +104,12 @@ class HaloGateway:
         self.pairing_used = False
         self.metrics = {"asks": 0, "errors": 0, "latency_ms_total": 0, "ttft_ms_total": 0, "streams": 0, "tool_calls": 0}
         self.tool_runner = ToolRunner()  # injectable in tests (fake search)
+        # MuseLink-extracted engineering (third_party/muselink, MIT):
+        self.tokens = TokenStore()
+        self.tasks = TaskStore()
+        self.uploads = UploadStore(max_bytes=config.max_image_bytes)
+        self.index = SearchIndex(config.index_root)
+        self.audit = AuditLog(config.audit_path)
         self._system_by_mode = {
             mode: config.system_prompt + f" {suffix}"
             for mode, (suffix, _limit) in JARVIS_MODES.items()
@@ -132,6 +142,9 @@ class HaloGateway:
             "metrics": self.metrics_snapshot(),
             "modes": sorted(ALL_MODES),
             "tools": list(TOOL_NAMES),
+            "engineering": ["binary-photo", "chunked-upload", "idempotent-tasks",
+                            "dag-feed", "indexed-search", "scoped-tokens",
+                            "timed-grants", "approval-tiers", "fail-closed-exec"],
             "limits": {
                 "max_tokens": self.config.max_tokens,
                 "mode_max_tokens": {m: min(self.config.max_tokens, mt) for m, mt in MODE_MAX_TOKENS.items()},
@@ -175,8 +188,15 @@ class HaloGateway:
         if not isinstance(use_tools, bool):
             raise ValueError("tools must be a boolean.")
         image_url = validate_image(payload.get("image_base64"), self.config.max_image_bytes)
+        if not image_url and payload.get("photo_id"):
+            # Binary/chunked upload path: raw bytes, no base64 hot path.
+            found = self.uploads.get_photo(str(payload["photo_id"]))
+            if not found:
+                raise ValueError("unknown or expired photo_id; re-upload the photo.")
+            raw, mime = found
+            image_url = f"data:{mime};base64,{base64.b64encode(raw).decode()}"
         if mode == "vision" and not image_url:
-            raise ValueError("vision mode requires image_base64.")
+            raise ValueError("vision mode requires image_base64 or photo_id.")
         if image_url:
             user_content: Any = [
                 {"type": "text", "text": prompt},
@@ -434,6 +454,17 @@ def make_handler(gateway: HaloGateway):
             supplied = self.headers.get("Authorization", "")
             return hmac.compare_digest(supplied, _expected_auth)
 
+        def _actor(self, scope: str) -> str | None:
+            # Legacy bridge token = admin. Scoped tokens checked by scope.
+            if gateway.config.allow_no_auth and not gateway.config.bridge_token:
+                return "local-no-auth"
+            supplied = self.headers.get("Authorization", "")
+            if hmac.compare_digest(supplied, _expected_auth):
+                return "bridge-admin"
+            raw = supplied.removeprefix("Bearer ").strip()
+            record = gateway.tokens.verify(raw, scope)
+            return record["name"] if record else None
+
         def _rate_limited(self) -> bool:
             now = time.monotonic()
             key = self.client_address[0]
@@ -484,44 +515,130 @@ def make_handler(gateway: HaloGateway):
                     pass
 
         def do_GET(self) -> None:  # noqa: N802
-            path = self.path.split("?", 1)[0]
+            parsed = urlparse(self.path)
+            path, query = parsed.path, parse_qs(parsed.query)
             if path == "/health":
                 self._send(200, {"ok": True, "service": "halo-jarvis-acer-gateway", "version": __version__})
                 return
-            if path in {"/v1/halo/status", "/v1/models"}:
-                if not self._authorized():
-                    self._send(401, {"error": "unauthorized"})
-                    return
-                try:
-                    if path == "/v1/models":
-                        self._send(200, gateway.client.models())
-                    else:
-                        self._send(200, gateway.status())
-                except UpstreamError as exc:
-                    self._send(exc.status, {"error": str(exc)})
+            if path in {"/", "/console"}:
+                body = CONSOLE_HTML.encode("utf-8")
+                head = ("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n"
+                        f"Content-Length: {len(body)}\r\nCache-Control: no-store\r\n\r\n").encode("ascii")
+                self.wfile.write(head + body)
+                return
+            scope = "admin" if path == "/v1/halo/tokens" else "read"
+            if not self._actor(scope):
+                self._send(401, {"error": "unauthorized"})
+                return
+            try:
+                if path == "/v1/models":
+                    self._send(200, gateway.client.models())
+                elif path == "/v1/halo/status":
+                    self._send(200, gateway.status())
+                elif path == "/v1/halo/feed":
+                    since = int(query.get("since", ["0"])[0] or 0)
+                    wait = float(query.get("wait", ["0"])[0] or 0)
+                    self._send(200, gateway.tasks.feed(since, wait))
+                elif path == "/v1/halo/tasks":
+                    self._send(200, {"tasks": gateway.tasks.list()})
+                elif path.startswith("/v1/halo/tasks/"):
+                    task = gateway.tasks.get(path.rsplit("/", 1)[1])
+                    self._send(200 if task else 404, task or {"error": "unknown task"})
+                elif path == "/v1/halo/index/search":
+                    self._send(200, gateway.index.search(query.get("q", [""])[0]))
+                elif path == "/v1/halo/policy":
+                    self._send(200, sandbox_probe())
+                elif path == "/v1/halo/tokens":
+                    self._send(200, {"tokens": gateway.tokens.list()})
+                elif path == "/v1/halo/audit":
+                    self._send(200, {"entries": gateway.audit.recent()})
+                else:
+                    self._send(404, {"error": "not found"})
+            except (ValueError, UpstreamError) as exc:
+                self._send(getattr(exc, "status", 400), {"error": str(exc)})
+
+        def _read_body(self, limit: int) -> bytes | None:
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                length = -1
+            if length < 0 or length > limit:
+                self._send(413, {"error": "invalid or oversized body"})
+                return None
+            return self.rfile.read(length)
+
+        def do_PUT(self) -> None:  # noqa: N802
+            # Chunked binary upload: PUT /v1/halo/uploads/{id}/chunks/{n}
+            parts = urlparse(self.path).path.strip("/").split("/")
+            actor = self._actor("upload")
+            if not actor:
+                self._send(401, {"error": "unauthorized"})
+                return
+            if len(parts) != 6 or parts[:3] != ["v1", "halo", "uploads"] or parts[4] != "chunks":
+                self._send(404, {"error": "not found"})
+                return
+            raw = self._read_body(gateway.config.max_image_bytes)
+            if raw is None:
+                return
+            try:
+                self._send(200, gateway.uploads.put_chunk(parts[3], int(parts[5]), raw))
+            except ValueError as exc:
+                self._send(400, {"error": str(exc)})
+
+        def do_DELETE(self) -> None:  # noqa: N802
+            path = urlparse(self.path).path
+            if not self._actor("admin"):
+                self._send(401, {"error": "unauthorized"})
+                return
+            if path.startswith("/v1/halo/tokens/"):
+                ok = gateway.tokens.revoke(path.rsplit("/", 1)[1])
+                gateway.audit.record("admin", "token_revoke", {"ok": ok})
+                self._send(200 if ok else 404, {"revoked": ok})
                 return
             self._send(404, {"error": "not found"})
 
         def do_POST(self) -> None:  # noqa: N802
-            path = self.path.split("?", 1)[0]
-            if path not in {"/v1/halo/ask", "/v1/halo/ask/stream", "/v1/halo/warmup", "/v1/halo/pair"}:
-                self._send(404, {"error": "not found"})
+            path = urlparse(self.path).path
+            if path == "/v1/halo/photo":
+                # Single-shot raw binary photo: no base64, no JSON wrap.
+                actor = self._actor("upload")
+                if not actor:
+                    self._send(401, {"error": "unauthorized"})
+                    return
+                if self._rate_limited():
+                    self._send(429, {"error": "rate limited"})
+                    return
+                raw = self._read_body(gateway.config.max_image_bytes)
+                if raw is None:
+                    return
+                try:
+                    result = gateway.uploads.put_photo(raw)
+                    gateway.audit.record(actor, "photo_upload", {"bytes": result["bytes"]})
+                    self._send(200, result)
+                except ValueError as exc:
+                    self._send(400, {"error": str(exc)})
                 return
-            if path != "/v1/halo/pair" and not self._authorized():
-                self._send(401, {"error": "unauthorized"})
-                return
+            scope_by_prefix = [
+                ("/v1/halo/tasks", "tasks"), ("/v1/halo/uploads", "upload"),
+                ("/v1/halo/tokens", "admin"), ("/v1/halo/grants", "admin"),
+            ]
+            scope = next((sc for pre, sc in scope_by_prefix if path.startswith(pre)), "ask")
+            actor = None
+            if path != "/v1/halo/pair":
+                actor = self._actor(scope)
+                if not actor:
+                    self._send(401, {"error": "unauthorized"})
+                    return
             if self._rate_limited():
                 self._send(429, {"error": "rate limited"})
                 return
-            try:
-                length = int(self.headers.get("Content-Length", "0"))
-            except ValueError:
-                length = 0
-            if length < 0 or length > gateway.config.max_body_bytes or (length == 0 and path != "/v1/halo/warmup"):
+            raw = self._read_body(gateway.config.max_body_bytes)
+            if raw is None:
+                return
+            if not raw.strip() and path != "/v1/halo/warmup":
                 self._send(413, {"error": "invalid or oversized body"})
                 return
             try:
-                raw = self.rfile.read(length)
                 payload = json.loads(raw) if raw.strip() else {}
                 if not isinstance(payload, dict):
                     raise ValueError("JSON object required.")
@@ -531,8 +648,43 @@ def make_handler(gateway: HaloGateway):
                     self._send(200, gateway.warmup())
                 elif path == "/v1/halo/ask/stream":
                     self._send_stream(payload)
-                else:
+                elif path == "/v1/halo/ask":
                     self._send(200, gateway.ask(payload))
+                elif path == "/v1/halo/tasks":
+                    task, deduped = gateway.tasks.submit(
+                        str(payload.get("title") or "task"),
+                        payload.get("payload") if isinstance(payload.get("payload"), dict) else {},
+                        payload.get("depends_on") if isinstance(payload.get("depends_on"), list) else [],
+                        self.headers.get("Idempotency-Key", "") or str(payload.get("idempotency_key") or ""))
+                    gateway.audit.record(actor or "?", "task_submit",
+                                         {"task_id": task["id"], "deduped": deduped})
+                    self._send(200, {**task, "deduped": deduped})
+                elif path.startswith("/v1/halo/tasks/") and path.endswith("/transition"):
+                    task_id = path.split("/")[4]
+                    task = gateway.tasks.transition(
+                        task_id, str(payload.get("state") or ""),
+                        payload.get("result"), payload.get("error"))
+                    self._send(200 if task else 404, task or {"error": "unknown task"})
+                elif path == "/v1/halo/uploads":
+                    self._send(200, gateway.uploads.begin(
+                        int(payload.get("total_bytes") or 0),
+                        str(payload.get("sha256") or "")))
+                elif path.startswith("/v1/halo/uploads/") and path.endswith("/complete"):
+                    self._send(200, gateway.uploads.complete(path.split("/")[4]))
+                elif path == "/v1/halo/tokens":
+                    created = gateway.tokens.create(
+                        str(payload.get("name") or "client"),
+                        payload.get("scopes") if isinstance(payload.get("scopes"), list) else ["read"],
+                        int(payload.get("ttl_seconds") or 0))
+                    gateway.audit.record(actor or "?", "token_create",
+                                         {"id": created["id"], "scopes": created["scopes"]})
+                    self._send(200, created)
+                elif path == "/v1/halo/grants":
+                    ok = gateway.tokens.grant(str(payload.get("token_id") or ""),
+                                              int(payload.get("seconds") or 0))
+                    self._send(200 if ok else 404, {"granted": ok})
+                else:
+                    self._send(404, {"error": "not found"})
             except ValueError as exc:
                 self._send(400, {"error": str(exc)})
             except UpstreamError as exc:

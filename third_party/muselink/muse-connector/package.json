@@ -1,0 +1,49 @@
+{
+  "name": "muse-connector",
+  "private": true,
+  "version": "0.7.3",
+  "description": "MuseLink extends what Muse can do on Windows, Linux, and macOS via Muse's official custom connector (no Muse account credentials) — dispatch tasks to local coding Agents (Claude Code, Codex, Antigravity, Cursor, and other MCP-compatible Agents) with isolated Git worktrees, DAG dependencies, and Git-evidence review, run sandboxed commands, and manage multiple devices with per-Muse tokens and out-of-band remote approval.",
+  "license": "MIT",
+  "homepage": "https://github.com/Aenvo/MuseLink",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aenvo/MuseLink.git",
+    "directory": "muse-connector"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/check-en-purity.mjs && tsc && vite build",
+    "test:reliability": "node --test tests/reliability.test.mjs tests/webkit.test.mjs",
+    "check:en": "node scripts/check-en-purity.mjs",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-opener": "^2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "core-js": "^3.51.0",
+    "lucide-react": "^1.73.0",
+    "radix-ui": "^1.8.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "3.8.0",
+    "resize-observer-polyfill": "^1.5.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^6.0.2",
+    "playwright-core": "1.56.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  }
+}

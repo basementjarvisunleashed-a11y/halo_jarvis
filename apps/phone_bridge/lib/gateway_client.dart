@@ -9,7 +9,8 @@ import 'package:http/http.dart' as http;
 /// Contract:
 ///   GET  /health
 ///   GET  /v1/halo/status
-///   POST /v1/halo/ask         {prompt, image_base64?, mode, session_id}
+///   POST /v1/halo/photo       raw JPEG/PNG bytes -> {photo_id, sha256}
+///   POST /v1/halo/ask         {prompt, photo_id? | image_base64?, mode, session_id}
 ///        -> {answer, display_text, model, latency_ms, ttft_ms?, request_id, mode?}
 ///   POST /v1/halo/ask/stream  same body, text/event-stream SSE:
 ///        event: token / data: {"text":"..."}
@@ -62,13 +63,32 @@ class GatewayClient {
     required String mode,
     required String sessionId,
     Uint8List? imageBytes,
+    String? photoId,
   }) =>
       <String, dynamic>{
         'prompt': prompt,
         'mode': mode,
         'session_id': sessionId,
-        if (imageBytes != null) 'image_base64': base64Encode(imageBytes),
+        if (photoId != null) 'photo_id': photoId,
+        if (photoId == null && imageBytes != null)
+          'image_base64': base64Encode(imageBytes),
       };
+
+  /// Binary photo upload (MuseLink-extracted): raw bytes, no base64
+  /// (+33%) on the hot path. Returns photo_id for the ask body.
+  Future<String> uploadPhotoBinary(Uint8List imageBytes) async {
+    final res = await _client
+        .post(_uri('/v1/halo/photo'),
+            headers: {..._headers, 'Content-Type': 'image/jpeg'},
+            body: imageBytes)
+        .timeout(_firstByteTimeout);
+    final json = _decode(res);
+    final photoId = (json['photo_id'] ?? '').toString();
+    if (photoId.isEmpty) {
+      throw GatewayException(res.statusCode, 'photo upload returned no photo_id');
+    }
+    return photoId;
+  }
 
   Future<Map<String, dynamic>> health() async {
     final res = await _client

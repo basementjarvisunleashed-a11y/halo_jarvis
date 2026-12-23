@@ -18,6 +18,16 @@ Acer gateway (Python, loopback, DPAPI secrets)
 Unsloth local model (your hardware, your weights, your rules)
 ```
 
+## MuseLink extraction (2026-12-23)
+
+Our build on top of MuseLink's build (MIT, Copyright (c) 2026 Aenvo):
+upstream vendored verbatim in `third_party/muselink/`, its engineering
+implemented natively in the gateway (binary/chunked photo transfer,
+idempotent DAG tasks + push feed, indexed search, scoped hashed tokens,
+timed grants, approval tiers, fail-closed exec, audit/redaction), and a
+MuseLink-inspired `/console` dashboard. Local model orders:
+`docs/UNSLOTH.md`. Full map: `docs/engineering-extraction.md`.
+
 ## Why
 
 AI glasses should be a sensor and display for intelligence you own — not a

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 2026-12-23
+- MuseLink extraction (HgX order): upstream v0.7.3 vendored MIT in
+  third_party/muselink; gateway engineering module (binary/chunked
+  uploads, idempotent DAG tasks, push feed, indexed search, scoped
+  hashed tokens, timed grants, approval tiers, fail-closed exec,
+  audit/redaction, atomic writes); /console dashboard; phone binary
+  photo upload; docs/UNSLOTH.md local-model orders. Gateway suite 33 green.
+
 ## Unreleased — 2026-12-22
 - Jarvis/REA simulator scenarios: rea/bench/stack/drill/family/translate,
   `--scenario all`, `--list-scenarios`, `--wire-mode` for gateway skill modes.
