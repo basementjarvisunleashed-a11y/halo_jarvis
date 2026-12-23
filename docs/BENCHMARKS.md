@@ -40,3 +40,8 @@ Phased: text 0-15m, vision 15-30m, memory 30-45m, mixed 45-60m.
 - Unsloth monitor at 51 requests: 0 errors, avg latency 143ms,
   first token 101ms, generation 130 tok/s avg, GPU 50C.
 Final report replaces this section when DONE line lands.
+
+## Epic 1-hour stress — FINAL (2026-12-23 14:49-15:49 ET)
+4339 asks, 0 fails, median 433ms, p95 512ms, max 663ms.
+Text median ~157ms p95 ~179ms; vision p95 ~494ms; memory/mixed p95 ~512ms.
+GPU 46.6-58.3C, VRAM ~3.26-3.48GB stable. Abliterated Qwen3.5-2B Q4_K_M.
