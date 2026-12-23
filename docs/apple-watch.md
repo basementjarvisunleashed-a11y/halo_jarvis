@@ -70,3 +70,13 @@ watch pairs only with the iPhone, so watch asks always route there.
 4. **Dictation** uses the system text field (dictation/scribble/
    keyboard). No custom speech pipeline on the watch, by design.
 5. watchOS 10+ assumed. Older watches would need API fallbacks.
+
+## Build-out 2026-12-23 (HgX focus order)
+Features: complication (gateway/model/Halo status), silent ask,
+dictation ask, quick prompts, what-am-I-looking-at photo trigger,
+streaming partials, answer pager, latency readout, haptic on answer,
+queued-ask honesty, memory-card glance, promise radar glance,
+battery card, mode switch (rea/bench/translate), quiet mode toggle.
+iPhone: primary BLE bridge, binary photo, scoped token, TTS.
+iPad: console, status, memory cards, benchmark view, settings.
+Gaps unchanged: compile/signing/hardware proof pending.
