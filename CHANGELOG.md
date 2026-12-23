@@ -9,6 +9,9 @@
 - Gateway default max_tokens 220 -> 64 (epic-speed answer cap).
 - MuseLink v0.7.3 installed on Acer, connected, Codex local agent verified
   (11 MCP tools); first dispatched task completed with honest blocked result.
+- Platform build-out: platforms/ (linux, windows, macos, steam-deck, ios,
+  android), GitHub Actions build matrix (gateway x3 OS, Android APK,
+  iOS unsigned), scripts/build_local.py local bundles.
 - MuseLink switched to Tailscale Serve tailnet-only (port 10000), high-risk
   PIN set, Jarvis connector verified through tailnet proxy. No public exposure.
 
