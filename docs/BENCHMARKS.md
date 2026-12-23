@@ -14,3 +14,11 @@ mlock, temp 0.2, max64). Method + raw runs: unsloth-halo-tuning.md.
 Known gap: first vision warmup 503 (cold encoder); warmup must include
 a vision ask. Mock stress (2026-12-22): 8,252 req, 0 errors, p95 12.65ms
 (mock only, not model proof).
+
+## Test suite 2 — 2026-12-23 (gateway path)
+- Latency x10 "Say OK": min 234 ms, median 288 ms, max 355 ms.
+- Instruction: three-words near-exact (periods added), 17x24=408 correct,
+  FR/ES/HI translation correct in one line. JSON exact values, valid.
+- Hard OCR (512px boarding-pass style): flight/gate/seat/time correct;
+  price "$312.99" read as ".99" — small currency text is the weak spot.
+  Mitigation: OCR exception capture at 640px for documents/prices.
