@@ -428,6 +428,14 @@ def make_handler(gateway: HaloGateway):
         server_version = "HaloJarvisGateway/0.2"
         protocol_version = "HTTP/1.1"
 
+        def setup(self) -> None:  # latency: no Nagle on small replies
+            super().setup()
+            try:
+                import socket as _s
+                self.connection.setsockopt(_s.IPPROTO_TCP, _s.TCP_NODELAY, 1)
+            except OSError:
+                pass
+
         def setup(self) -> None:
             super().setup()
             try:
