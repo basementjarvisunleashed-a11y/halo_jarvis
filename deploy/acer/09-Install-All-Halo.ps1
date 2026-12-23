@@ -2,7 +2,7 @@
 # Downloads latest main, updates gateway (backup+rollback), verifies.
 $ErrorActionPreference = "Stop"
 $id = [Security.Principal.WindowsIdentity]::GetCurrent()
-if (-not ([Security.Principal.WindowsPrincipal]$id).IsInRole("Administrator")) {
+if (-not ([Security.Principal.WindowsPrincipal]$id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
   Write-Host "Run as Administrator." -ForegroundColor Yellow; exit 1 }
 $ans = Read-Host "Install latest Halo Jarvis build? y/n"
 if ($ans -notin @("y","yes")) { Write-Host "Cancelled."; exit 0 }
