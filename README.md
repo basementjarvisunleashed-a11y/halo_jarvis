@@ -2,7 +2,7 @@
 
 # 🔵 Halo Jarvis
 
-### J.A.R.V.I.S. on Brilliant Labs Halo — sovereign, local, epic speed
+### J.A.R.V.I.S. on Brilliant Labs Halo — sovereign, local, epic speed — Brilliant Labs Halo glasses + abliterated Qwen3.5 local AI
 
 [![TTFT](https://img.shields.io/badge/TTFT-74ms-6ee7ff)](docs/BENCHMARKS.md)
 [![Decode](https://img.shields.io/badge/decode-130_tok%2Fs-6ee7ff)](docs/BENCHMARKS.md)

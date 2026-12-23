@@ -12,3 +12,14 @@ Only build with: local sovereign model proven at 74ms TTFT on consumer
 GPU, tailnet-only gateway, MuseLink engineering extraction, six-platform
 build-out, published benchmarks + stress. Epic test design borrows:
 Dreamlayer simulator cards, Noa mini-app framing, recovery drill.
+
+## World sweep 2026-12-23 (web/YouTube/boards)
+Official: halo-firmware (73 stars, Zephyr/Lua, OTA), noa-app (cloud brain).
+Community: Dreamlayer, halo-sim, graphic-engine, halo-recovery, Pebble
+apps on Halo (Nov 2026 fan project). No other build publishes local-model
+latency proof. Search terms we own: Halo Jarvis, Brilliant Labs Halo
+local AI, Halo glasses Jarvis, abliterated Qwen Halo, sovereign AI glasses.
+## Model: abliterated, verified lineage
+Huihui-Qwen3.5-2B-abliterated: huihui-ai abliteration (refusal-direction
+removal, remove-refusals-with-transformers) of Qwen3.5-2B. Uncensored by
+construction; our gateway adds no refusal layer. Spelling: abliterated.
