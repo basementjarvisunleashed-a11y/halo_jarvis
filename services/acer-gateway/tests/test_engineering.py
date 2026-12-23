@@ -89,3 +89,17 @@ class TestIndexPolicyAudit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MemoryCardTests(unittest.TestCase):
+    def test_add_list_search_cap(self):
+        from halo_gateway.engineering import MemoryCardStore
+        store = MemoryCardStore(cap=3)
+        store.add("Maya", "Lease due Friday", ["people"])
+        store.add("Bike", "North rack", ["where"])
+        self.assertEqual(len(store.list()), 2)
+        self.assertEqual(store.list("maya")[0]["title"], "Maya")
+        self.assertEqual(store.list("where")[0]["title"], "Bike")
+        for i in range(5):
+            store.add(f"c{i}", "x")
+        self.assertEqual(len(store.list()), 3)

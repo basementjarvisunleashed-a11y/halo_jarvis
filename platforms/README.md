@@ -11,3 +11,5 @@ scripts/build_local.py. Nothing here is store-signed yet.
 | Steam Deck | gateway tarball + desktop-mode install script | CI build, device pending |
 | iPhone/iPad | Flutter iOS (unsigned CI build) | compile pending first CI run |
 | Android | Flutter APK (debug/unsigned release) | compile pending first CI run |
+Epic features (memory cards, vision warmup, OCR-640, recovery drill)
+ship in every bundle: docs/EPIC-FEATURES.md.

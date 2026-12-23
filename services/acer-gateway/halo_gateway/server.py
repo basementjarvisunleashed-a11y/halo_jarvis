@@ -19,7 +19,7 @@ from . import __version__
 from .config import Config
 from .tools import TOOL_LINE, TOOL_NAMES, TOOL_SYSTEM_SUFFIX, ToolError, ToolRunner, deterministic_tool, format_tool_result
 from .console import CONSOLE_HTML
-from .engineering import (AuditLog, SearchIndex, TaskStore, TokenStore,
+from .engineering import (AuditLog, MemoryCardStore, SearchIndex, TaskStore, TokenStore,
                           UploadStore, sandbox_probe)
 from .unsloth import UnslothClient, UpstreamError
 
@@ -110,6 +110,7 @@ class HaloGateway:
         self.uploads = UploadStore(max_bytes=config.max_image_bytes)
         self.index = SearchIndex(config.index_root)
         self.audit = AuditLog(config.audit_path)
+        self.memory = MemoryCardStore()  # epic: veil-gated memory cards
         self._system_by_mode = {
             mode: config.system_prompt + f" {suffix}"
             for mode, (suffix, _limit) in JARVIS_MODES.items()
@@ -144,7 +145,8 @@ class HaloGateway:
             "tools": list(TOOL_NAMES),
             "engineering": ["binary-photo", "chunked-upload", "idempotent-tasks",
                             "dag-feed", "indexed-search", "scoped-tokens",
-                            "timed-grants", "approval-tiers", "fail-closed-exec"],
+                            "timed-grants", "approval-tiers", "fail-closed-exec",
+                            "memory-cards", "vision-warmup", "ocr-640"],
             "limits": {
                 "max_tokens": self.config.max_tokens,
                 "mode_max_tokens": {m: min(self.config.max_tokens, mt) for m, mt in MODE_MAX_TOKENS.items()},
@@ -550,6 +552,8 @@ def make_handler(gateway: HaloGateway):
                     self._send(200, sandbox_probe())
                 elif path == "/v1/halo/tokens":
                     self._send(200, {"tokens": gateway.tokens.list()})
+                elif path == "/v1/halo/memory":
+                    self._send(200, {"cards": gateway.memory.list(query.get("q", [""])[0])})
                 elif path == "/v1/halo/audit":
                     self._send(200, {"entries": gateway.audit.recent()})
                 else:
@@ -679,6 +683,12 @@ def make_handler(gateway: HaloGateway):
                     gateway.audit.record(actor or "?", "token_create",
                                          {"id": created["id"], "scopes": created["scopes"]})
                     self._send(200, created)
+                elif path == "/v1/halo/memory":
+                    card = gateway.memory.add(str(payload.get("title") or ""),
+                        str(payload.get("body") or ""),
+                        payload.get("tags") if isinstance(payload.get("tags"), list) else [])
+                    gateway.audit.record(actor or "?", "memory_add", {"id": card["id"]})
+                    self._send(200, card)
                 elif path == "/v1/halo/grants":
                     ok = gateway.tokens.grant(str(payload.get("token_id") or ""),
                                               int(payload.get("seconds") or 0))

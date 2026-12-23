@@ -421,3 +421,36 @@ def atomic_write_json(path: str, data: dict[str, Any],
         os.fsync(fh.fileno())
     os.replace(tmp, target)
     return hashlib.sha256(body).hexdigest()
+
+
+# ------------------------------------------------------------ memory cards
+class MemoryCardStore:
+    """Epic feature (Dreamlayer-inspired, native): glance-able memory
+    cards. Veil-gated by design: cards exist only when explicitly added
+    via the API (deliberate capture), never auto-harvested. In-memory,
+    capped, newest first; search is substring over title/body/tags."""
+
+    def __init__(self, cap: int = 500) -> None:
+        self._lock = threading.Lock()
+        self._cards: list[dict[str, Any]] = []
+        self._cap = cap
+
+    def add(self, title: str, body: str, tags: list[str] | None = None) -> dict[str, Any]:
+        card = {"id": uuid.uuid4().hex[:12], "title": str(title)[:120],
+                "body": str(body)[:1000],
+                "tags": [str(t)[:40] for t in (tags or [])][:8],
+                "created_at": time.time()}
+        with self._lock:
+            self._cards.insert(0, card)
+            del self._cards[self._cap:]
+        return card
+
+    def list(self, query: str = "") -> list[dict[str, Any]]:
+        q = query.lower()
+        with self._lock:
+            cards = list(self._cards)
+        if not q:
+            return cards
+        return [c for c in cards if q in c["title"].lower()
+                or q in c["body"].lower()
+                or any(q in t.lower() for t in c["tags"])]
