@@ -1,31 +1,42 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halo Jarvis — sovereign local AI for Brilliant Labs Halo</title>
+<title>Halo Jarvis — Developers</title>
 <style>
-:root{--bg:#070b10;--card:#101823;--line:#1f2d3d;--txt:#e8eef4;--mut:#93a7ba;--acc:#6ee7ff}
-*{box-sizing:border-box}body{font-family:system-ui,-apple-system;background:radial-gradient(1000px 500px at 50% -10%,#12314a,var(--bg));color:var(--txt);margin:0;padding:3rem 1.2rem}
-main{max-width:960px;margin:auto;text-align:center}h1{font-size:3.2rem;margin:.2em 0}
-.sub{color:var(--mut);font-size:1.15rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:2rem 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem}
-.big{font-size:2.2rem;color:var(--acc);font-weight:700}.pill{display:inline-block;background:#16232f;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;margin:.25rem}
-a{color:var(--acc);text-decoration:none}.cta{display:inline-block;background:var(--acc);color:#04222e;font-weight:700;border-radius:999px;padding:.8rem 1.6rem;margin:.4rem}
-.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-footer{color:var(--mut);margin-top:3rem;font-size:.9rem}</style></head>
-<body><main><div style="font-size:3rem">🔵</div><h1>Halo Jarvis</h1>
-<p class="sub">J.A.R.V.I.S. on Brilliant Labs Halo. Sovereign local model on your own GPU.<br>Tailnet-only. No cloud brain. Epic speed.</p>
-<p><a class="cta" href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a>
-<a class="cta ghost" href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases">Releases</a>
-<a class="cta ghost" href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Discussions</a></p>
+*{box-sizing:border-box}body{font-family:-apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;background:#fff;color:#111;margin:0;line-height:1.6}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2rem;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff}
+nav b{letter-spacing:.18em;font-size:.9rem}nav a{color:#111;text-decoration:none;margin-left:1.6rem;font-size:.95rem}
+main{max-width:860px;margin:auto;padding:4rem 1.5rem}
+h1{font-size:3rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:.2em 0}
+h2{font-size:1.6rem;font-weight:600;margin-top:3rem}h3{font-weight:600}
+.sub{color:#555;font-size:1.25rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#eee;border:1px solid #eee;margin:2.5rem 0}
+.card{background:#fff;padding:1.6rem}.big{font-size:2rem;font-weight:600}
+.btn{display:inline-block;background:#111;color:#fff;border-radius:999px;padding:.8rem 1.8rem;text-decoration:none;margin:.4rem .4rem .4rem 0}
+.ghost{background:#fff;color:#111;border:1px solid #111}
+a{color:#111}ul{padding-left:1.2rem}footer{color:#888;border-top:1px solid #eee;padding:2rem;text-align:center;font-size:.9rem}
+code{background:#f5f5f5;padding:.15rem .4rem;border-radius:6px}
+</style></head><body>
+<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
+<main>
+<p class="sub">For developers</p>
+<h1>Build on Halo.<br>Think on your own GPU.</h1>
+<p class="sub">Halo Jarvis is the sovereign local-AI layer for Brilliant Labs Halo glasses. Open-source glasses, open-source brain, epic speed. No cloud. No subscription. No gatekeeper.</p>
+<p><a class="btn" href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">Get started</a>
+<a class="btn ghost" href="https://brilliant.xyz/pages/developers">Brilliant developers</a></p>
 <div class="grid">
-<div class="card"><div class="big">74 ms</div>median TTFT</div>
-<div class="card"><div class="big">130 tok/s</div>RTX 2060 decode</div>
-<div class="card"><div class="big">5/5</div>vision OCR gate</div>
-<div class="card"><div class="big">0 fails</div>epic stress</div></div>
-<p><span class="pill">Linux</span><span class="pill">Windows</span><span class="pill">macOS</span>
-<span class="pill">Steam Deck</span><span class="pill">iPhone</span><span class="pill">Android</span></p>
-<div class="card" style="text-align:left"><h2>Proven, not promised</h2>
-<p>Memory cards · MuseLink engineering extraction · HUD emulator proof ·
-six platforms · published benchmarks. Honest gaps named in the repo.</p>
-<p><a href="BENCHMARKS.md">Benchmarks</a> · <a href="EPIC-FEATURES.md">Epic features</a> ·
-<a href="HALO-LANDSCAPE.md">Landscape</a> · <a href="INDEX.md">All docs</a></p></div>
-<footer>@basementjarvisu · basementjarvisunleashed@gmail.com</footer></main></body></html>
+<div class="card"><div class="big">74 ms</div>median first token</div>
+<div class="card"><div class="big">4,339</div>asks, 0 fails, 1 hour</div>
+<div class="card"><div class="big">13</div>platforms</div>
+<div class="card"><div class="big">100%</div>transparent, MIT</div></div>
+<h2>The glasses</h2>
+<p>640×480 micro-OLED · VGA optical sensor · dual MEMS mics · bone conduction · Alif Balletto B1 NPU · BLE 5.3 · Zephyr OS + Lua · open firmware.</p>
+<h2>The brain</h2>
+<p>Abliterated Qwen3.5-2B resident on your GPU in Unsloth. Always on. Vision included. Gateway tailnet-only, scoped tokens, fail-closed exec.</p>
+<h2>Memory, languages, access</h2>
+<p>Unlimited persistent memory cards, veil-gated. Hindi and Gujarati first, open language packs. Voice-only, HUD-only, captions, large text, one-hand clicks.</p>
+<h2>Proven, not promised</h2>
+<ul><li><a href="BENCHMARKS.md">Benchmarks with method</a></li>
+<li><a href="EMULATOR-PROOF.md">Emulator HUD proof</a></li>
+<li><a href="EPIC-FEATURES.md">Epic features</a> · <a href="100-EPIC-FEATURES.md">100 roadmap</a></li>
+<li><a href="INDEX.md">All documentation</a></li></ul>
+<p>If it is not proven, it is labelled roadmap. If it is proven, the proof is linked.</p>
+</main><footer>@basementjarvisu · basementjarvisunleashed@gmail.com</footer></body></html>
