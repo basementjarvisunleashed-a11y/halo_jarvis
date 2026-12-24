@@ -51,3 +51,8 @@ Started 17:29 ET, 8h, mixed text/vision every 3rd, 500ms pacing, log D:\halo-str
 At 20:35 ET: **14,400 asks, 0 fails, median 164ms, p95 507ms, GPU ~55C, VRAM ~3.2GB.**
 Plain English: ask Jarvis over and over all night to prove no crash, no slowdown, no overheat. Half answered faster than a blink.
 Why: glasses need an always-on brain you can trust 24/7. Future: real-life 24/7 stress (docs/REAL-LIFE-STRESS.md), then installer, then hardware proof.
+
+## Overnight 8h stress — FINAL (2026-12-23 17:29 to 2026-12-24 01:29 ET)
+**37,130 asks, 0 fails, median 163ms, p95 503ms, max 4682ms.** GPU 52-58C, VRAM ~3.2GB stable, no degradation (hourly median 172→163ms). Mixed text/vision every 3rd, 500ms pacing, log D:\halo-stress-overnight.csv.
+Plain English: asked all night, never crashed, never slowed, never overheated. Always-on brain proven.
+Next: real-life 24/7 stress, installer, hardware proof.
