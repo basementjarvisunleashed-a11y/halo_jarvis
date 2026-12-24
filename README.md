@@ -7,7 +7,7 @@
 [![TTFT](https://img.shields.io/badge/TTFT-74ms-6ee7ff)](docs/BENCHMARKS.md)
 [![Decode](https://img.shields.io/badge/decode-130_tok%2Fs-6ee7ff)](docs/BENCHMARKS.md)
 [![OCR](https://img.shields.io/badge/OCR_gate-5%2F5-green)](docs/BENCHMARKS.md)
-[![Stress](https://img.shields.io/badge/stress-60%2F60_0_fails-green)](docs/BENCHMARKS.md)
+[![Stress](https://img.shields.io/badge/overnight_8h-37130_asks_0_fails-green)](docs/BENCHMARKS.md)
 [![Tailnet](https://img.shields.io/badge/tailnet-only-blue)](docs/UNSLOTH.md)
 [![Platforms](https://img.shields.io/badge/platforms-6-purple)](docs/PLATFORMS.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
@@ -17,9 +17,9 @@
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
 [Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md)**
 
-| 74 ms TTFT | 130 tok/s | 156 ms median ask | 52 °C · 39 W |
+| 74 ms TTFT | 37,130 asks / 0 fails | 163 ms median · 503 ms p95 | 4,339 / 0 in 1 h |
 |---|---|---|---|
-| first token | RTX 2060 6 GB | epic stress, 0 fails | sovereign local |
+| first token, abliterated Qwen3.5-2B | overnight 8 h stress FINAL | overnight, RTX 2060 6 GB | epic 1-hour stress |
 
 </div>
 
@@ -45,10 +45,11 @@ MuseLink-inspired `/console` dashboard. Local model orders:
 `docs/UNSLOTH.md`. Full map: `docs/engineering-extraction.md`.
 
 
-## Proven numbers (2026-12-23, real Acer hardware)
-TTFT ~74 ms median, decode ~130 tok/s, gateway ask 375-413 ms,
-vision OCR 5/5 at 566-976 ms, VRAM 3.2/6 GiB. Full method:
-[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+## Proven numbers (real Acer hardware, 100% transparent)
+- **Overnight 8 h stress FINAL (2026-12-23 17:29 → 2026-12-24 01:29 ET): 37,130 asks, 0 fails, median 163 ms, p95 503 ms**, max 4,682 ms. GPU 52-58 °C, VRAM ~3.2 GB stable, no degradation (hourly median 172→163 ms). Mixed text/vision every 3rd ask, 500 ms pacing.
+- **Epic 1-hour stress: 4,339 asks, 0 fails, median 433 ms, p95 512 ms.**
+- **TTFT ~74 ms median** (66-84 ms), decode ~130 tok/s, gateway ask 375-413 ms, vision OCR 5/5 at 566-976 ms, VRAM 3.2/6 GiB.
+- Resident model: abliterated Qwen3.5-2B only on the GPU, speed first. Plain English: asked all night, never crashed, never slowed, never overheated — an always-on brain you can trust. Full method + hourly lines: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Next: real-life 24/7 stress ([docs/REAL-LIFE-STRESS.md](docs/REAL-LIFE-STRESS.md)), installer, glasses hardware proof (pairing unproven until hardware lands).
 
 ## Platforms
 Linux, Windows (Acer-proven), macOS, Steam Deck, iPhone/iPad, Android:
