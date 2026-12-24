@@ -149,13 +149,18 @@ class UnslothClient:
         return f"Mock Jarvis received: {text[:180]}{suffix}"
 
     def _payload(self, model: str, messages: list[dict[str, Any]], stream: bool) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "model": model,
             "messages": messages,
             "temperature": self.config.temperature,
             "max_tokens": self.config.max_tokens,
             "stream": stream,
         }
+        if self.config.prompt_cache_hint:
+            # llama.cpp/Unsloth prefix reuse: static system+mode head
+            # is byte-identical per mode, so prefill is paid once.
+            payload["cache_prompt"] = True
+        return payload
 
     def chat(self, messages: list[dict[str, Any]]) -> tuple[str, str]:
         model = self.loaded_model_id()

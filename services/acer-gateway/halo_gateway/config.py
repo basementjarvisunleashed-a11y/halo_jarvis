@@ -50,6 +50,8 @@ class Config:
     history_answer_chars: int = 320
     history_user_chars: int = 240
     warmup_interval_seconds: int = 120  # epic-speed: keep model/conn hot
+    model_tier: str = ""  # epic-2b|plus-4b|pro-8b|max-14b+; blank=auto
+    prompt_cache_hint: bool = True  # cache_prompt for llama.cpp/Unsloth
     # Static-first, prefix-cache friendly: never interpolate time/user data.
     system_prompt: str = (
         "Jarvis on Halo glasses. First sentence <=12 words. "
@@ -91,6 +93,8 @@ class Config:
             history_answer_chars=_int("HALO_HISTORY_ANSWER_CHARS", 320),
             history_user_chars=_int("HALO_HISTORY_USER_CHARS", 240),
             warmup_interval_seconds=_int("HALO_WARMUP_INTERVAL_SECONDS", 120),
+            model_tier=os.getenv("HALO_MODEL_TIER", ""),
+            prompt_cache_hint=_bool("HALO_PROMPT_CACHE_HINT", True),
             system_prompt=os.getenv("HALO_SYSTEM_PROMPT", cls.system_prompt),
         )
 

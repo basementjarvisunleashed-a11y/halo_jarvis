@@ -21,6 +21,8 @@ from .tools import TOOL_LINE, TOOL_NAMES, TOOL_SYSTEM_SUFFIX, ToolError, ToolRun
 from .console import CONSOLE_HTML
 from .engineering import (AuditLog, MemoryCardStore, SearchIndex, TaskStore, TokenStore,
                           UploadStore, sandbox_probe)
+from .images import image_dimensions, resize_advice
+from .tiers import tier_for_model
 from .unsloth import UnslothClient, UpstreamError
 
 
@@ -116,9 +118,14 @@ class HaloGateway:
             for mode, (suffix, _limit) in JARVIS_MODES.items()
         }
         self._hud_by_mode = {mode: limit for mode, (_s, limit) in JARVIS_MODES.items()}
+        # Tier cap: bigger model = shorter HUD answers, never longer.
+        # 2B epic cap 64 == config default, so epic path is unchanged.
+        self.tier = tier_for_model(config.unsloth_model or config.halo_model_name,
+                                   config.model_tier)
+        cap = min(config.max_tokens, self.tier.max_tokens)
         # Per-mode clients carry per-mode max_tokens (client reads config).
         self._client_by_mode = {
-            mode: UnslothClient(replace(config, max_tokens=min(config.max_tokens, mt)))
+            mode: UnslothClient(replace(config, max_tokens=min(cap, mt)))
             for mode, mt in MODE_MAX_TOKENS.items()
         }
 
@@ -146,9 +153,17 @@ class HaloGateway:
             "engineering": ["binary-photo", "chunked-upload", "idempotent-tasks",
                             "dag-feed", "indexed-search", "scoped-tokens",
                             "timed-grants", "approval-tiers", "fail-closed-exec",
-                            "memory-cards", "vision-warmup", "ocr-640"],
+                            "memory-cards", "vision-warmup", "ocr-640",
+                            "model-tiers", "image-resize-advice",
+                            "prompt-cache-hint"],
+            "model_tier": {"name": self.tier.name,
+                           "max_tokens": self.tier.max_tokens,
+                           "context_tokens": self.tier.context_tokens,
+                           "image_max_dim": self.tier.image_max_dim,
+                           "kv_quant": self.tier.kv_quant,
+                           "note": self.tier.note},
             "limits": {
-                "max_tokens": self.config.max_tokens,
+                "max_tokens": min(self.config.max_tokens, self.tier.max_tokens),
                 "mode_max_tokens": {m: min(self.config.max_tokens, mt) for m, mt in MODE_MAX_TOKENS.items()},
                 "warmup_interval_seconds": self.config.warmup_interval_seconds,
                 "session_turns": self.config.session_turns,
@@ -189,7 +204,12 @@ class HaloGateway:
         use_tools = payload.get("tools", False)
         if not isinstance(use_tools, bool):
             raise ValueError("tools must be a boolean.")
+        self._last_image_advice = None
         image_url = validate_image(payload.get("image_base64"), self.config.max_image_bytes)
+        if image_url:
+            raw = base64.b64decode(image_url.split(",", 1)[1])
+            self._last_image_advice = resize_advice(
+                image_dimensions(raw), self.tier.image_max_dim)
         if not image_url and payload.get("photo_id"):
             # Binary/chunked upload path: raw bytes, no base64 hot path.
             found = self.uploads.get_photo(str(payload["photo_id"]))
@@ -358,6 +378,9 @@ class HaloGateway:
         if use_tools:
             body["tools_used"] = tools_used
             body["sources"] = sources
+        if getattr(self, "_last_image_advice", None):
+            body["image_advice"] = self._last_image_advice
+        body["model_tier"] = self.tier.name
         return body
 
     def ask_stream(self, payload: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
@@ -429,14 +452,6 @@ def make_handler(gateway: HaloGateway):
         protocol_version = "HTTP/1.1"
 
         def setup(self) -> None:  # latency: no Nagle on small replies
-            super().setup()
-            try:
-                import socket as _s
-                self.connection.setsockopt(_s.IPPROTO_TCP, _s.TCP_NODELAY, 1)
-            except OSError:
-                pass
-
-        def setup(self) -> None:
             super().setup()
             try:
                 self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
