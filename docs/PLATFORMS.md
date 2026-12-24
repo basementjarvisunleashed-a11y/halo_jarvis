@@ -4,3 +4,6 @@ See ../platforms/README.md for the matrix. Gateway is Python stdlib
 differs: systemd (Linux/Deck), scheduled task (Windows), launchd
 (macOS). iPhone/Android are the Flutter bridge; signing is the owner's.
 Steam Deck is a console/client; the model stays on the Acer.
+
+## All builds simultaneously (HgX 2026-12-24)
+Linux, Apple (macOS/iOS), Windows, ARM (Pi/arm64), iOS, Android — plus Steam Deck, ChromeOS, Wear OS, tvOS, visionOS, FreeBSD = 13. Same gateway code, built simultaneously, no platform left behind.
