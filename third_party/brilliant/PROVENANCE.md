@@ -20,7 +20,10 @@ Official: https://brilliant.xyz/pages/developers · https://docs.brilliant.xyz
 
 ## What is here / what is not
 - Copied verbatim excluding `.git`: 3,501 regular files + 4 symlinks.
-- Pushed to GitHub: every UTF-8 text file (3,390 files, ~71 MB) in batches.
+- Pushed to GitHub: 3,388 UTF-8 text files (~53 MB) in 25 batches, plus this file and SKIPPED-BINARY.md.
+- NOT on GitHub (connector HTTP 413, single-file too large; present locally):
+  `halo-firmware/samples/halo/max98357a/src/audio.h` (8,179,111 B) and
+  `halo-firmware/tests/halo/src/audio.h` (11,089,352 B).
 - NOT on GitHub (connector is UTF-8-only; kept in the local working tree):
   111 binary files (~30.7 MB: 94 PNG, 7 WAV, 4 TTF, 2 BIN incl.
   `noa-app/assets/firmware/halo/0.8.36.bin`, 1 LC3, 1 PCM, 1 ZIP, 1 WEBP,

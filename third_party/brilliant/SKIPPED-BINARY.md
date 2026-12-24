@@ -117,3 +117,5 @@
 | `third_party/brilliant/noa-app/packages/qlip_sdk/android` | 54 | symlink |
 | `third_party/brilliant/noa-app/packages/qlip_sdk/ios` | 48 | symlink |
 | `third_party/brilliant/noa-app/packages/qlip_sdk/macos` | 50 | symlink |
+| `third_party/brilliant/halo-firmware/samples/halo/max98357a/src/audio.h` | 8179111 | UTF-8 but HTTP 413 single-file |
+| `third_party/brilliant/halo-firmware/tests/halo/src/audio.h` | 11089352 | UTF-8 but HTTP 413 single-file |
