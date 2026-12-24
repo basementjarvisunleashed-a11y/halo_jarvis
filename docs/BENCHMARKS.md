@@ -45,3 +45,9 @@ Final report replaces this section when DONE line lands.
 4339 asks, 0 fails, median 433ms, p95 512ms, max 663ms.
 Text median ~157ms p95 ~179ms; vision p95 ~494ms; memory/mixed p95 ~512ms.
 GPU 46.6-58.3C, VRAM ~3.26-3.48GB stable. Abliterated Qwen3.5-2B Q4_K_M.
+
+## Overnight stress — live state 2026-12-23 20:35 ET
+Started 17:29 ET, 8h, mixed text/vision every 3rd, 500ms pacing, log D:\halo-stress-overnight.csv.
+At 20:35 ET: **14,400 asks, 0 fails, median 164ms, p95 507ms, GPU ~55C, VRAM ~3.2GB.**
+Plain English: ask Jarvis over and over all night to prove no crash, no slowdown, no overheat. Half answered faster than a blink.
+Why: glasses need an always-on brain you can trust 24/7. Future: real-life 24/7 stress (docs/REAL-LIFE-STRESS.md), then installer, then hardware proof.
