@@ -17,3 +17,9 @@ Official: https://brilliant.xyz/pages/developers Â· https://docs.brilliant.xyz Â
 
 ## Not vendored wholesale
 148 MB upstream + binary/toolchain weight does not belong in this repo; pinned commits + links keep provenance exact and updates one clone away. Small extracts, if ever needed, land under third_party/ with licence + PROVENANCE.md (MuseLink pattern).
+
+## Vendored into this repo (2026-12-23, HgX order)
+- `third_party/brilliant/halo-firmware` + `third_party/brilliant/noa-app`: 3,390 files pushed to main in 25 batches; final SHA 9cddd84.
+- 117 binary/oversized/symlink files listed in `third_party/brilliant/SKIPPED-BINARY.md`, present locally, recoverable from pinned upstream. Nothing skipped claimed pushed.
+- Update rule: re-clone upstream, bump pins in PROVENANCE.md, re-vendor. Never edit vendored files in place; build on top.
+- Why: future-proof. Official build is the foundation at all times, needed or not.
