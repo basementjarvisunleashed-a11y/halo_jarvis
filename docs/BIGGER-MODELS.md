@@ -31,3 +31,6 @@ decode will not be epic. 14B+ is a 12GB+ GPU tier.
    one tier. 3. Any tier change re-runs: TTFT, vision OCR gate,
    60-ask stress before it becomes resident. 4. MTP/speculative
    re-benchmarked per model; off if acceptance <50%.
+
+## Abliterated only (HgX ruling 2026-12-23)
+Only abliterated models ever hit the GPU. No censored/aligned model at any tier, any size. Speed first, future-proof tiers second. If a bigger tier has no abliterated build that fits VRAM, stay on epic-2b abliterated.
