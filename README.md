@@ -49,7 +49,7 @@ MuseLink-inspired `/console` dashboard. Local model orders:
 - **Overnight 8 h stress FINAL (2026-12-23 17:29 → 2026-12-24 01:29 ET): 37,130 asks, 0 fails, median 163 ms, p95 503 ms**, max 4,682 ms. GPU 52-58 °C, VRAM ~3.2 GB stable, no degradation (hourly median 172→163 ms). Mixed text/vision every 3rd ask, 500 ms pacing.
 - **Epic 1-hour stress: 4,339 asks, 0 fails, median 433 ms, p95 512 ms.**
 - **TTFT ~74 ms median** (66-84 ms), decode ~130 tok/s, gateway ask 375-413 ms, vision OCR 5/5 at 566-976 ms, VRAM 3.2/6 GiB.
-- Resident model: abliterated Qwen3.5-2B only on the GPU, speed first. Plain English: asked all night, never crashed, never slowed, never overheated — an always-on brain you can trust. Full method + hourly lines: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Next: real-life 24/7 stress ([docs/REAL-LIFE-STRESS.md](docs/REAL-LIFE-STRESS.md)), installer, glasses hardware proof (pairing unproven until hardware lands).
+- Resident model: abliterated Qwen3.5-2B only on the GPU, speed first. Plain English: asked all night, never crashed, never slowed, never overheated — an always-on brain you can trust. Full method + hourly lines: [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · [docs/STRESS-TRANSPARENCY.md](docs/STRESS-TRANSPARENCY.md). Next: real-life 24/7 stress ([docs/REAL-LIFE-STRESS.md](docs/REAL-LIFE-STRESS.md)), installer, glasses hardware proof (pairing unproven until hardware lands).
 
 ## Platforms
 Linux, Windows (Acer-proven), macOS, Steam Deck, iPhone/iPad, Android:
