@@ -82,3 +82,6 @@ Acer — numbers publish when DONE line lands, whatever they are.
 
 ## Pinnacle v2 start (2026-12-24 20:11 ET)
 15-min proof started clean: warm 2000ms -> rev 1000ms, 56 req 0 errors, avg 305ms, 121 tok/s, text first token ~101ms, vision ~580ms, GPU 50C VRAM 3.17/6. 24h follows clean DONE.
+
+## Pinnacle v2 15-min proof FINAL (2026-12-24 20:11-20:26 ET)
+DONE asks 959 fails 0 skipped 0 accuracy 64% median 198ms p95 715ms max 1270ms unique 942. Weak: translation 4.2%, bench-unit 11.5%, document 37.7%, family-time 43.8%. Strong: memory/json/ambiguous 100%, vision-label 89.5%, vision-price 84.4%. Old v1 errors above retained transparently.
