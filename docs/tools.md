@@ -84,3 +84,11 @@ their infrastructure — never in this repo.
 parsing, deterministic triggers, model `TOOL:` loop, sources in
 display, SSRF refusals, calculator safety, streaming tool events.
 Real-provider search proof is pending the Acer GPU session.
+
+
+## Toolpack (2026-12-25)
+
+23 more model-callable stdlib tools in `halo_gateway/toolpack.py`
+(unit/timezone/date/percent/tip/loan/text/hash/base64/json/slug/
+roman/morse/color/password/dice/coin/uuid/pick...). Gateway total:
+27 tools. Full catalog: [100-TOOLS.md](100-TOOLS.md).

@@ -15,6 +15,7 @@ import 'gateway_client.dart';
 import 'image_optimizer.dart';
 import 'hud_pager.dart';
 import 'settings_store.dart';
+import 'tools_screen.dart';
 import 'watch_bridge.dart';
 
 void main() => runApp(const HaloJarvisApp());
@@ -890,6 +891,11 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
               icon: const Icon(Icons.volume_off),
               label: const Text('Stop speech'),
             ),
+            OutlinedButton.icon(
+              onPressed: _openTools,
+              icon: const Icon(Icons.build),
+              label: const Text('100 Tools'),
+            ),
           ],
         ),
         if (_error.isNotEmpty) ...[
@@ -1054,6 +1060,19 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
         ),
       ];
 
+  void _openTools() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ToolsScreen(
+          onPick: (prompt) {
+            _askCtrl.text = prompt;
+            Navigator.of(context).pop();
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final connected = currentState == ApplicationState.running ||
@@ -1099,7 +1118,11 @@ class _HaloJarvisAppState extends State<HaloJarvisApp>
                   flex: 6,
                   child: ListView(
                     padding: const EdgeInsets.all(16),
-                    children: _answerWidgets(),
+                    children: [
+                      ..._answerWidgets(),
+                      const SizedBox(height: 16),
+                      ToolsConsolePanel(onOpen: _openTools),
+                    ],
                   ),
                 ),
               ],

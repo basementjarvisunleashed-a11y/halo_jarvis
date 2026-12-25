@@ -5,6 +5,7 @@ struct ContentView: View {
     @State private var dictationText = ""
 
     var body: some View {
+        NavigationStack {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 StatusView()
@@ -12,9 +13,14 @@ struct ContentView: View {
                 // Tapping opens watch dictation / scribble / keyboard.
                 TextField("Ask Jarvis…", text: $dictationText)
                     .onSubmit {
-                        let prompt = dictationText
+                        // Explicit tap is the wake; "Hey Jarvis ..."
+                        // phrase is stripped if spoken (WakeWord.swift).
+                        let raw = dictationText
                         dictationText = ""
-                        model.ask(prompt: prompt, mode: .voice, source: .dictation)
+                        let prompt = WakeWord.askAfterWakePhrase(in: raw) ?? raw
+                        if !prompt.isEmpty {
+                            model.ask(prompt: prompt, mode: .voice, source: .dictation)
+                        }
                     }
 
                 ForEach(QuickPrompt.all) { quickPrompt in
@@ -36,10 +42,18 @@ struct ContentView: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
+
+                NavigationLink {
+                    ToolCatalogView()
+                } label: {
+                    Label("100 Tools", systemImage: "wrench.and.screwdriver")
+                        .font(.footnote)
+                }
             }
             .padding(.horizontal, 4)
         }
         .navigationTitle("Jarvis")
+        }
     }
 }
 

@@ -25,7 +25,10 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from typing import Any, Callable
 
-TOOL_NAMES = ("web_search", "fetch_url", "current_time", "calculator")
+from .toolpack import TOOLPACK_NAMES, ToolpackError, run_toolpack
+
+CORE_TOOL_NAMES = ("web_search", "fetch_url", "current_time", "calculator")
+TOOL_NAMES = CORE_TOOL_NAMES + TOOLPACK_NAMES
 DEFAULT_SEARCH_URL = "https://lite.duckduckgo.com/lite/?q={query}"
 TIMEOUT_SECONDS = 3.0
 MAX_RESULTS = 5
@@ -321,11 +324,16 @@ class ToolRunner:
             return current_time(argument)
         if name == "calculator":
             return calculator(argument)
+        if name in TOOLPACK_NAMES:
+            try:
+                return run_toolpack(name, argument)
+            except ToolpackError as exc:
+                raise ToolError(str(exc)) from exc
         raise ToolError(f"unknown tool: {name}. Tools: {', '.join(TOOL_NAMES)}")
 
 
 TOOL_LINE = re.compile(
-    r"^\s*TOOL:(web_search|fetch_url|current_time|calculator):\s*(.+?)\s*$",
+    r"^\s*TOOL:(" + "|".join(TOOL_NAMES) + r"):\s*(.+?)\s*$",
     re.I | re.M)
 
 _SEARCH_TRIGGERS = re.compile(
@@ -345,6 +353,15 @@ def deterministic_tool(prompt: str) -> tuple[str, str] | None:
         return "fetch_url", url.group(0)
     if _TIME_TRIGGERS.search(prompt):
         return "current_time", ""
+    m = re.search(r"convert\s+([-0-9.,]+\s*[a-z/]+\s+(?:to|in)\s+[a-z/]+)",
+                  prompt, re.I)
+    if m:
+        return "unit_convert", m.group(1)
+    m = re.search(r"\broll\s+(\d+d\d+)\b", prompt, re.I)
+    if m:
+        return "dice_roll", m.group(1)
+    if re.search(r"\bflip a coin\b", prompt, re.I):
+        return "coin_flip", ""
     if _SEARCH_TRIGGERS.search(prompt):
         query = re.sub(r"^(please\s+)?(search( the web)?( for)?|look up|google)\s+",
                        "", prompt.strip(), flags=re.I)
@@ -376,11 +393,14 @@ def format_tool_result(result: dict[str, Any]) -> str:
         return f"[tool current_time] {result.get('human','')} ({result.get('iso','')})"
     if name == "calculator":
         return f"[tool calculator] {result.get('expression','')} = {result.get('result','')}"
+    if name in TOOLPACK_NAMES:
+        unit = f" {result['unit']}" if result.get("unit") else ""
+        return f"[tool {name}] {result.get('result','')}{unit}"
     return f"[tool {name}] {result}"
 
 
 TOOL_SYSTEM_SUFFIX = (
-    " Tools available: web_search, fetch_url, current_time, calculator. "
+    " Tools available: " + ", ".join(TOOL_NAMES) + ". "
     "If you need one, reply with exactly one line: TOOL:<name>:<argument> "
     "and nothing else. Otherwise answer directly."
 )

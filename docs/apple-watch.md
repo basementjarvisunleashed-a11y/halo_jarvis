@@ -80,3 +80,12 @@ battery card, mode switch (rea/bench/translate), quiet mode toggle.
 iPhone: primary BLE bridge, binary photo, scoped token, TTS.
 iPad: console, status, memory cards, benchmark view, settings.
 Gaps unchanged: compile/signing/hardware proof pending.
+
+
+## 100 Tools + Hey Jarvis (2026-12-25)
+
+Watch carries the full 100-tools catalog (`ToolCatalog.swift` +
+`ToolCatalogView.swift`, honest LIVE/CODE/NEW/ROADMAP) and wake-phrase
+stripping (`WakeWord.swift`). Wake on Watch is tap/complication/
+dictation — no always-on mic, no token/network/BLE. See
+[WAKE-WORD.md](WAKE-WORD.md) and [IOS-APP.md](IOS-APP.md).

@@ -131,8 +131,10 @@ class ToolAskTests(unittest.TestCase):
         self.assertTrue(events[-1][1]["sources"])
 
     def test_status_lists_tools(self):
-        self.assertEqual(self.gateway.status()["tools"],
+        tools = self.gateway.status()["tools"]
+        self.assertEqual(tools[:4],
                          ["web_search", "fetch_url", "current_time", "calculator"])
+        self.assertEqual(len(tools), 27)  # 4 core + 23 toolpack (docs/100-TOOLS.md)
 
 
 if __name__ == "__main__":
