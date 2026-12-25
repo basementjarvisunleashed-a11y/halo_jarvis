@@ -127,3 +127,6 @@ Warm phase 240 asks 0 fails accuracy 56.2% median 370ms p95 420ms GPU 44.8C. Fin
 
 ## GPU power + temperature rule (HgX 2026-12-25)
 Every stress/benchmark/training entry records GPU temp C, power W, VRAM MiB, energy Wh when available. Latest: 57C, 71W, 3.2/6.0 GiB, 762.2 Wh used.
+
+## Hey Jarvis voice stress 1h — READY (queued after 24h)
+scripts/stress-voice-1h.ps1 + docs/VOICE-STRESS.md. Slow ramp endpoint 400->300->250ms, wake/TTFT/clause/TTS-start/stop p50/p95, false-wake, GPU temp/power/VRAM. Acer proxy; phone/Halo mic/BLE/STT/TTS remain budget until hardware proof. Run -Hours 0.25 proof, then -Hours 1 after 24h DONE (~2026-12-25 21:50 ET).
