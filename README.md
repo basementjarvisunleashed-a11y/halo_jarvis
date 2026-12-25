@@ -19,7 +19,7 @@
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
 [Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
-[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Roadmap](docs/ROADMAP.md) · [⭐ All-Platforms App — MAIN FOCUS](docs/ALL-PLATFORMS-APP.md) · [Halo Functionality Audit](docs/HALO-FUNCTIONALITY-AUDIT.md)**
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Feature stress — all 20](docs/FEATURE-STRESS.md) · [Roadmap](docs/ROADMAP.md) · [⭐ All-Platforms App — MAIN FOCUS](docs/ALL-PLATFORMS-APP.md) · [Halo Functionality Audit](docs/HALO-FUNCTIONALITY-AUDIT.md)**
 
 | 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
@@ -92,11 +92,26 @@ Stopping: click/tap → silence ≤ 150 ms budget; spoken "stop"
 ≤ 600 ms. Speaking duration dominates the rest: a 10-word answer
 takes ≈ 3.6 s to say, which is why answers are trained short.
 
-## Hey Jarvis voice stress — 1 hour, millisecond by millisecond
+## Hey Jarvis voice stress — 1 hour, millisecond by millisecond, all 20 features
 
 The next stress test, queued to run the moment the 24-hour pinnacle
 stress finishes: **[docs/VOICE-STRESS.md](docs/VOICE-STRESS.md)** ·
 script: [`scripts/stress-voice-1h.ps1`](scripts/stress-voice-1h.ps1).
+**Every one of the 20 audited Halo features is stress-tested in it**
+— Ask/memory, Make, Narrative, phone mode, BLE Lua cards, LC3/AEC,
+camera vision, OTA, wake/VAD/STT/TTS, map/compass, ANCS
+notifications, teleprompter, translation, notes, pixel avatar,
+tuner/photo mini-apps, 15 fps video/Pebble, battery/sensors, AR
+Studio/SDKs, subscription-rejected (credit: Brilliant Labs,
+TheStage AI, Halo community) — round-robin, equal coverage, honest
+probe class per feature (LIVE-ASK / CODE-SIM / BUDGET-SIM /
+ROADMAP-SIM / DOCUMENTED-CHECK / REJECTED-CHECK), per-feature
+accuracy at DONE. Dedicated harness with real vision image, memory
+write+recall and status probes:
+**[docs/FEATURE-STRESS.md](docs/FEATURE-STRESS.md)** ·
+[`scripts/stress-features.ps1`](scripts/stress-features.ps1).
+Sequence: 24 h pinnacle → 1 h voice+features → feature stress
+proof → **speed test after** (TTFT / tok/s / tokens-per-Wh re-score).
 Slow ramp — warm → rev → full — shredding every millisecond of
 "Hey Jarvis" → response → stop: wake-match, endpoint silence
 (400 → 300 → 250 ms), gateway TTFT, first speakable clause,
@@ -127,7 +142,9 @@ Every stress run, chronological, 100% transparent. Full log:
 | Pinnacle v2 15-min proof (scored) | 2026-12-24 20:11–20:26 | **959 / 0** | 198 ms | 715 ms | **64%** |
 | Pinnacle v1 attempts 1–3 | 2026-12-24 ~20:04–20:08 | script bugs | — | — | **FAILED, published** |
 | Pinnacle v2 ultimate 24-hour | 2026-12-24 21:50 → 12-25 ~21:50 | running | running | running | running |
-| **Hey Jarvis voice stress 1-hour** | **next, after 24 h** | **queued** | **per-stage p50** | **per-stage p95** | **gate ≥ 90%** |
+| **Hey Jarvis voice stress 1-hour (all 20 features)** | **next, after 24 h** | **queued** | **per-stage p50** | **per-stage p95** | **gate ≥ 90%** |
+| **Feature stress (all 20, deep probes)** | **after voice 1 h** | **queued** | **per-feature** | **per-feature** | **published as-is** |
+| **Speed test re-score** | **after feature stress** | **queued** | **TTFT/tok/s** | **tokens/Wh** | **vs anchors** |
 
 Plus, in the full log: mock stress 8,252/0 (gateway only, labelled mock),
 60-ask GPU stress 60/0 median 179 ms, and the 2026-12-24 real-time spot

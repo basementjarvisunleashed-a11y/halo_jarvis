@@ -133,3 +133,19 @@ scripts/stress-voice-1h.ps1 + docs/VOICE-STRESS.md. Slow ramp endpoint 400->300-
 
 ## 24h checkpoint 2026-12-25 14:11 ET
 69,120 asks 0 fails accuracy 66.6% median 195ms p95 711ms GPU 53.7C power 37W VRAM 3.1/6.0 energy 838.1Wh tok/s 128 first token 111ms.
+
+## All 20 audited features added to stress testing (2026-12-25)
+HgX order: stress test every feature taken in from the official/world
+audit, add to platform + main kit, into the 1h stress, speed test
+after. Done: stress-voice-1h.ps1 v2 rotates all 20 features
+round-robin (feature+probe CSV columns, per-feature DONE table);
+new scripts/stress-features.ps1 (slow ramp, real 640px vision,
+memory write+recall, status probes, per-feature accuracy);
+docs/FEATURE-STRESS.md with honest probe classes (LIVE-ASK /
+CODE-SIM / BUDGET-SIM / ROADMAP-SIM / DOCUMENTED-CHECK /
+REJECTED-CHECK) and credit to Brilliant Labs / TheStage AI /
+community. Sequence: 24h pinnacle (running) -> 1h voice+features
+(15-min proof first) -> feature stress proof -> speed test re-score
+(TTFT/tok/s/tokens-per-Wh vs anchors). GPU temp/power/VRAM at every
+summary. Not yet run: first Acer proof is the proof; DONE lines
+published whatever they say.

@@ -25,4 +25,6 @@ Credit: Brilliant Labs (halo-firmware, noa-app, developers/docs), TheStage AI (o
 | AR Studio/SDKs | Brilliant developers | DOCUMENTED vendored official |
 | Subscription tiers | Noa Plus/Pro | REJECTED sovereign local unlimited |
 
+Stress: every feature above is stress-tested round-robin in the 1h Hey Jarvis voice stress + dedicated feature stress — see [FEATURE-STRESS.md](FEATURE-STRESS.md) for probe classes and gates; speed test re-score after.
+
 Rule: every feature above is in the app catalog on all 13 platforms simultaneously; status honest, never claimed live without proof. Brain sovereign local abliterated 2B, no cloud/subscription.
