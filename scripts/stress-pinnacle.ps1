@@ -13,8 +13,8 @@ param(
 $ErrorActionPreference = "Continue"
 if ($Seed -eq 0) { $Seed = [int](Get-Date -UFormat %s) % 2147483647 }
 $rng = New-Object System.Random $Seed
-function Pick($arr) { return $arr[$rng.Next(0, $arr.Count)] }
-function RInt($lo, $hi) { return $rng.Next($lo, $hi + 1) }
+function Pick($arr) { $a=@($arr); return $a[$rng.Next(0, $a.Count)] }
+function RInt($lo, $hi) { return [int]$rng.Next([int]$lo, [int]$hi + 1) }
 function Money($cents) { return ("{0}.{1:D2}" -f [int][Math]::Floor($cents / 100), ($cents % 100)) }
 
 # --- bridge token from DPAPI, never printed ---
