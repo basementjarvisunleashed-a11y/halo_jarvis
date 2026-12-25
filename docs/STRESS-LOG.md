@@ -115,3 +115,6 @@ still owed. Endurance runs (1 h / 8 h) prove stability, not correctness;
 only the pinnacle runs score accuracy.
 
 @basementjarvisu · basementjarvisunleashed@gmail.com
+
+## Pinnacle v2 24h STARTED 2026-12-24 21:50:21 ET seed 1798149021
+Warm phase 240 asks 0 fails accuracy 56.2% median 370ms p95 420ms GPU 44.8C. Finish ~2026-12-25 21:50 ET.
