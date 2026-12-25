@@ -9,7 +9,7 @@
 [![OCR](https://img.shields.io/badge/OCR_gate-5%2F5-green)](docs/BENCHMARKS.md)
 [![Stress](https://img.shields.io/badge/overnight_8h-37130_asks_0_fails-green)](docs/BENCHMARKS.md)
 [![Tailnet](https://img.shields.io/badge/tailnet-only-blue)](docs/UNSLOTH.md)
-[![Platforms](https://img.shields.io/badge/platforms-13-purple)](docs/PLATFORMS.md)
+[![MAIN FOCUS](https://img.shields.io/badge/MAIN_FOCUS-13_platforms_1_app_simultaneous-purple)](docs/ALL-PLATFORMS-APP.md)
 [![Pinnacle](https://img.shields.io/badge/pinnacle_15min-959_asks_0_fails_64%25_accuracy-orange)](docs/STRESS-LOG.md)
 [![Energy](https://img.shields.io/badge/token%2Fenergy-6186_tokens%2FWh_-_82_asks%2FWh-yellow)](docs/ENERGY.md)
 [![Voice latency](https://img.shields.io/badge/voice_latency-810ms_p50_budget-blue)](docs/LATENCY-MS.md)
@@ -19,7 +19,7 @@
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
 [Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
-[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Roadmap](docs/ROADMAP.md)**
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Roadmap](docs/ROADMAP.md) · [⭐ All-Platforms App — MAIN FOCUS](docs/ALL-PLATFORMS-APP.md)**
 
 | 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
@@ -30,6 +30,16 @@
 | end of speech → Jarvis speaks (budget) | "Hey Jarvis" → trigger | tap → silence | queued next, ms by ms |
 
 </div>
+
+## ⭐ MAIN FOCUS: One app. Every platform. Updated all at once.
+
+**13 platforms, an app for each, same version, simultaneous updates — this is the main focus of Halo Jarvis.**
+
+Windows · Linux · macOS · iOS · iPad · Apple Watch · Android · Linux ARM64 · Raspberry Pi · Steam Deck · ChromeOS · Wear OS · tvOS · visionOS · FreeBSD
+
+**The rule: update one platform = update ALL platforms in the same commit.** Parity-gated by `scripts/check_platform_parity.py` — verified **PARITY OK, 13 platforms, v0.4.0**. Same 100 Tools, same "Hey Jarvis", same memory, same latency + token/energy glance everywhere; the brain stays the resident abliterated Qwen3.5-2B on your GPU over Tailscale. Full matrix: **[docs/ALL-PLATFORMS-APP.md](docs/ALL-PLATFORMS-APP.md)** · 100% open source, full transparency, failures published.
+
+Honest proof: Windows gateway is Acer-proven; Flutter/Swift compiles on the other platforms are pending Xcode/CI/device and labelled per platform — none claimed live before proof.
 
 ```text
 Halo glasses (Lua HUD)
