@@ -56,3 +56,11 @@ Why: glasses need an always-on brain you can trust 24/7. Future: real-life 24/7 
 **37,130 asks, 0 fails, median 163ms, p95 503ms, max 4682ms.** GPU 52-58C, VRAM ~3.2GB stable, no degradation (hourly median 172→163ms). Mixed text/vision every 3rd, 500ms pacing, log D:\halo-stress-overnight.csv.
 Plain English: asked all night, never crashed, never slowed, never overheated. Always-on brain proven.
 Next: real-life 24/7 stress, installer, hardware proof.
+
+## Real-time test — 2026-12-24 19:49 ET (Acer, latest build installed)
+- text 458ms :: Ottawa
+- math 224ms :: 81
+- hindi 239ms :: Namaste
+- vision 1512ms :: HALO JARVIS.49 (price $5 dropped — known small-currency OCR weak spot, honest)
+- memory card recall OK, persisted D:\halo-jarvis\memory.json
+- GPU 59.2C, 3086 MiB, tier epic-2b, engineering 15/15, boot button installed
