@@ -124,3 +124,6 @@ Warm phase 240 asks 0 fails accuracy 56.2% median 370ms p95 420ms GPU 44.8C. Fin
 
 ## 24h checkpoint 2026-12-25 12:41 ET
 62,640 asks 0 fails accuracy 66.6% median 194ms p95 711ms GPU ~54C. Unsloth 122 tok/s first token 127ms. Running.
+
+## GPU power + temperature rule (HgX 2026-12-25)
+Every stress/benchmark/training entry records GPU temp C, power W, VRAM MiB, energy Wh when available. Latest: 57C, 71W, 3.2/6.0 GiB, 762.2 Wh used.
