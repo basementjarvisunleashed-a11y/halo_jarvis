@@ -121,3 +121,6 @@ Warm phase 240 asks 0 fails accuracy 56.2% median 370ms p95 420ms GPU 44.8C. Fin
 
 ## 24h checkpoint 2026-12-25 08:57 ET
 46,320 asks 0 fails accuracy 66.5% median 195ms p95 711ms GPU ~53C VRAM ~3.27GB. Unsloth 128 tok/s first token 108ms. Running, finish ~21:50 ET.
+
+## 24h checkpoint 2026-12-25 12:41 ET
+62,640 asks 0 fails accuracy 66.6% median 194ms p95 711ms GPU ~54C. Unsloth 122 tok/s first token 127ms. Running.
