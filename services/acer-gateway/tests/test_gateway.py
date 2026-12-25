@@ -116,7 +116,7 @@ class JarvisModeTests(unittest.TestCase):
                 self.assertLessEqual(len(body["display_text"]), hud_limit)
 
     def test_mode_system_prompt_injected(self):
-        *_, messages, hud_limit = self.gateway._prepare(
+        *_, messages, hud_limit, _shape, _ocr = self.gateway._prepare(
             {"prompt": "status", "mode": "stack"}
         )
         self.assertIn("read-only status only", messages[0]["content"])

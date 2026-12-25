@@ -21,6 +21,7 @@ from .tools import TOOL_LINE, TOOL_NAMES, TOOL_SYSTEM_SUFFIX, ToolError, ToolRun
 from .console import CONSOLE_HTML
 from .engineering import (AuditLog, MemoryCardStore, SearchIndex, TaskStore, TokenStore,
                           UploadStore, sandbox_probe)
+from .answers import OCR_SUFFIX, apply_shape, currency_check, detect_shape, is_ocr_prompt
 from .images import image_dimensions, resize_advice
 from .tiers import tier_for_model
 from .unsloth import UnslothClient, UpstreamError
@@ -155,7 +156,8 @@ class HaloGateway:
                             "timed-grants", "approval-tiers", "fail-closed-exec",
                             "memory-cards", "vision-warmup", "ocr-640",
                             "model-tiers", "image-resize-advice",
-                            "prompt-cache-hint"],
+                            "prompt-cache-hint", "answer-shape", "ocr-currency-guard",
+                            "vision-warmup-generation"],
             "model_tier": {"name": self.tier.name,
                            "max_tokens": self.tier.max_tokens,
                            "context_tokens": self.tier.context_tokens,
@@ -206,22 +208,28 @@ class HaloGateway:
             raise ValueError("tools must be a boolean.")
         self._last_image_advice = None
         image_url = validate_image(payload.get("image_base64"), self.config.max_image_bytes)
-        if image_url:
-            raw = base64.b64decode(image_url.split(",", 1)[1])
-            self._last_image_advice = resize_advice(
-                image_dimensions(raw), self.tier.image_max_dim)
+        raw_img = base64.b64decode(image_url.split(",", 1)[1]) if image_url else None
         if not image_url and payload.get("photo_id"):
-            # Binary/chunked upload path: raw bytes, no base64 hot path.
             found = self.uploads.get_photo(str(payload["photo_id"]))
             if not found:
                 raise ValueError("unknown or expired photo_id; re-upload the photo.")
-            raw, mime = found
-            image_url = f"data:{mime};base64,{base64.b64encode(raw).decode()}"
+            raw_img, mime = found
+            image_url = f"data:{mime};base64,{base64.b64encode(raw_img).decode()}"
+        ocr = bool(image_url) and is_ocr_prompt(prompt)
+        if image_url and raw_img:
+            dims = image_dimensions(raw_img)
+            target = 640 if ocr else self.tier.image_max_dim  # 640 enforced for OCR
+            self._last_image_advice = resize_advice(dims, target)
+            if ocr and dims and max(dims) < 640 and not self._last_image_advice:
+                self._last_image_advice = (
+                    f"OCR image {dims[0]}x{dims[1]} below 640px; re-capture "
+                    "at 640px for price/document exactness")
+        shape = detect_shape(prompt, payload.get("answer_shape"))
         if mode == "vision" and not image_url:
             raise ValueError("vision mode requires image_base64 or photo_id.")
         if image_url:
             user_content: Any = [
-                {"type": "text", "text": prompt},
+                {"type": "text", "text": prompt + (OCR_SUFFIX if ocr else "")},
                 {"type": "image_url", "image_url": {"url": image_url}},
             ]
             history_content = prompt + " [image supplied]"
@@ -237,7 +245,7 @@ class HaloGateway:
             *history,
             {"role": "user", "content": user_content},
         ]
-        return prompt, mode, session_id, history_content, self._client_by_mode[mode], use_tools, messages, hud_limit
+        return prompt, mode, session_id, history_content, self._client_by_mode[mode], use_tools, messages, hud_limit, shape, ocr
 
     def _remember(self, session_id: str, history_content: str, answer: str) -> None:
         with SESSION_LOCK:
@@ -347,7 +355,7 @@ class HaloGateway:
         }
 
     def ask(self, payload: dict[str, Any]) -> dict[str, Any]:
-        prompt, mode, session_id, history_content, client, use_tools, messages, hud_limit = self._prepare(payload)
+        prompt, mode, session_id, history_content, client, use_tools, messages, hud_limit, shape, ocr = self._prepare(payload)
         if not self.ask_slots.acquire(timeout=30):
             raise UpstreamError("Gateway busy: too many concurrent asks.", status=429)
         started = time.monotonic()
@@ -364,6 +372,10 @@ class HaloGateway:
         finally:
             self.ask_slots.release()
         latency_ms = round((time.monotonic() - started) * 1000)
+        uncertain = ocr and currency_check(prompt, answer)
+        answer = apply_shape(answer, shape)
+        if uncertain and shape not in {"one_word", "number", "ok"}:
+            answer += " Price uncertain - re-capture at 640px."
         self._remember(session_id, history_content, answer)
         self._record(latency_ms)
         body: dict[str, Any] = {
@@ -381,10 +393,19 @@ class HaloGateway:
         if getattr(self, "_last_image_advice", None):
             body["image_advice"] = self._last_image_advice
         body["model_tier"] = self.tier.name
+        if shape:
+            body["answer_shape"] = shape
+        if ocr:
+            body["ocr_uncertain"] = bool(uncertain)
         return body
 
     def ask_stream(self, payload: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
-        prompt, mode, session_id, history_content, client, use_tools, messages, hud_limit = self._prepare(payload)
+        prompt, mode, session_id, history_content, client, use_tools, messages, hud_limit, shape, ocr = self._prepare(payload)
+        if (shape or ocr) and not use_tools:
+            body = self.ask(payload)  # shaped/guarded, replayed as one token
+            yield "token", {"text": body["answer"]}
+            yield "done", body
+            return
         if use_tools:
             yield from self._ask_stream_with_tools(
                 prompt, mode, session_id, history_content, client, messages, hud_limit)
@@ -433,15 +454,40 @@ class HaloGateway:
         self.pairing_used = True
         return {"bridge_token": self.config.bridge_token, "paired": True}
 
-    def warmup(self) -> dict[str, Any]:
+    # 1x1 white PNG: smallest valid image to wake the vision encoder.
+    _WARM_PNG = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8"
+                 "Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=")
+
+    def warmup(self, deep: bool = True) -> dict[str, Any]:
+        """Deep warmup actually generates (text + vision) so the first
+        real ask does not pay cold-encoder cost (1,512ms vision, P0).
+        Loop timer calls deep=False (model-id only, no GPU load)."""
         started = time.monotonic()
-        model = self.client.loaded_model_id()
-        return {
-            "ok": True,
-            "model": model,
-            "warmup_ms": round((time.monotonic() - started) * 1000),
-            "note": "Model ID cached and upstream connection opened. No generation performed.",
-        }
+        try:
+            model = self.client.loaded_model_id()
+        except UpstreamError as exc:
+            return {"ok": False, "error": str(exc),
+                    "warmup_ms": round((time.monotonic() - started) * 1000)}
+        out: dict[str, Any] = {"ok": True, "model": model, "deep": deep}
+        if deep:
+            warm = UnslothClient(replace(self.config, max_tokens=8,
+                                         temperature=0.0))
+            try:
+                t = time.monotonic()
+                warm.chat([{"role": "user", "content": "Say OK."}])
+                out["generation_ms"] = round((time.monotonic() - t) * 1000)
+                if self.config.vision_warmup:
+                    t = time.monotonic()
+                    warm.chat([{"role": "user", "content": [
+                        {"type": "text", "text": "Say OK."},
+                        {"type": "image_url", "image_url": {
+                            "url": f"data:image/png;base64,{self._WARM_PNG}"}}]}])
+                    out["vision_ms"] = round((time.monotonic() - t) * 1000)
+                    out["vision_ok"] = True
+            except UpstreamError as exc:
+                out.update(ok=False, error=str(exc), vision_ok=False)
+        out["warmup_ms"] = round((time.monotonic() - started) * 1000)
+        return out
 
 
 def make_handler(gateway: HaloGateway):
@@ -734,13 +780,15 @@ def _warmup_loop(gateway: HaloGateway) -> None:
     while True:
         time.sleep(max(30, gateway.config.warmup_interval_seconds))
         try:
-            gateway.warmup()
+            gateway.warmup(deep=False)
         except Exception:
             pass
 
 
 def serve(config: Config) -> None:
     gateway = HaloGateway(config)
+    if not config.mock_model:
+        threading.Thread(target=gateway.warmup, daemon=True).start()
     if config.warmup_interval_seconds > 0 and not config.mock_model:
         threading.Thread(target=_warmup_loop, args=(gateway,), daemon=True).start()
     server = ThreadingHTTPServer((config.host, config.port), make_handler(gateway))

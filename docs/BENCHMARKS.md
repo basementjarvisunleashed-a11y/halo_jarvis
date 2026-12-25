@@ -64,3 +64,6 @@ Next: real-life 24/7 stress, installer, hardware proof.
 - vision 1512ms :: HALO JARVIS.49 (price $5 dropped — known small-currency OCR weak spot, honest)
 - memory card recall OK, persisted D:\halo-jarvis\memory.json
 - GPU 59.2C, 3086 MiB, tier epic-2b, engineering 15/15, boot button installed
+
+## P0 fixes shipped 2026-12-24 (gateway, tests 45 green)
+Vision OCR: 640px enforced advice + OCR exact suffix + currency guard (malformed .49 flagged ocr_uncertain, never guessed). Answer-shape: one-word/number/OK/one-line enforced in code. Deep warmup generates text+vision. Boot auto-load + VRAM gate + proof ask. Acer re-proof pending install.
