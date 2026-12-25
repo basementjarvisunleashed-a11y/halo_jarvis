@@ -1,0 +1,8 @@
+{
+  "platform": "ios",
+  "name": "iOS / iPadOS",
+  "version": "0.4.0",
+  "app": "Flutter app apps/phone_bridge (iPhone bridge, iPad console)",
+  "proof": "compile pending Xcode",
+  "build": "flutter build ios --release --no-codesign"
+}

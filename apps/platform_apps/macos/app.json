@@ -1,0 +1,8 @@
+{
+  "platform": "macos",
+  "name": "macOS (Apple)",
+  "version": "0.4.0",
+  "app": "Flutter desktop app (macos/) + gateway launchd",
+  "proof": "compile pending, no Mac in build env",
+  "build": "flutter build macos --release"
+}

@@ -1,0 +1,8 @@
+{
+  "platform": "linux",
+  "name": "Linux",
+  "version": "0.4.0",
+  "app": "Flutter desktop app (linux/) + gateway systemd user unit",
+  "proof": "gateway code proven; desktop compile pending",
+  "build": "flutter build linux --release"
+}

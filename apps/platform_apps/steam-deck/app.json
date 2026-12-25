@@ -1,0 +1,8 @@
+{
+  "platform": "steam-deck",
+  "name": "Steam Deck",
+  "version": "0.4.0",
+  "app": "gateway tarball + console app, desktop mode",
+  "proof": "documented, device pending",
+  "build": "./platforms/steam-deck/install-deck.sh"
+}

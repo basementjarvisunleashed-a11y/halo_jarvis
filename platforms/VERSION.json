@@ -1,0 +1,19 @@
+{
+  "version": "0.4.0",
+  "rule": "update one = update all 13 simultaneously",
+  "platforms": [
+    "windows",
+    "linux",
+    "macos",
+    "ios",
+    "android",
+    "linux-arm64",
+    "raspberry-pi",
+    "steam-deck",
+    "chromeos",
+    "wearos",
+    "tvos",
+    "visionos",
+    "freebsd"
+  ]
+}

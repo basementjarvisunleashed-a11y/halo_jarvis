@@ -166,9 +166,14 @@ miniapp templates, offline phone tier, CI proof matrix · real-life 24/7
 scored stress · bigger models simulations only — resident abliterated 2B
 stays at least one month, speed first.
 
-## Platforms
-Linux, Windows (Acer-proven), macOS, Steam Deck, iPhone/iPad, Android:
+## Platforms — app for all, updated simultaneously
+Windows · Linux · macOS · iOS/iPad · Android · Linux ARM64 · Raspberry Pi ·
+Steam Deck · ChromeOS · Wear OS · tvOS · visionOS · FreeBSD = **13 platforms,
+an app for each, same version**. HgX rule: update one = update all 13 in the
+same commit, enforced by `scripts/check_platform_parity.py`.
+[docs/ALL-PLATFORMS-APP.md](docs/ALL-PLATFORMS-APP.md) ·
 [platforms/README.md](platforms/README.md) · [docs/PLATFORMS.md](docs/PLATFORMS.md).
+Honest proof: Windows gateway Acer-proven; other compiles pending Xcode/CI/device.
 Discussion seeds: [docs/DISCUSSIONS.md](docs/DISCUSSIONS.md).
 
 ## Why

@@ -1,0 +1,8 @@
+{
+  "platform": "linux-arm64",
+  "name": "Linux ARM64",
+  "version": "0.4.0",
+  "app": "gateway + Flutter linux-arm64 / console app",
+  "proof": "documented, device pending",
+  "build": "flutter build linux --release (arm64 host)"
+}

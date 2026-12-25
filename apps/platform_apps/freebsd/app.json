@@ -1,0 +1,8 @@
+{
+  "platform": "freebsd",
+  "name": "FreeBSD",
+  "version": "0.4.0",
+  "app": "gateway (stdlib Python) + web console app",
+  "proof": "documented, device pending",
+  "build": "python3 run_gateway.py"
+}

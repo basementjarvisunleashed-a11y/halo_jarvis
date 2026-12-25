@@ -1,0 +1,8 @@
+{
+  "platform": "chromeos",
+  "name": "ChromeOS",
+  "version": "0.4.0",
+  "app": "Linux-container gateway + web console app",
+  "proof": "documented, device pending",
+  "build": "enable Linux, run gateway, open /console"
+}

@@ -13,3 +13,5 @@ scripts/build_local.py. Nothing here is store-signed yet.
 | Android | Flutter APK (debug/unsigned release) | compile pending first CI run |
 Epic features (memory cards, vision warmup, OCR-640, recovery drill)
 ship in every bundle: docs/EPIC-FEATURES.md.
+
+13 platforms, app for each, simultaneous update: docs/ALL-PLATFORMS-APP.md · parity: scripts/check_platform_parity.py

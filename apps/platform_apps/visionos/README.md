@@ -1,0 +1,7 @@
+# Halo Jarvis app — visionOS
+Version 0.4.0 · simultaneous-update rule: when one platform updates, all 13 update in the same commit.
+App: spatial console app (status/memory/answers). Same 100 Tools catalog, Hey Jarvis wake (where mic allowed), memory cards, status/latency/energy glance, gateway over Tailscale Serve only. No cloud fallback, no token on glance devices.
+Proof: roadmap, compile pending Xcode. No compile claim beyond that.
+Build: `Xcode visionOS target`
+Shared code: apps/phone_bridge (Flutter) · apps/watch_bridge (Watch) · services/acer-gateway (brain door) · docs/ALL-PLATFORMS-APP.md
+Footer: @basementjarvisu · basementjarvisunleashed@gmail.com

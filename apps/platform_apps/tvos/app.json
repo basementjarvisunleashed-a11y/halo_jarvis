@@ -1,0 +1,8 @@
+{
+  "platform": "tvos",
+  "name": "tvOS",
+  "version": "0.4.0",
+  "app": "glance/console app (status + answers on TV)",
+  "proof": "roadmap, compile pending Xcode",
+  "build": "Xcode tvOS target"
+}

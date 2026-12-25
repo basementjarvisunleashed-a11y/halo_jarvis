@@ -1,0 +1,8 @@
+{
+  "platform": "raspberry-pi",
+  "name": "Raspberry Pi",
+  "version": "0.4.0",
+  "app": "always-on bridge/console app + gateway",
+  "proof": "documented, device pending",
+  "build": "python3 run_gateway.py; console in browser"
+}
