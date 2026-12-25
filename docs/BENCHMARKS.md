@@ -70,3 +70,12 @@ Vision OCR: 640px enforced advice + OCR exact suffix + currency guard (malformed
 
 ## Failed pinnacle stress attempts — transparent (2026-12-24)
 Attempt 1-3 failed PowerShell array precedence / type bugs in bench-unit generator (op_Multiply/op_Addition, null conv). Model/gateway healthy (54 req 0 errors 298ms). Script rewritten slow-ramp. Failures published, not hidden.
+
+## Pinnacle stress v2 — slow ramp rewrite (2026-12-24)
+Script + docs/PINNACLE-STRESS.md rewritten clean after v1 failures above.
+Ramp: warm 2000ms text-only -> rev 1000ms +vision -> full 500ms all
+categories + memory proof. Phase caps scale with run length; -Hours 0.25
+proof shows all phases, -Hours 24 is the ultimate run. Unique scored
+prompts, per-category accuracy, phase column in CSV. No nested arrays, no
+computed array literals, explicit casts, null-case guard. NOT yet run on
+Acer — numbers publish when DONE line lands, whatever they are.

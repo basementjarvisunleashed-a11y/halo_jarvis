@@ -1,80 +1,95 @@
-# Pinnacle stress — varied, scored, no repeats
+# Pinnacle stress v2 — start slow, rev up, scored, no repeats
 
 HgX, 2026-12-24: "stop asking the same old questions, you are not stress
-testing anything." Correct. The overnight run (37,130 asks, 0 fails, median
-163 ms, p95 503 ms) proved **endurance and latency stability** with 5 rotating
-text prompts + 3 vision images. It proved nothing about correctness on
-unseen questions. This test fixes that.
+testing anything" — then, after three failed script attempts: "go thru it
+and re do it, start it slow and rev up." This is that redo, clean.
 
-## Design
+## What the old tests proved, and what they did not
 
-Script: `scripts/stress-pinnacle.ps1` (PowerShell 5.1, pure ASCII, Acer).
+- Epic 1-hour: 4,339 asks, 0 fails, median 433 ms, p95 512 ms.
+- Overnight 8-hour: 37,130 asks, 0 fails, median 163 ms, p95 503 ms.
+- Both used a handful of rotating prompts. That proves endurance, latency
+  stability, no crash, no overheat. It proves nothing about correctness on
+  unseen questions. Endurance repeats are commodity; scored accuracy under
+  load, published raw, is the differentiator.
 
-- **Combinatorial generation, seeded RNG.** Every ask is generated from
-  templates × names × items × places × numbers × times × prices. A
-  `HashSet` de-duplicates prompts in-run; a duplicate is regenerated, never
-  sent. Prompt space is millions (e.g. math alone: ~995×87×3 ≈ 260k;
-  errand-price: 16 items × 30 store pairs × ~8.4M price pairs), so a 24 h
-  run (~60–100k asks at 500 ms pacing) cannot repeat itself.
-- **Accuracy scoring with known answers.** Each case carries an expected
-  answer computed by the script, scored as exact-number (with tolerance for
-  unit conversions), substring, all-of (JSON), or any-of (ambiguous →
-  "uncertain" is the correct answer; guessing is scored wrong).
-- **Categories** (weighted): math, bench-unit conversion (Nm/km/°C/kg/mm),
-  errand price comparison, family time arithmetic, Hindi/Gujarati
-  translation (transliteration), geography, document field extraction,
-  exact JSON, multi-step reasoning (train/area/sequence/age), ambiguous
-  (must say uncertain), vision-price (varied items, $0.99–$99.99, 640 px,
-  varied font/position — dollars must survive), vision-label
-  (gate/serial/torque/room).
-- **Real memory proof every 50th ask:** unique card written via
-  `POST /v1/halo/memory`, then recalled via search; scored hit/miss.
-- **Metrics per ask in CSV** (`D:\halo-pinnacle-stress.csv`): elapsed, ask #,
-  category, vision flag, complete ms, gateway `ttft_ms`, ok, correct,
-  expected, prompt, answer (truncated). Summary every 240 asks: fails,
-  accuracy %, median, p95, GPU temp/VRAM. Final: per-category accuracy table.
-- **Warmup first** (`POST /v1/halo/warmup`, text + vision generation) so
-  cold-encoder costs do not pollute the first asks — and are reported
-  separately if warmup fails.
+## The ramp: slow first, then rev
 
-## Why this shape (project history + other GitHubs)
+Script: `scripts/stress-pinnacle.ps1` (PowerShell 5.1, pure ASCII, Acer,
+abliterated Qwen3.5-2B resident — no other model ever touches the GPU).
 
-From `docs/COMPETITOR-GAP.md` (2026-12-24 survey): Noa ships voice/BLE on
-the same Halo hardware with rationed cloud memory; DreamLayer (Halo) has
-veil-gated structured memory and tiered latency budgets; MentraOS ships
-glasses + offline STT/TTS + miniapps; Omi made MCP memory table stakes.
-Nobody in that set publishes a scored, varied, long-run accuracy+latency
-stress on a resident local model. Endurance-only repeats are commodity;
-**accuracy under load, published raw, is the differentiator** — alongside
-the already-proven abliterated-only resident 2B (74 ms TTFT median),
-tailnet-only door, and unlimited unrationed local memory.
+| Phase | Pacing | Categories |
+|---|---|---|
+| 1 WARM | 2000 ms | text only: math, geography, translation, errand-price, family-time |
+| 2 REV | 1000 ms | text + vision-price, vision-label, bench-unit, document |
+| 3 PINNACLE | 500 ms | all 13 categories + real memory write/recall every 50th ask |
 
-## Run it (Acer, Admin PowerShell, model loaded)
+Phase lengths scale with run length, capped: phase 1 ends at
+min(30 min, 10% of run), phase 2 at min(60 min, 25% of run). A 24-hour run
+warms 30 minutes, revs to the 1-hour mark, then runs full pinnacle for
+23 hours. A 15-minute proof run (`-Hours 0.25`) still shows all three
+phases (boundaries at 90 s and 225 s), so the ramp itself is proven before
+committing a day to it. Phase changes print live; every CSV row carries its
+phase, so warm/rev/full numbers can be separated honestly afterwards.
+
+## Unique, scored questions
+
+- Combinatorial seeded generation (seed printed, reproducible). Templates x
+  names x items x stores x places x numbers x times x prices. A `HashSet`
+  de-duplicates in-run: a duplicate prompt is regenerated, never sent.
+  Prompt space is millions, so a 24-hour run cannot repeat itself.
+- Every case carries a computed expected answer. Scoring: exact number
+  (tolerance for unit conversions), substring, all-of (exact JSON), any-of
+  (ambiguous/unreadable — "uncertain" is correct, guessing is wrong).
+- Categories: math, bench-unit (Nm/km/C/kg/mm), errand price comparison,
+  family time arithmetic, Hindi/Gujarati translation (transliteration),
+  geography, document field extraction, exact JSON, reasoning
+  (train/area/sequence/age), ambiguous, vision-price (varied items,
+  $0.99-$99.99, 640 px, varied font/position — dollars must survive),
+  vision-label (gate/serial/torque/room), memory store+recall.
+- CSV per ask (`D:\halo-pinnacle-stress.csv`): elapsed, ask #, phase,
+  category, vision flag, complete ms, gateway ttft_ms, ok, correct,
+  expected, prompt, answer. Summary every 240 asks: fails, accuracy %,
+  median, p95, GPU temp/VRAM. Final: per-category accuracy table.
+- Warmup first (`POST /v1/halo/warmup`, text + vision generation) so cold
+  encoder cost does not pollute the first asks.
+
+## Why v1 failed, and what v2 does differently
+
+Transparently: attempts 1-3 on 2026-12-24 died in the bench-unit generator
+with PowerShell `op_Multiply`/`op_Addition` and null-array errors while the
+model and gateway stayed healthy (54 requests, 0 errors, 298 ms avg).
+Root causes were PowerShell traps, not the build:
+
+1. Computed values inside array literals parse as array-times-scalar.
+   v2 computes into a variable first, then uses it.
+2. Nested arrays passed through helper functions get flattened/unrolled
+   unpredictably. v2 has no nested arrays: pairs are pipe-delimited strings
+   (`"Canada|Ottawa"`), split after picking.
+3. Untyped generated values drifting into `Object[]`. v2 casts every
+   generated value explicitly: `[int]`, `[double]`, `[string]`.
+4. A null/invalid case crashed the scoring loop. v2 validates every case
+   before sending; a bad case is skipped and regenerated (max 50 tries),
+   counted as `skipped`, never sent, never fatal.
+
+## Run it
+
+15-minute proof first (Admin PowerShell, model loaded, VRAM ~3.2 GB):
 
 ```powershell
-Invoke-WebRequest "https://raw.githubusercontent.com/basementjarvisunleashed-a11y/halo_jarvis/main/scripts/stress-pinnacle.ps1" -OutFile "$env:TEMP\stress-pinnacle.ps1"
-powershell -ExecutionPolicy Bypass -File "$env:TEMP\stress-pinnacle.ps1" -Hours 24
+Invoke-WebRequest "https://raw.githubusercontent.com/basementjarvisunleashed-a11y/halo_jarvis/main/scripts/stress-pinnacle.ps1" -OutFile "$env:TEMP\stress-pinnacle.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\stress-pinnacle.ps1" -Hours 0.25
 ```
 
-Short proof first: `-Hours 0.25` (15 min). Ctrl+C stops; CSV remains.
-Seed is printed at start — same seed reproduces the same question stream.
-
-## Gates (publish whatever the numbers are)
-
-- 0 fails target over 24 h; any fail is named with its category.
-- Accuracy reported per category, never blended away. Vision-price and
-  ambiguous are the known weak spots (price $5.49 → ".49" on 2026-12-24);
-  the currency guard must turn wrong digits into "uncertain", and this
-  test measures whether it does.
-- Median/p95 complete + TTFT, GPU temp/VRAM drift start vs end.
-- Unique-prompt count equals ask count (minus memory proofs).
+Ultimate 24-hour run: same paste with `-Hours 24`. Ctrl+C stops; the CSV
+on D: is the proof either way. Publish the numbers whatever they are.
 
 ## Honest limits
 
-Synthetic 640 px rendered vision, not camera photos; transliteration
-scoring for Hindi/Gujarati, not native script (HUD font limit); substring
-scoring can credit a right answer inside a rambling one (answer-shape
-validation in the gateway is what keeps answers short); single Acer,
-single resident abliterated Qwen3.5-2B — no other model is downloaded or
-installed for this test, per HgX ruling. Glasses pairing/voice remain
-hardware proof, untouched by this script.
+- Synthetic vision images (rendered text), not camera photos of real labels.
+- Hindi/Gujarati scored on transliteration (Halo HUD font is basic Latin;
+  native script goes via phone TTS until font support lands).
+- Substring scoring can credit a right answer inside a rambling one;
+  answer-shape enforcement in the gateway narrows this, it does not erase it.
+- Script syntax was reviewed line-by-line for PowerShell 5.1 traps; it has
+  not executed on the Acer yet. The 15-minute proof run is the first proof.
+  Nothing here is claimed measured until that DONE line lands.
