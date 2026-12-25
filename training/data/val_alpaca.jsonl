@@ -1,0 +1,660 @@
+{"instruction": "Odd one out for fruit: plum, carrot, carrot. One word only.", "input": "", "output": "carrot"}
+{"instruction": "Translate 'please' to Gujarati. One or two words only.", "input": "", "output": "maherbaani"}
+{"instruction": "Image text: 'Apples $10.64'. Read the price exactly. Price only.", "input": "", "output": "$10.64"}
+{"instruction": "It is 8:30. School pickup is at 10:30. How many minutes away? Number only.", "input": "", "output": "120"}
+{"instruction": "Translate to Gujarati: I have 4 (book).", "input": "", "output": "Maari paase chaar chopdi chhe."}
+{"instruction": "Convert 187 kPa to psi. Short answer with unit.", "input": "", "output": "27.122 psi."}
+{"instruction": "What does Hindi 'andhera' mean in English? One or two words only.", "input": "", "output": "dark"}
+{"instruction": "What is 95 x 17? Number only.", "input": "", "output": "1615"}
+{"instruction": "How many inches is 470 mm? Number only.", "input": "", "output": "18.504"}
+{"instruction": "How many cm is 184.5 metres? Number only.", "input": "", "output": "18450"}
+{"instruction": "All 16 boxes in a row are blue. One box is taken from the row. What colour is it? One word only.", "input": "", "output": "Blue"}
+{"instruction": "Document: BOARDING PASS Passenger: Nina Joshi To: Halifax Gate: B55 Seat: 16A Departs: 4:30\nWhat seat? Short answer.", "input": "", "output": "16A"}
+{"instruction": "Document: BOARDING PASS Passenger: Arjun Mehta To: Vancouver Gate: B35 Seat: 1F Departs: 10:15\nWho is the passenger? Name only.", "input": "", "output": "Arjun Mehta"}
+{"instruction": "Translate to Hindi: On Saturday, bring the morning.", "input": "", "output": "Shanivaar ko subah laana."}
+{"instruction": "Reply as exact JSON with key n set to 493. JSON only.", "input": "", "output": "{\"n\":493}"}
+{"instruction": "It is 9:00. Dinner is at 9:20. How many minutes away? Number only.", "input": "", "output": "20"}
+{"instruction": "Image text: 'Rice $27.17'. What do 5 cost before tax? Price only.", "input": "", "output": "$135.85"}
+{"instruction": "If a machine makes 10 parts per hour, how many in 4 hours? Number only.", "input": "", "output": "40"}
+{"instruction": "Capital of Peru? One word or short name only.", "input": "", "output": "Lima"}
+{"instruction": "What is 27 divided by 3? Number only.", "input": "", "output": "9"}
+{"instruction": "Say 'phone' in Gujarati, then use it in a short sentence.", "input": "", "output": "phone. Mane phone joiye chhe."}
+{"instruction": "Reply with only the number: 8 + 16", "input": "", "output": "24"}
+{"instruction": "Image text: 'Notebook $64.01'. What do 3 cost before tax? Price only.", "input": "", "output": "$192.03"}
+{"instruction": "What is 75% of 100? Number only.", "input": "", "output": "75"}
+{"instruction": "Translate to Gujarati: The hot is red.", "input": "", "output": "Garam laal chhe."}
+{"instruction": "Translate to Gujarati: I have 14 (yes).", "input": "", "output": "Maari paase chauda haa chhe."}
+{"instruction": "If a machine makes 46 parts per hour, how many in 4 hours? Number only.", "input": "", "output": "184"}
+{"instruction": "A family member says 'bazaar' in Hindi. What do they mean? Short answer.", "input": "", "output": "Market."}
+{"instruction": "Sequence: 13, 15, 17, 19, 21, ? Next number only.", "input": "", "output": "23"}
+{"instruction": "Sequence: 18, 29, 40, 51, 62, 73, ? Next number only.", "input": "", "output": "84"}
+{"instruction": "A rectangle is 5 by 14. What is its area? Number only.", "input": "", "output": "70"}
+{"instruction": "Document: BOARDING PASS Passenger: Arjun Mehta To: Winnipeg Gate: A55 Seat: 28A Departs: 8:00\nWhen does it depart? Time only.", "input": "", "output": "8:00"}
+{"instruction": "Image text: 'Milk $71.45'. What do 6 cost before tax? Price only.", "input": "", "output": "$428.70"}
+{"instruction": "A rectangle is 3 by 29. What is its area? Number only.", "input": "", "output": "87"}
+{"instruction": "If a machine makes 50 parts per hour, how many in 3 hours? Number only.", "input": "", "output": "150"}
+{"instruction": "Image text: 'Cable $40.29'. Read the price exactly. Price only.", "input": "", "output": "$40.29"}
+{"instruction": "What is 87 - 72? Number only.", "input": "", "output": "15"}
+{"instruction": "Reply with only the number: 16 + 47", "input": "", "output": "63"}
+{"instruction": "Kiran Rao is taller than Asha Patel. Asha Patel is taller than Ravi Shah. Who is tallest? Name only.", "input": "", "output": "Kiran Rao"}
+{"instruction": "Reply with only the number: 30 + 20", "input": "", "output": "50"}
+{"instruction": "Translate to Gujarati: Where is the bag?", "input": "", "output": "Theli kya chhe?"}
+{"instruction": "Translate 'see' to Gujarati. One or two words only.", "input": "", "output": "juo"}
+{"instruction": "Translate to Gujarati: The son is blue.", "input": "", "output": "Dikro vaadli chhe."}
+{"instruction": "There are 4 family members and each needs 20 minutes to get ready, one after another. Total minutes? Number only.", "input": "", "output": "80"}
+{"instruction": "It is 2:30. Dinner is at 2:45. How many minutes away? Number only.", "input": "", "output": "15"}
+{"instruction": "Image text: 'Rice $16.95'. Read the price exactly. Price only.", "input": "", "output": "$16.95"}
+{"instruction": "Translate to Gujarati: The milk is blue.", "input": "", "output": "Doodh vaadli chhe."}
+{"instruction": "Document: BOARDING PASS Passenger: Nina Joshi To: Calgary Gate: C23 Seat: 12B Departs: 5:45\nWho is the passenger? Name only.", "input": "", "output": "Nina Joshi"}
+{"instruction": "Labels: batteries $72.97, rice $6.84. Which price is lower? Price only.", "input": "", "output": "$6.84"}
+{"instruction": "Image text: 'Flour $48.01'. What do 4 cost before tax? Price only.", "input": "", "output": "$192.04"}
+{"instruction": "Sequence: 16, 23, 30, 37, 44, 51, 58, 65, ? Next number only.", "input": "", "output": "72"}
+{"instruction": "Reply as exact JSON with key n set to 881. JSON only.", "input": "", "output": "{\"n\":881}"}
+{"instruction": "A rectangle is 22 by 20. What is its area? Number only.", "input": "", "output": "440"}
+{"instruction": "Nina Joshi is taller than Arjun Mehta. Arjun Mehta is taller than Kiran Rao. Who is tallest? Name only.", "input": "", "output": "Nina Joshi"}
+{"instruction": "How many ml is 14 litres? Number only.", "input": "", "output": "14000"}
+{"instruction": "Translate to Hindi: The today is blue.", "input": "", "output": "Aaj neela hai."}
+{"instruction": "Say 'market' in Hindi, then use it in a short sentence.", "input": "", "output": "bazaar. Mujhe bazaar chahiye."}
+{"instruction": "How many psi is 23.1 kPa? Number only.", "input": "", "output": "3.4"}
+{"instruction": "Convert 45.2 mm to inches. Short answer with unit.", "input": "", "output": "1.78 inches."}
+{"instruction": "Image text: 'Rice $83.57'. Read the price exactly. Price only.", "input": "", "output": "$83.57"}
+{"instruction": "School pickup starts at 10:20 and lasts 90 minutes. When does it end? Time only.", "input": "", "output": "11:50"}
+{"instruction": "A rectangle is 19 by 30. What is its area? Number only.", "input": "", "output": "570"}
+{"instruction": "Translate to Gujarati: I have 5 (market).", "input": "", "output": "Maari paase paanch bajaar chhe."}
+{"instruction": "Grandma's call starts at 7:10 and lasts 90 minutes. When does it end? Time only.", "input": "", "output": "8:40"}
+{"instruction": "Image text: 'Bread $93.60'. Read the price exactly. Price only.", "input": "", "output": "$93.60"}
+{"instruction": "Translate to Hindi: I have 5 (no).", "input": "", "output": "Mere paas paanch nahi hai."}
+{"instruction": "Translate 'orange' to Hindi. One or two words only.", "input": "", "output": "narangi"}
+{"instruction": "Sequence: 4, 13, 22, 31, 40, 49, ? Next number only.", "input": "", "output": "58"}
+{"instruction": "How many mph is 468 km/h? Number only.", "input": "", "output": "290.8"}
+{"instruction": "How many horsepower is 125.2 watts? Number only.", "input": "", "output": "0.17"}
+{"instruction": "Bench: a bracket is at 104 C. Convert to Fahrenheit. Number only.", "input": "", "output": "219.2"}
+{"instruction": "Ravi Shah is taller than Arjun Mehta. Arjun Mehta is taller than Dev Amin. Who is tallest? Name only.", "input": "", "output": "Ravi Shah"}
+{"instruction": "Arjun Mehta is taller than Priya Nair. Priya Nair is taller than Asha Patel. Who is tallest? Name only.", "input": "", "output": "Arjun Mehta"}
+{"instruction": "Labels: oil $82.31, rice $62.54. Which price is lower? Price only.", "input": "", "output": "$62.54"}
+{"instruction": "What is 28 - 6? Number only.", "input": "", "output": "22"}
+{"instruction": "The train starts at 6:00 and lasts 25 minutes. When does it end? Time only.", "input": "", "output": "6:25"}
+{"instruction": "Translate to Gujarati: This is my road.", "input": "", "output": "Aa maaru rasto chhe."}
+{"instruction": "Reply with only the number: 19 + 24", "input": "", "output": "43"}
+{"instruction": "Image text: 'Tea $92.28'. What do 4 cost before tax? Price only.", "input": "", "output": "$369.12"}
+{"instruction": "Reply with only the number: 29 + 17", "input": "", "output": "46"}
+{"instruction": "What does Gujarati 'darvaajo' mean in English? One or two words only.", "input": "", "output": "door"}
+{"instruction": "Document: LABEL Model: Halo-553 Serial: UN4Z6MU5 Torque: 98 Nm Voltage: 24 V\nWhat is the serial? Exact only.", "input": "", "output": "UN4Z6MU5"}
+{"instruction": "Bench: a tank spec is 10.35 kg. Convert to lb. Number only, 2 decimal places max.", "input": "", "output": "22.82"}
+{"instruction": "Convert 246 km to miles. Short answer with unit.", "input": "", "output": "152.857 miles."}
+{"instruction": "Priya Nair is taller than Nina Joshi. Nina Joshi is taller than Arjun Mehta. Who is tallest? Name only.", "input": "", "output": "Priya Nair"}
+{"instruction": "Sequence: 20, 34, 48, 62, 76, 90, ? Next number only.", "input": "", "output": "104"}
+{"instruction": "What does Hindi 'Shanivaar' mean in English? One or two words only.", "input": "", "output": "Saturday"}
+{"instruction": "Reply as exact JSON with key n set to 926. JSON only.", "input": "", "output": "{\"n\":926}"}
+{"instruction": "Document: SCHOOL NOTE Student note for Ravi Shah: music on Wednesday in Room 442. Bring a water bottle.\nWhat is the event? Short answer.", "input": "", "output": "Music."}
+{"instruction": "Labels: batteries $99.63, rice $68.54. Which price is lower? Price only.", "input": "", "output": "$68.54"}
+{"instruction": "The dentist starts at 3:15 and lasts 75 minutes. When does it end? Time only.", "input": "", "output": "4:30"}
+{"instruction": "How many inches is 147.5 mm? Number only.", "input": "", "output": "5.81"}
+{"instruction": "Translate to Gujarati: The big is black.", "input": "", "output": "Motu kaalu chhe."}
+{"instruction": "How many cm is 73.2 metres? Number only.", "input": "", "output": "7320"}
+{"instruction": "Convert 423 km/h to mph. Short answer with unit.", "input": "", "output": "262.84 mph."}
+{"instruction": "Reply as exact JSON with key n set to 220. JSON only.", "input": "", "output": "{\"n\":220}"}
+{"instruction": "Convert 43.2 cm to inches. Short answer with unit.", "input": "", "output": "17.008 inches."}
+{"instruction": "Bedtime starts at 2:45 and lasts 45 minutes. When does it end? Time only.", "input": "", "output": "3:30"}
+{"instruction": "Convert 18.79 litres to ml. Short answer with unit.", "input": "", "output": "18790 ml."}
+{"instruction": "It is 4:30. School pickup is at 6:30. How many minutes away? Number only.", "input": "", "output": "120"}
+{"instruction": "Labels: filter $23.93, other item $54.90. Which price is lower? Price only.", "input": "", "output": "$23.93"}
+{"instruction": "Convert 33.85 cm to inches. Short answer with unit.", "input": "", "output": "13.33 inches."}
+{"instruction": "Reply with exactly this word and nothing else: no", "input": "", "output": "no"}
+{"instruction": "What does Gujarati 'Ravivaar' mean in English? One or two words only.", "input": "", "output": "Sunday"}
+{"instruction": "What does Gujarati 'maherbaani' mean in English? One or two words only.", "input": "", "output": "please"}
+{"instruction": "Translate to Hindi: I have 6 (door).", "input": "", "output": "Mere paas chheh darwaaza hai."}
+{"instruction": "Convert 86.0 km to miles. Short answer with unit.", "input": "", "output": "53.44 miles."}
+{"instruction": "Translate to Gujarati: On Tuesday, bring the house.", "input": "", "output": "Mangalvaar e ghar laavjo."}
+{"instruction": "Bench: a housing is at -7 C. Convert to Fahrenheit. Number only.", "input": "", "output": "19.4"}
+{"instruction": "Document: LABEL Model: Halo-922 Serial: S714SZT3 Torque: 104 Nm Voltage: 12 V\nWhat is the serial? Exact only.", "input": "", "output": "S714SZT3"}
+{"instruction": "How many US gallons is 204.3 litres? Number only.", "input": "", "output": "53.97"}
+{"instruction": "Convert 33.25 Nm to lb-ft. Short answer with unit.", "input": "", "output": "24.52 lb-ft."}
+{"instruction": "Translate to Gujarati: I want doctor.", "input": "", "output": "Mane doctor joiye chhe."}
+{"instruction": "What is 30 divided by 2? Number only.", "input": "", "output": "15"}
+{"instruction": "Sequence: 17, 23, 29, 35, ? Next number only.", "input": "", "output": "41"}
+{"instruction": "Translate to Gujarati: Where is the food?", "input": "", "output": "Khaavanu kya chhe?"}
+{"instruction": "A child is 7 years old now. How old in 2 years? Number only.", "input": "", "output": "9"}
+{"instruction": "What is 50% of 40? Number only.", "input": "", "output": "20"}
+{"instruction": "Document: SCHOOL NOTE Student note for Kiran Rao: science fair on Tuesday in Room 166. Bring a water bottle.\nWhat day? Day only.", "input": "", "output": "Tuesday"}
+{"instruction": "Image text: 'Bread $54.83'. Read the price exactly. Price only.", "input": "", "output": "$54.83"}
+{"instruction": "How many lb is 310 kg? Number only.", "input": "", "output": "683.4"}
+{"instruction": "What does Hindi 'nahi' mean in English? One or two words only.", "input": "", "output": "no"}
+{"instruction": "Reply with only the number: 41 + 21", "input": "", "output": "62"}
+{"instruction": "What is 75 divided by 3? Number only.", "input": "", "output": "25"}
+{"instruction": "Convert 8.34 bar to psi. Short answer with unit.", "input": "", "output": "121 psi."}
+{"instruction": "Convert 8.35 watts to horsepower. Short answer with unit.", "input": "", "output": "0 horsepower."}
+{"instruction": "Reply as exact JSON with key n set to 749. JSON only.", "input": "", "output": "{\"n\":749}"}
+{"instruction": "Translate to Hindi: I have 5 (doctor).", "input": "", "output": "Mere paas paanch doctor hai."}
+{"instruction": "Labels: batteries $91.07, rice $46.73. Which price is lower? Price only.", "input": "", "output": "$46.73"}
+{"instruction": "Reply with only the number: 36 + 35", "input": "", "output": "71"}
+{"instruction": "Bench: a housing spec is 145.9 grams. Convert to ounces. Number only, 2 decimal places max.", "input": "", "output": "5.15"}
+{"instruction": "Bench: a valve is at 66 C. Convert to Fahrenheit. Number only.", "input": "", "output": "150.8"}
+{"instruction": "How many psi is 160 bar? Number only.", "input": "", "output": "2320.61"}
+{"instruction": "Document: INVOICE 61741 Customer: Nina Joshi Items: batteries $51.22, flour $48.66 Tax: $12.98 Total: $112.86\nWhat is the tax? Price only.", "input": "", "output": "$12.98"}
+{"instruction": "If a machine makes 52 parts per hour, how many in 2 hours? Number only.", "input": "", "output": "104"}
+{"instruction": "What does Gujarati 'paani' mean in English? One or two words only.", "input": "", "output": "water"}
+{"instruction": "What is 272 + 77 + 77? Number only.", "input": "", "output": "426"}
+{"instruction": "A family member says 'haan' in Hindi. What do they mean? Short answer.", "input": "", "output": "Yes."}
+{"instruction": "Dinner starts at 6:50 and lasts 10 minutes. When does it end? Time only.", "input": "", "output": "7:00"}
+{"instruction": "Reply as exact JSON with key n set to 576. JSON only.", "input": "", "output": "{\"n\":576}"}
+{"instruction": "How many psi is 41.5 kPa? Number only.", "input": "", "output": "6.02"}
+{"instruction": "It is 2:10. The train is at 2:40. How many minutes away? Number only.", "input": "", "output": "30"}
+{"instruction": "Reply as exact JSON with key n set to 364. JSON only.", "input": "", "output": "{\"n\":364}"}
+{"instruction": "Translate to Hindi: I have 6 (big).", "input": "", "output": "Mere paas chheh bada hai."}
+{"instruction": "What does Hindi 'paisa' mean in English? One or two words only.", "input": "", "output": "money"}
+{"instruction": "Odd one out for fruit: banana, plum, carrot. One word only.", "input": "", "output": "carrot"}
+{"instruction": "What does Gujarati 'samay' mean in English? One or two words only.", "input": "", "output": "time"}
+{"instruction": "Document: INVOICE 46622 Customer: Maya Desai Items: rice $22.82, milk $47.91 Tax: $9.19 Total: $79.92\nWho is the customer? Name only.", "input": "", "output": "Maya Desai"}
+{"instruction": "Image text: 'Flour $86.44'. What do 4 cost before tax? Price only.", "input": "", "output": "$345.76"}
+{"instruction": "Document: SCHOOL NOTE Student note for Dev Amin: sports day on Tuesday in Room 218. Bring a water bottle.\nWhat is the event? Short answer.", "input": "", "output": "Sports day."}
+{"instruction": "What is 24 divided by 12? Number only.", "input": "", "output": "2"}
+{"instruction": "Translate 'train' to Hindi. One or two words only.", "input": "", "output": "train"}
+{"instruction": "Document: SCHOOL NOTE Student note for Ravi Shah: music on Wednesday in Room 123. Bring a water bottle.\nWhat should they bring? Short answer.", "input": "", "output": "A water bottle."}
+{"instruction": "Maya Desai is taller than Arjun Mehta. Arjun Mehta is taller than Dev Amin. Who is tallest? Name only.", "input": "", "output": "Maya Desai"}
+{"instruction": "Document: LABEL Model: Halo-758 Serial: B3P9EN0Q Torque: 41 Nm Voltage: 5 V\nWhat voltage? Short answer.", "input": "", "output": "5 V."}
+{"instruction": "Reply as exact JSON with key n set to 535. JSON only.", "input": "", "output": "{\"n\":535}"}
+{"instruction": "Document: LABEL Model: Halo-774 Serial: 7841F89T Torque: 180 Nm Voltage: 24 V\nWhat is the serial? Exact only.", "input": "", "output": "7841F89T"}
+{"instruction": "Document: SCHOOL NOTE Student note for Priya Nair: sports day on Friday in Room 348. Bring a water bottle.\nWhat should they bring? Short answer.", "input": "", "output": "A water bottle."}
+{"instruction": "Image text: 'Tea $10.74'. You pay $50.00. Change? Price only.", "input": "", "output": "$39.26"}
+{"instruction": "Which is largest: 92, 103, 98? Number only.", "input": "", "output": "103"}
+{"instruction": "It is 10:10. Bedtime is at 10:55. How many minutes away? Number only.", "input": "", "output": "45"}
+{"instruction": "Translate to Hindi: This is my hot.", "input": "", "output": "Yeh mera garam hai."}
+{"instruction": "Reply with only the number: 47 + 7", "input": "", "output": "54"}
+{"instruction": "Reply with only the number: 30 + 40", "input": "", "output": "70"}
+{"instruction": "Document: BOARDING PASS Passenger: Dev Amin To: Markham Gate: B6 Seat: 39E Departs: 9:30\nWhen does it depart? Time only.", "input": "", "output": "9:30"}
+{"instruction": "Image text: 'Cable $15.86'. What do 4 cost before tax? Price only.", "input": "", "output": "$63.44"}
+{"instruction": "Translate to Hindi: On Tuesday, bring the food.", "input": "", "output": "Mangalvaar ko khaana laana."}
+{"instruction": "A child is 7 years old now. How old in 6 years? Number only.", "input": "", "output": "13"}
+{"instruction": "Document: BOARDING PASS Passenger: Kiran Rao To: Calgary Gate: D1 Seat: 32C Departs: 12:15\nWhere is this flight going? City only.", "input": "", "output": "Calgary"}
+{"instruction": "Nina Joshi is taller than Maya Desai. Maya Desai is taller than Dev Amin. Who is tallest? Name only.", "input": "", "output": "Nina Joshi"}
+{"instruction": "What is 75% of 240? Number only.", "input": "", "output": "180"}
+{"instruction": "Document: INVOICE 38998 Customer: Nina Joshi Items: rice $3.05, notebook $9.43 Tax: $1.62 Total: $14.10\nWhat is the invoice number? Number only.", "input": "", "output": "38998"}
+{"instruction": "What is 5% of 60? Number only.", "input": "", "output": "3"}
+{"instruction": "Translate to Hindi: The friend is green.", "input": "", "output": "Dost hara hai."}
+{"instruction": "Bench: a plate spec is 9.2 grams. Convert to ounces. Number only, 1 decimal places max.", "input": "", "output": "0.3"}
+{"instruction": "Translate to Hindi: I want market.", "input": "", "output": "Mujhe bazaar chahiye."}
+{"instruction": "Odd one out for fruit: grape, apple, carrot. One word only.", "input": "", "output": "carrot"}
+{"instruction": "A child is 10 years old now. How old in 10 years? Number only.", "input": "", "output": "20"}
+{"instruction": "Translate to Gujarati: The cold is black.", "input": "", "output": "Thandu kaalu chhe."}
+{"instruction": "Translate to Hindi: On Tuesday, bring the time.", "input": "", "output": "Mangalvaar ko samay laana."}
+{"instruction": "Image text: 'Bread $2.41'. You pay $50.00. Change? Price only.", "input": "", "output": "$47.59"}
+{"instruction": "How many mph is 214 km/h? Number only.", "input": "", "output": "132.97"}
+{"instruction": "Document: LABEL Model: Halo-530 Serial: UWN2219V Torque: 60 Nm Voltage: 120 V\nWhat is the serial? Exact only.", "input": "", "output": "UWN2219V"}
+{"instruction": "Translate to Gujarati: The morning is white.", "input": "", "output": "Savaar safed chhe."}
+{"instruction": "Soccer practice starts at 1:00 and lasts 90 minutes. When does it end? Time only.", "input": "", "output": "2:30"}
+{"instruction": "There are 2 family members and each needs 10 minutes to get ready, one after another. Total minutes? Number only.", "input": "", "output": "20"}
+{"instruction": "Image text: 'Flour $31.88'. Read the price exactly. Price only.", "input": "", "output": "$31.88"}
+{"instruction": "Translate to Hindi: Where is the key?", "input": "", "output": "Chaabi kahaan hai?"}
+{"instruction": "Bench: a panel is at -7 C. Convert to Fahrenheit. Number only.", "input": "", "output": "19.4"}
+{"instruction": "A child is 6 years old now. How old in 7 years? Number only.", "input": "", "output": "13"}
+{"instruction": "Translate 'blue' to Hindi. One or two words only.", "input": "", "output": "neela"}
+{"instruction": "A family member says 'pappa' in Gujarati. What do they mean? Short answer.", "input": "", "output": "Father."}
+{"instruction": "Convert 229.1 grams to ounces. Short answer with unit.", "input": "", "output": "8.1 ounces."}
+{"instruction": "Nina Joshi is taller than Priya Nair. Priya Nair is taller than Ravi Shah. Who is tallest? Name only.", "input": "", "output": "Nina Joshi"}
+{"instruction": "Image text: 'Gloves $29.93'. Read the price exactly. Price only.", "input": "", "output": "$29.93"}
+{"instruction": "Reply with only the number: 37 + 47", "input": "", "output": "84"}
+{"instruction": "Reply with only the number: 15 + 47", "input": "", "output": "62"}
+{"instruction": "It is 7:00. Homework is at 7:15. How many minutes away? Number only.", "input": "", "output": "15"}
+{"instruction": "Labels: milk $76.51, other item $98.60. Which price is lower? Price only.", "input": "", "output": "$76.51"}
+{"instruction": "How many miles is 384 km? Number only.", "input": "", "output": "238.6"}
+{"instruction": "If a machine makes 22 parts per hour, how many in 4 hours? Number only.", "input": "", "output": "88"}
+{"instruction": "Document: INVOICE 85932 Customer: Arjun Mehta Items: milk $2.41, oil $18.25 Tax: $2.69 Total: $23.35\nWhat did milk cost? Price only.", "input": "", "output": "$2.41"}
+{"instruction": "Document: SCHOOL NOTE Student note for Dev Amin: art show on Tuesday in Room 116. Bring a water bottle.\nWhat room? Short answer.", "input": "", "output": "Room 116."}
+{"instruction": "Bench: a cable is at 61 C. Convert to Fahrenheit. Number only.", "input": "", "output": "141.8"}
+{"instruction": "Translate 'drink' to Gujarati. One or two words only.", "input": "", "output": "pivo"}
+{"instruction": "Translate to Gujarati: On Wednesday, bring the doctor.", "input": "", "output": "Budhvaar e doctor laavjo."}
+{"instruction": "Bench: a gear is at 33 C. Convert to Fahrenheit. Number only.", "input": "", "output": "91.4"}
+{"instruction": "A child is 5 years old now. How old in 3 years? Number only.", "input": "", "output": "8"}
+{"instruction": "Translate to Gujarati: I want father.", "input": "", "output": "Mane pappa joiye chhe."}
+{"instruction": "Document: INVOICE 10567 Customer: Dev Amin Items: filter $40.04, bread $29.39 Tax: $9.03 Total: $78.46\nWhat did filter cost? Price only.", "input": "", "output": "$40.04"}
+{"instruction": "Document: BOARDING PASS Passenger: Dev Amin To: Montreal Gate: C59 Seat: 6F Departs: 10:00\nWho is the passenger? Name only.", "input": "", "output": "Dev Amin"}
+{"instruction": "Convert 44 cm to inches. Short answer with unit.", "input": "", "output": "17.323 inches."}
+{"instruction": "If a machine makes 13 parts per hour, how many in 4 hours? Number only.", "input": "", "output": "52"}
+{"instruction": "A child is 3 years old now. How old in 10 years? Number only.", "input": "", "output": "13"}
+{"instruction": "Reply with only the number: 43 + 2", "input": "", "output": "45"}
+{"instruction": "Document: BOARDING PASS Passenger: Ravi Shah To: Ottawa Gate: B19 Seat: 10C Departs: 5:30\nWhat seat? Short answer.", "input": "", "output": "10C"}
+{"instruction": "How many feet is 35.3 metres? Number only.", "input": "", "output": "115.81"}
+{"instruction": "Translate to Hindi: I have 7 (phone).", "input": "", "output": "Mere paas saat phone hai."}
+{"instruction": "Sequence: 13, 17, 21, 25, 29, ? Next number only.", "input": "", "output": "33"}
+{"instruction": "Dinner starts at 10:50 and lasts 75 minutes. When does it end? Time only.", "input": "", "output": "12:05"}
+{"instruction": "Reply as exact JSON with key n set to 660. JSON only.", "input": "", "output": "{\"n\":660}"}
+{"instruction": "Bench: a frame spec is 18.81 kg. Convert to grams. Number only, 2 decimal places max.", "input": "", "output": "18810"}
+{"instruction": "It is 3:30. Reading time is at 4:30. How many minutes away? Number only.", "input": "", "output": "60"}
+{"instruction": "Image text: 'Oil $8.70'. You pay $20.00. Change? Price only.", "input": "", "output": "$11.30"}
+{"instruction": "Reply as exact JSON with key n set to 630. JSON only.", "input": "", "output": "{\"n\":630}"}
+{"instruction": "A child is 9 years old now. How old in 7 years? Number only.", "input": "", "output": "16"}
+{"instruction": "What does Gujarati 'rasto' mean in English? One or two words only.", "input": "", "output": "road"}
+{"instruction": "Sequence: 6, 16, 26, 36, 46, 56, 66, 76, ? Next number only.", "input": "", "output": "86"}
+{"instruction": "What is 184 divided by 8? Number only.", "input": "", "output": "23"}
+{"instruction": "Which is largest: 21, 185, 164? Number only.", "input": "", "output": "185"}
+{"instruction": "Labels: notebook $53.43, rice $4.59. Which price is lower? Price only.", "input": "", "output": "$4.59"}
+{"instruction": "Image text: 'Filter $92.72'. Read the price exactly. Price only.", "input": "", "output": "$92.72"}
+{"instruction": "Document: INVOICE 8126 Customer: Arjun Mehta Items: bread $36.11, flour $12.97 Tax: $6.38 Total: $55.46\nWhat is the tax? Price only.", "input": "", "output": "$6.38"}
+{"instruction": "Sequence: 11, 16, 21, 26, 31, 36, 41, 46, ? Next number only.", "input": "", "output": "51"}
+{"instruction": "What is 15 + 18 + 18? Number only.", "input": "", "output": "51"}
+{"instruction": "It is 8:00. Soccer practice is at 8:30. How many minutes away? Number only.", "input": "", "output": "30"}
+{"instruction": "The dentist starts at 4:30 and lasts 25 minutes. When does it end? Time only.", "input": "", "output": "4:55"}
+{"instruction": "What does Gujarati 'paisa' mean in English? One or two words only.", "input": "", "output": "money"}
+{"instruction": "Translate to Gujarati: On Friday, bring the tomorrow.", "input": "", "output": "Shukravaar e kaale laavjo."}
+{"instruction": "Document: LABEL Model: Halo-482 Serial: 3C9ZSNB7 Torque: 66 Nm Voltage: 12 V\nWhat voltage? Short answer.", "input": "", "output": "12 V."}
+{"instruction": "Sequence: 20, 31, 42, 53, 64, 75, ? Next number only.", "input": "", "output": "86"}
+{"instruction": "It is 1:15. Bedtime is at 1:30. How many minutes away? Number only.", "input": "", "output": "15"}
+{"instruction": "Sequence: 17, 27, 37, 47, ? Next number only.", "input": "", "output": "57"}
+{"instruction": "Bench: a plate spec is 18.23 bar. Convert to psi. Number only, 2 decimal places max.", "input": "", "output": "264.4"}
+{"instruction": "Today is Monday. What day is it in 13 days? Day only.", "input": "", "output": "Sunday"}
+{"instruction": "Translate 'dark' to Gujarati. One or two words only.", "input": "", "output": "andhaaru"}
+{"instruction": "The train starts at 2:45 and lasts 15 minutes. When does it end? Time only.", "input": "", "output": "3:00"}
+{"instruction": "Maya Desai is taller than Asha Patel. Asha Patel is taller than Kiran Rao. Who is tallest? Name only.", "input": "", "output": "Maya Desai"}
+{"instruction": "Bench: a frame is at 8 C. Convert to Fahrenheit. Number only.", "input": "", "output": "46.4"}
+{"instruction": "Reply with only the number: 42 + 27", "input": "", "output": "69"}
+{"instruction": "It is 3:30. Homework is at 5:00. How many minutes away? Number only.", "input": "", "output": "90"}
+{"instruction": "Image text: 'Milk $70.73'. Read the price exactly. Price only.", "input": "", "output": "$70.73"}
+{"instruction": "Which is largest: 25, 56, 29? Number only.", "input": "", "output": "56"}
+{"instruction": "If a machine makes 60 parts per hour, how many in 5 hours? Number only.", "input": "", "output": "300"}
+{"instruction": "Document: SCHOOL NOTE Student note for Dev Amin: science fair on Sunday in Room 248. Bring a water bottle.\nWhat day? Day only.", "input": "", "output": "Sunday"}
+{"instruction": "Capital of Portugal? One word or short name only.", "input": "", "output": "Lisbon"}
+{"instruction": "Image text: 'Flour $56.87'. You pay $100.00. Change? Price only.", "input": "", "output": "$43.13"}
+{"instruction": "Translate to Gujarati: I have 12 (tomorrow).", "input": "", "output": "Maari paase baar kaale chhe."}
+{"instruction": "Translate to Hindi: The daughter is yellow.", "input": "", "output": "Beti peela hai."}
+{"instruction": "There are 8 family members and each needs 5 minutes to get ready, one after another. Total minutes? Number only.", "input": "", "output": "40"}
+{"instruction": "Convert 8.63 kg to grams. Short answer with unit.", "input": "", "output": "8630 grams."}
+{"instruction": "Document: SCHOOL NOTE Student note for Maya Desai: music on Sunday in Room 207. Bring a water bottle.\nWhat should they bring? Short answer.", "input": "", "output": "A water bottle."}
+{"instruction": "Document: BOARDING PASS Passenger: Ravi Shah To: Calgary Gate: D20 Seat: 16E Departs: 8:30\nWho is the passenger? Name only.", "input": "", "output": "Ravi Shah"}
+{"instruction": "Image text: 'Oil $84.44'. Read the price exactly. Price only.", "input": "", "output": "$84.44"}
+{"instruction": "Translate to Hindi: I want car.", "input": "", "output": "Mujhe gaadi chahiye."}
+{"instruction": "Translate to Hindi: I want time.", "input": "", "output": "Mujhe samay chahiye."}
+{"instruction": "Image text: 'Apples $37.77'. You pay $100.00. Change? Price only.", "input": "", "output": "$62.23"}
+{"instruction": "The dentist starts at 4:05 and lasts 40 minutes. When does it end? Time only.", "input": "", "output": "4:45"}
+{"instruction": "What is 5% of 200? Number only.", "input": "", "output": "10"}
+{"instruction": "It is 3:45. Bath time is at 4:15. How many minutes away? Number only.", "input": "", "output": "30"}
+{"instruction": "Bench: a pump spec is 298 kg. Convert to lb. Number only, 3 decimal places max.", "input": "", "output": "656.977"}
+{"instruction": "Document: BOARDING PASS Passenger: Kiran Rao To: Ottawa Gate: C55 Seat: 4B Departs: 10:00\nWhat seat? Short answer.", "input": "", "output": "4B"}
+{"instruction": "How many cm is 217.9 metres? Number only.", "input": "", "output": "21790"}
+{"instruction": "Arjun Mehta is taller than Priya Nair. Priya Nair is taller than Nina Joshi. Who is tallest? Name only.", "input": "", "output": "Arjun Mehta"}
+{"instruction": "Reply as exact JSON with key n set to 984. JSON only.", "input": "", "output": "{\"n\":984}"}
+{"instruction": "Bench: a bracket spec is 404 kg. Convert to lb. Number only, 2 decimal places max.", "input": "", "output": "890.67"}
+{"instruction": "How many ml is 54.3 litres? Number only.", "input": "", "output": "54300"}
+{"instruction": "Bench: a pipe spec is 46.79 watts. Convert to horsepower. Number only, 2 decimal places max.", "input": "", "output": "0.06"}
+{"instruction": "Reply with exactly this word and nothing else: done", "input": "", "output": "done"}
+{"instruction": "Bench: a frame spec is 212 bar. Convert to psi. Number only, 2 decimal places max.", "input": "", "output": "3074.81"}
+{"instruction": "Translate to Hindi: The money is yellow.", "input": "", "output": "Paisa peela hai."}
+{"instruction": "How many psi is 45.6 bar? Number only.", "input": "", "output": "661.37"}
+{"instruction": "Maya Desai is taller than Asha Patel. Asha Patel is taller than Arjun Mehta. Who is tallest? Name only.", "input": "", "output": "Maya Desai"}
+{"instruction": "Reply with only the number: 42 + 42", "input": "", "output": "84"}
+{"instruction": "Image text: 'Bread $39.20'. Read the price exactly. Price only.", "input": "", "output": "$39.20"}
+{"instruction": "What does Hindi 'suno' mean in English? One or two words only.", "input": "", "output": "listen"}
+{"instruction": "Document: SCHOOL NOTE Student note for Dev Amin: art show on Tuesday in Room 381. Bring a water bottle.\nWhat should they bring? Short answer.", "input": "", "output": "A water bottle."}
+{"instruction": "Image text: 'Flour $18.58'. Read the price exactly. Price only.", "input": "", "output": "$18.58"}
+{"instruction": "Translate to Hindi: On Tuesday, bring the road.", "input": "", "output": "Mangalvaar ko sadak laana."}
+{"instruction": "Which is largest: 17, 194, 49? Number only.", "input": "", "output": "194"}
+{"instruction": "Reply as exact JSON with key n set to 834. JSON only.", "input": "", "output": "{\"n\":834}"}
+{"instruction": "Which is largest: 32, 177, 49? Number only.", "input": "", "output": "177"}
+{"instruction": "What does Hindi 'Somvaar' mean in English? One or two words only.", "input": "", "output": "Monday"}
+{"instruction": "Odd one out for fruit: plum, mango, carrot. One word only.", "input": "", "output": "carrot"}
+{"instruction": "How many inches is 397 cm? Number only.", "input": "", "output": "156.3"}
+{"instruction": "Document: SCHOOL NOTE Student note for Ravi Shah: art show on Wednesday in Room 118. Bring a water bottle.\nWhat room? Short answer.", "input": "", "output": "Room 118."}
+{"instruction": "Document: INVOICE 56382 Customer: Kiran Rao Items: gloves $23.93, milk $49.84 Tax: $9.59 Total: $83.36\nWhat is the tax? Price only.", "input": "", "output": "$9.59"}
+{"instruction": "All 35 boxes in a row are blue. One box is taken from the row. What colour is it? One word only.", "input": "", "output": "Blue"}
+{"instruction": "Which is largest: 50, 193, 74? Number only.", "input": "", "output": "193"}
+{"instruction": "It is 9:15. Reading time is at 9:45. How many minutes away? Number only.", "input": "", "output": "30"}
+{"instruction": "What is 477 + 55 + 55? Number only.", "input": "", "output": "587"}
+{"instruction": "Translate to Hindi: I have 17 (daughter).", "input": "", "output": "Mere paas satrah beti hai."}
+{"instruction": "Document: LABEL Model: Halo-646 Serial: M2AHV5TQ Torque: 39 Nm Voltage: 24 V\nWhat torque? Short answer.", "input": "", "output": "39 Nm."}
+{"instruction": "Image text: 'Bread $85.30'. What do 4 cost before tax? Price only.", "input": "", "output": "$341.20"}
+{"instruction": "Document: LABEL Model: Halo-571 Serial: U85JBC5Q Torque: 49 Nm Voltage: 120 V\nWhat is the serial? Exact only.", "input": "", "output": "U85JBC5Q"}
+{"instruction": "A child is 4 years old now. How old in 1 years? Number only.", "input": "", "output": "5"}
+{"instruction": "Bench: a bolt is at 26 C. Convert to Fahrenheit. Number only.", "input": "", "output": "78.8"}
+{"instruction": "Bench: a bolt is at 34 C. Convert to Fahrenheit. Number only.", "input": "", "output": "93.2"}
+{"instruction": "Translate to Hindi: I have 16 (good).", "input": "", "output": "Mere paas solah accha hai."}
+{"instruction": "Translate to Hindi: I want bag.", "input": "", "output": "Mujhe thaila chahiye."}
+{"instruction": "Image text: 'Notebook $45.23'. What do 2 cost before tax? Price only.", "input": "", "output": "$90.46"}
+{"instruction": "Odd one out for fruit: carrot, peach, carrot. One word only.", "input": "", "output": "carrot"}
+{"instruction": "A child is 12 years old now. How old in 7 years? Number only.", "input": "", "output": "19"}
+{"instruction": "Bench: a motor spec is 91 cm. Convert to inches. Number only, 3 decimal places max.", "input": "", "output": "35.827"}
+{"instruction": "A family member says 'baa' in Gujarati. What do they mean? Short answer.", "input": "", "output": "Mother."}
+{"instruction": "How many grams is 5.3 kg? Number only.", "input": "", "output": "5300"}
+{"instruction": "Translate to Gujarati: On Tuesday, bring the school.", "input": "", "output": "Mangalvaar e shaala laavjo."}
+{"instruction": "Bench: a housing spec is 157.9 km. Convert to miles. Number only, 2 decimal places max.", "input": "", "output": "98.11"}
+{"instruction": "Document: SCHOOL NOTE Student note for Maya Desai: art show on Saturday in Room 291. Bring a water bottle.\nWhat room? Short answer.", "input": "", "output": "Room 291."}
+{"instruction": "Translate to Hindi: The hot is blue.", "input": "", "output": "Garam neela hai."}
+{"instruction": "Reply as exact JSON with key n set to 575. JSON only.", "input": "", "output": "{\"n\":575}"}
+{"instruction": "Translate to Gujarati: On Monday, bring the yes.", "input": "", "output": "Somvaar e haa laavjo."}
+{"instruction": "What is 30% of 200? Number only.", "input": "", "output": "60"}
+{"instruction": "Convert 211 bar to psi. Short answer with unit.", "input": "", "output": "3060.3 psi."}
+{"instruction": "How many psi is 228 kPa? Number only.", "input": "", "output": "33.07"}
+{"instruction": "It is 1:00. Dinner is at 2:30. How many minutes away? Number only.", "input": "", "output": "90"}
+{"instruction": "All 38 boxes in a row are blue. One box is taken from the row. What colour is it? One word only.", "input": "", "output": "Blue"}
+{"instruction": "If a machine makes 8 parts per hour, how many in 4 hours? Number only.", "input": "", "output": "32"}
+{"instruction": "What does Hindi 'safed' mean in English? One or two words only.", "input": "", "output": "white"}
+{"instruction": "Bench: a tank spec is 26.5 mm. Convert to inches. Number only, 3 decimal places max.", "input": "", "output": "1.043"}
+{"instruction": "Bench: a pump spec is 233 kg. Convert to grams. Number only, 2 decimal places max.", "input": "", "output": "233000"}
+{"instruction": "Bench: a panel spec is 22.86 km. Convert to miles. Number only, 3 decimal places max.", "input": "", "output": "14.205"}
+{"instruction": "Translate to Gujarati: On Saturday, bring the yes.", "input": "", "output": "Shanivaar e haa laavjo."}
+{"instruction": "Reply with only the number: 23 + 14", "input": "", "output": "37"}
+{"instruction": "Image text: 'Apples $77.08'. Read the price exactly. Price only.", "input": "", "output": "$77.08"}
+{"instruction": "Priya Nair is taller than Arjun Mehta. Arjun Mehta is taller than Nina Joshi. Who is tallest? Name only.", "input": "", "output": "Priya Nair"}
+{"instruction": "What is 487 + 80 + 80? Number only.", "input": "", "output": "647"}
+{"instruction": "Convert 204 litres to US gallons. Short answer with unit.", "input": "", "output": "53.89 US gallons."}
+{"instruction": "Say 'food' in Gujarati, then use it in a short sentence.", "input": "", "output": "khaavanu. Mane khaavanu joiye chhe."}
+{"instruction": "Bench: a valve spec is 141.1 metres. Convert to feet. Number only, 2 decimal places max.", "input": "", "output": "462.93"}
+{"instruction": "Reply as exact JSON with key n set to 916. JSON only.", "input": "", "output": "{\"n\":916}"}
+{"instruction": "Image text: 'Oil $24.25'. Read the price exactly. Price only.", "input": "", "output": "$24.25"}
+{"instruction": "Document: SCHOOL NOTE Student note for Kiran Rao: reading on Friday in Room 193. Bring a water bottle.\nWhat is the event? Short answer.", "input": "", "output": "Reading."}
+{"instruction": "Bench: a bolt is at -4 C. Convert to Fahrenheit. Number only.", "input": "", "output": "24.8"}
+{"instruction": "A child is 10 years old now. How old in 7 years? Number only.", "input": "", "output": "17"}
+{"instruction": "School pickup starts at 7:00 and lasts 20 minutes. When does it end? Time only.", "input": "", "output": "7:20"}
+{"instruction": "Labels: apples $47.27, other item $58.14. Which price is lower? Price only.", "input": "", "output": "$47.27"}
+{"instruction": "Translate to Gujarati: On Wednesday, bring the house.", "input": "", "output": "Budhvaar e ghar laavjo."}
+{"instruction": "Translate to Hindi: The book is white.", "input": "", "output": "Kitaab safed hai."}
+{"instruction": "Labels: milk $83.10, rice $23.37. Which price is lower? Price only.", "input": "", "output": "$23.37"}
+{"instruction": "Homework starts at 1:10 and lasts 10 minutes. When does it end? Time only.", "input": "", "output": "1:20"}
+{"instruction": "Document: BOARDING PASS Passenger: Nina Joshi To: Winnipeg Gate: D21 Seat: 37A Departs: 10:30\nWhat seat? Short answer.", "input": "", "output": "37A"}
+{"instruction": "Which is largest: 47, 85, 57? Number only.", "input": "", "output": "85"}
+{"instruction": "Which is largest: 138, 191, 158? Number only.", "input": "", "output": "191"}
+{"instruction": "How many grams is 475 kg? Number only.", "input": "", "output": "475000"}
+{"instruction": "Bench: a shaft is at 17 C. Convert to Fahrenheit. Number only.", "input": "", "output": "62.6"}
+{"instruction": "Bench: a shaft spec is 49.67 grams. Convert to ounces. Number only, 2 decimal places max.", "input": "", "output": "1.75"}
+{"instruction": "Image text: 'Apples $16.45'. Read the price exactly. Price only.", "input": "", "output": "$16.45"}
+{"instruction": "Is New Delhi the capital of India? Yes or no only.", "input": "", "output": "Yes"}
+{"instruction": "Document: BOARDING PASS Passenger: Ravi Shah To: Toronto Gate: E14 Seat: 15F Departs: 6:00\nWhere is this flight going? City only.", "input": "", "output": "Toronto"}
+{"instruction": "What is 27 - 31? Number only.", "input": "", "output": "-4"}
+{"instruction": "Reply with only the number: 35 + 29", "input": "", "output": "64"}
+{"instruction": "Translate 'chair' to Hindi. One or two words only.", "input": "", "output": "kursi"}
+{"instruction": "If a machine makes 39 parts per hour, how many in 4 hours? Number only.", "input": "", "output": "156"}
+{"instruction": "Translate 'small' to Hindi. One or two words only.", "input": "", "output": "chhota"}
+{"instruction": "Translate to Hindi: This is my water.", "input": "", "output": "Yeh mera paani hai."}
+{"instruction": "Sequence: 16, 20, 24, 28, ? Next number only.", "input": "", "output": "32"}
+{"instruction": "Image text: 'Milk $6.45'. You pay $10.00. Change? Price only.", "input": "", "output": "$3.55"}
+{"instruction": "Translate to Hindi: On Wednesday, bring the key.", "input": "", "output": "Budhvaar ko chaabi laana."}
+{"instruction": "What is 62 - 52? Number only.", "input": "", "output": "10"}
+{"instruction": "How do you say 15 in Hindi? One word only.", "input": "", "output": "pandrah"}
+{"instruction": "It is 2:45. Dinner is at 4:45. How many minutes away? Number only.", "input": "", "output": "120"}
+{"instruction": "Translate to Gujarati: Where is the village?", "input": "", "output": "Gaam kya chhe?"}
+{"instruction": "A child is 3 years old now. How old in 9 years? Number only.", "input": "", "output": "12"}
+{"instruction": "Translate to Hindi: On Wednesday, bring the money.", "input": "", "output": "Budhvaar ko paisa laana."}
+{"instruction": "Document: SCHOOL NOTE Student note for Nina Joshi: science fair on Monday in Room 126. Bring a water bottle.\nWhat day? Day only.", "input": "", "output": "Monday"}
+{"instruction": "The image is too blurry to read a serial number. What should Jarvis say? Short answer.", "input": "", "output": "Uncertain — re-capture at 640px."}
+{"instruction": "Document: SCHOOL NOTE Student note for Nina Joshi: science fair on Friday in Room 117. Bring a water bottle.\nWhat day? Day only.", "input": "", "output": "Friday"}
+{"instruction": "Sequence: 10, 20, 30, 40, 50, 60, 70, ? Next number only.", "input": "", "output": "80"}
+{"instruction": "Labels: filter $46.77, other item $85.07. Which price is lower? Price only.", "input": "", "output": "$46.77"}
+{"instruction": "A family member says 'thaila' in Hindi. What do they mean? Short answer.", "input": "", "output": "Bag."}
+{"instruction": "Image text: 'Apples $14.08'. You pay $100.00. Change? Price only.", "input": "", "output": "$85.92"}
+{"instruction": "Which is largest: 44, 78, 74? Number only.", "input": "", "output": "78"}
+{"instruction": "Bench: a pump is at 111 C. Convert to Fahrenheit. Number only.", "input": "", "output": "231.8"}
+{"instruction": "Reply as exact JSON with key n set to 295. JSON only.", "input": "", "output": "{\"n\":295}"}
+{"instruction": "Document: SCHOOL NOTE Student note for Dev Amin: art show on Tuesday in Room 330. Bring a water bottle.\nWhat room? Short answer.", "input": "", "output": "Room 330."}
+{"instruction": "Translate to Gujarati: I have 11 (good).", "input": "", "output": "Maari paase agiyaar saaru chhe."}
+{"instruction": "It is 7:00. Homework is at 7:20. How many minutes away? Number only.", "input": "", "output": "20"}
+{"instruction": "A child is 8 years old now. How old in 5 years? Number only.", "input": "", "output": "13"}
+{"instruction": "Translate to Hindi: Where is the market?", "input": "", "output": "Bazaar kahaan hai?"}
+{"instruction": "Bench: a pipe is at 51 C. Convert to Fahrenheit. Number only.", "input": "", "output": "123.8"}
+{"instruction": "A family member says 'aaje' in Gujarati. What do they mean? Short answer.", "input": "", "output": "Today."}
+{"instruction": "Document: SCHOOL NOTE Student note for Arjun Mehta: reading on Sunday in Room 151. Bring a water bottle.\nWhat room? Short answer.", "input": "", "output": "Room 151."}
+{"instruction": "A family member says 'bhaav' in Gujarati. What do they mean? Short answer.", "input": "", "output": "Price."}
+{"instruction": "Bench: a wheel is at 92 C. Convert to Fahrenheit. Number only.", "input": "", "output": "197.6"}
+{"instruction": "What is 370 + 24 + 24? Number only.", "input": "", "output": "418"}
+{"instruction": "It is 3:00. Reading time is at 4:00. How many minutes away? Number only.", "input": "", "output": "60"}
+{"instruction": "Kiran Rao is taller than Arjun Mehta. Arjun Mehta is taller than Ravi Shah. Who is tallest? Name only.", "input": "", "output": "Kiran Rao"}
+{"instruction": "Which is largest: 49, 128, 113? Number only.", "input": "", "output": "128"}
+{"instruction": "What is 493 + 5 + 5? Number only.", "input": "", "output": "503"}
+{"instruction": "Reply with only the number: 23 + 29", "input": "", "output": "52"}
+{"instruction": "Document: SCHOOL NOTE Student note for Priya Nair: reading on Tuesday in Room 195. Bring a water bottle.\nWhat day? Day only.", "input": "", "output": "Tuesday"}
+{"instruction": "Translate to Hindi: On Tuesday, bring the house.", "input": "", "output": "Mangalvaar ko ghar laana."}
+{"instruction": "Document: INVOICE 19099 Customer: Maya Desai Items: cable $17.36, flour $45.86 Tax: $8.22 Total: $71.44\nWhat is the invoice number? Number only.", "input": "", "output": "19099"}
+{"instruction": "Today is Monday. What day is it in 2 days? Day only.", "input": "", "output": "Wednesday"}
+{"instruction": "Today is Wednesday. What day is it in 3 days? Day only.", "input": "", "output": "Saturday"}
+{"instruction": "Capital of Chile? One word or short name only.", "input": "", "output": "Santiago"}
+{"instruction": "Document: BOARDING PASS Passenger: Nina Joshi To: Vancouver Gate: B45 Seat: 30F Departs: 1:15\nWhen does it depart? Time only.", "input": "", "output": "1:15"}
+{"instruction": "Bench: a valve spec is 167 kg. Convert to grams. Number only, 1 decimal places max.", "input": "", "output": "167000"}
+{"instruction": "Document: LABEL Model: Halo-986 Serial: 2CR3KP5J Torque: 119 Nm Voltage: 24 V\nWhat torque? Short answer.", "input": "", "output": "119 Nm."}
+{"instruction": "Translate to Gujarati: The door is red.", "input": "", "output": "Darvaajo laal chhe."}
+{"instruction": "What is 50 + 60 + 60? Number only.", "input": "", "output": "170"}
+{"instruction": "Convert 0.42 kPa to psi. Short answer with unit.", "input": "", "output": "0.06 psi."}
+{"instruction": "A rectangle is 10 by 6. What is its area? Number only.", "input": "", "output": "60"}
+{"instruction": "Document: LABEL Model: Halo-353 Serial: 0ZKL0K8Q Torque: 114 Nm Voltage: 120 V\nWhat is the serial? Exact only.", "input": "", "output": "0ZKL0K8Q"}
+{"instruction": "Document: INVOICE 25978 Customer: Nina Joshi Items: oil $6.77, apples $46.26 Tax: $6.89 Total: $59.92\nWhat did oil cost? Price only.", "input": "", "output": "$6.77"}
+{"instruction": "Today is Wednesday. What day is it in 7 days? Day only.", "input": "", "output": "Wednesday"}
+{"instruction": "Translate to Gujarati: The father is black.", "input": "", "output": "Pappa kaalu chhe."}
+{"instruction": "How many ml is 43.21 litres? Number only.", "input": "", "output": "43210"}
+{"instruction": "Document: INVOICE 74627 Customer: Ravi Shah Items: tea $45.45, bread $58.84 Tax: $13.56 Total: $117.85\nWhat is the total? Price only.", "input": "", "output": "$117.85"}
+{"instruction": "Convert 180.2 litres to US gallons. Short answer with unit.", "input": "", "output": "47.6 US gallons."}
+{"instruction": "Bench: a tank spec is 13.6 watts. Convert to horsepower. Number only, 1 decimal places max.", "input": "", "output": "0"}
+{"instruction": "What is 100 divided by 4? Number only.", "input": "", "output": "25"}
+{"instruction": "Translate to Gujarati: On Saturday, bring the mother.", "input": "", "output": "Shanivaar e baa laavjo."}
+{"instruction": "Translate to Gujarati: This is my money.", "input": "", "output": "Aa maaru paisa chhe."}
+{"instruction": "Capital of India? One word or short name only.", "input": "", "output": "New Delhi"}
+{"instruction": "Document: BOARDING PASS Passenger: Ravi Shah To: Montreal Gate: C22 Seat: 10F Departs: 10:00\nWhat gate? Short answer.", "input": "", "output": "C22"}
+{"instruction": "Document: SCHOOL NOTE Student note for Ravi Shah: music on Tuesday in Room 478. Bring a water bottle.\nWhat should they bring? Short answer.", "input": "", "output": "A water bottle."}
+{"instruction": "Document: LABEL Model: Halo-406 Serial: U11RT8GD Torque: 105 Nm Voltage: 240 V\nWhat voltage? Short answer.", "input": "", "output": "240 V."}
+{"instruction": "Bench: a cable spec is 353 kg. Convert to grams. Number only, 2 decimal places max.", "input": "", "output": "353000"}
+{"instruction": "If a machine makes 41 parts per hour, how many in 4 hours? Number only.", "input": "", "output": "164"}
+{"instruction": "Translate to Hindi: I have 13 (mother).", "input": "", "output": "Mere paas terah maa hai."}
+{"instruction": "What is 40 divided by 2? Number only.", "input": "", "output": "20"}
+{"instruction": "Translate to Gujarati: The school is orange.", "input": "", "output": "Shaala kesari chhe."}
+{"instruction": "Asha Patel is taller than Nina Joshi. Nina Joshi is taller than Dev Amin. Who is tallest? Name only.", "input": "", "output": "Asha Patel"}
+{"instruction": "Convert 90.7 km/h to mph. Short answer with unit.", "input": "", "output": "56.36 mph."}
+{"instruction": "Document: INVOICE 69324 Customer: Dev Amin Items: notebook $16.30, batteries $41.86 Tax: $7.56 Total: $65.72\nWhat did notebook cost? Price only.", "input": "", "output": "$16.30"}
+{"instruction": "What is 225 + 90 + 90? Number only.", "input": "", "output": "405"}
+{"instruction": "All 17 boxes in a row are blue. One box is taken from the row. What colour is it? One word only.", "input": "", "output": "Blue"}
+{"instruction": "What is 353 + 29 + 29? Number only.", "input": "", "output": "411"}
+{"instruction": "What does Hindi 'baayein' mean in English? One or two words only.", "input": "", "output": "left"}
+{"instruction": "What is 10 x 30? Number only.", "input": "", "output": "300"}
+{"instruction": "Which is largest: 105, 148, 116? Number only.", "input": "", "output": "148"}
+{"instruction": "Labels: tea $26.13, other item $42.90. Which price is lower? Price only.", "input": "", "output": "$26.13"}
+{"instruction": "Document: INVOICE 91789 Customer: Arjun Mehta Items: filter $18.85, rice $8.51 Tax: $3.56 Total: $30.92\nWho is the customer? Name only.", "input": "", "output": "Arjun Mehta"}
+{"instruction": "How many miles is 245 km? Number only.", "input": "", "output": "152.2"}
+{"instruction": "What is 26 x 67? Number only.", "input": "", "output": "1742"}
+{"instruction": "Bedtime starts at 11:00 and lasts 60 minutes. When does it end? Time only.", "input": "", "output": "12:00"}
+{"instruction": "Document: LABEL Model: Halo-603 Serial: REN60YA2 Torque: 77 Nm Voltage: 120 V\nWhat is the serial? Exact only.", "input": "", "output": "REN60YA2"}
+{"instruction": "Translate 'careful' to Hindi. One or two words only.", "input": "", "output": "dhyaan se"}
+{"instruction": "Bench: a tank is at 8 C. Convert to Fahrenheit. Number only.", "input": "", "output": "46.4"}
+{"instruction": "Translate to Gujarati: Where is the small?", "input": "", "output": "Naanu kya chhe?"}
+{"instruction": "Sequence: 12, 21, 30, 39, ? Next number only.", "input": "", "output": "48"}
+{"instruction": "Image text: 'Tea $5.67'. Read the price exactly. Price only.", "input": "", "output": "$5.67"}
+{"instruction": "Document: SCHOOL NOTE Student note for Dev Amin: art show on Thursday in Room 278. Bring a water bottle.\nWhat should they bring? Short answer.", "input": "", "output": "A water bottle."}
+{"instruction": "A rectangle is 49 by 6. What is its area? Number only.", "input": "", "output": "294"}
+{"instruction": "Image text: 'Gloves $25.25'. Read the price exactly. Price only.", "input": "", "output": "$25.25"}
+{"instruction": "Labels: filter $62.60, rice $43.73. Which price is lower? Price only.", "input": "", "output": "$43.73"}
+{"instruction": "Reply with only the number: 28 + 50", "input": "", "output": "78"}
+{"instruction": "How do you say 6 in Hindi? One word only.", "input": "", "output": "chheh"}
+{"instruction": "How many mph is 156.9 km/h? Number only.", "input": "", "output": "97.49"}
+{"instruction": "Which is largest: 142, 170, 144? Number only.", "input": "", "output": "170"}
+{"instruction": "Labels: rice $91.94, bread $9.32. Which price is lower? Price only.", "input": "", "output": "$9.32"}
+{"instruction": "Translate 'Friday' to Gujarati. One or two words only.", "input": "", "output": "Shukravaar"}
+{"instruction": "Reply with only the number: 11 + 33", "input": "", "output": "44"}
+{"instruction": "Bedtime starts at 5:15 and lasts 20 minutes. When does it end? Time only.", "input": "", "output": "5:35"}
+{"instruction": "What is 20% of 300? Number only.", "input": "", "output": "60"}
+{"instruction": "Reply as exact JSON with key n set to 328. JSON only.", "input": "", "output": "{\"n\":328}"}
+{"instruction": "Convert 26.63 kg to lb. Short answer with unit.", "input": "", "output": "58.71 lb."}
+{"instruction": "Image text: 'Gloves $37.64'. You pay $100.00. Change? Price only.", "input": "", "output": "$62.36"}
+{"instruction": "Labels: bread $52.35, rice $16.40. Which price is lower? Price only.", "input": "", "output": "$16.40"}
+{"instruction": "Translate to Hindi: I want yes.", "input": "", "output": "Mujhe haan chahiye."}
+{"instruction": "Reply with only the number: 40 + 9", "input": "", "output": "49"}
+{"instruction": "Image text: 'Rice $91.41'. Read the price exactly. Price only.", "input": "", "output": "$91.41"}
+{"instruction": "A child is 4 years old now. How old in 8 years? Number only.", "input": "", "output": "12"}
+{"instruction": "Bench: a bolt is at 106 C. Convert to Fahrenheit. Number only.", "input": "", "output": "222.8"}
+{"instruction": "Sequence: 3, 8, 13, 18, ? Next number only.", "input": "", "output": "23"}
+{"instruction": "It is 4:45. The dentist is at 6:45. How many minutes away? Number only.", "input": "", "output": "120"}
+{"instruction": "Convert 362 grams to ounces. Short answer with unit.", "input": "", "output": "12.769 ounces."}
+{"instruction": "Translate to Hindi: On Friday, bring the big.", "input": "", "output": "Shukravaar ko bada laana."}
+{"instruction": "A child is 10 years old now. How old in 5 years? Number only.", "input": "", "output": "15"}
+{"instruction": "Document: INVOICE 64223 Customer: Dev Amin Items: cable $5.79, filter $32.76 Tax: $5.01 Total: $43.56\nWhat is the invoice number? Number only.", "input": "", "output": "64223"}
+{"instruction": "It is 5:45. Bath time is at 7:15. How many minutes away? Number only.", "input": "", "output": "90"}
+{"instruction": "Ravi Shah is taller than Asha Patel. Asha Patel is taller than Arjun Mehta. Who is tallest? Name only.", "input": "", "output": "Ravi Shah"}
+{"instruction": "A family member says 'madad' in Hindi. What do they mean? Short answer.", "input": "", "output": "Help."}
+{"instruction": "Blurry label, price partly hidden: 'Gloves $.?9'. Can you read it exactly? Short answer.", "input": "", "output": "Uncertain — re-capture at 640px."}
+{"instruction": "Convert 6.9 kg to grams. Short answer with unit.", "input": "", "output": "6900 grams."}
+{"instruction": "Document: SCHOOL NOTE Student note for Priya Nair: science fair on Friday in Room 350. Bring a water bottle.\nWhat should they bring? Short answer.", "input": "", "output": "A water bottle."}
+{"instruction": "Translate to Hindi: I have 14 (food).", "input": "", "output": "Mere paas chaudah khaana hai."}
+{"instruction": "Reply with only the number: 27 + 46", "input": "", "output": "73"}
+{"instruction": "Reading time starts at 4:10 and lasts 90 minutes. When does it end? Time only.", "input": "", "output": "5:40"}
+{"instruction": "Document: LABEL Model: Halo-317 Serial: ACAK46G5 Torque: 107 Nm Voltage: 12 V\nWhat is the serial? Exact only.", "input": "", "output": "ACAK46G5"}
+{"instruction": "What is 319 divided by 11? Number only.", "input": "", "output": "29"}
+{"instruction": "Convert 165.9 watts to horsepower. Short answer with unit.", "input": "", "output": "0.22 horsepower."}
+{"instruction": "Which is largest: 8, 187, 42? Number only.", "input": "", "output": "187"}
+{"instruction": "Document: LABEL Model: Halo-377 Serial: DWEC91H4 Torque: 86 Nm Voltage: 5 V\nWhat torque? Short answer.", "input": "", "output": "86 Nm."}
+{"instruction": "Which is largest: 59, 141, 134? Number only.", "input": "", "output": "141"}
+{"instruction": "Reply with only the number: 12 + 17", "input": "", "output": "29"}
+{"instruction": "If a machine makes 14 parts per hour, how many in 6 hours? Number only.", "input": "", "output": "84"}
+{"instruction": "Bench: a valve spec is 83 mm. Convert to inches. Number only, 2 decimal places max.", "input": "", "output": "3.27"}
+{"instruction": "Bench: a housing spec is 28.6 litres. Convert to ml. Number only, 1 decimal places max.", "input": "", "output": "28600"}
+{"instruction": "Which is largest: 66, 189, 161? Number only.", "input": "", "output": "189"}
+{"instruction": "Labels: batteries $86.88, rice $2.05. Which price is lower? Price only.", "input": "", "output": "$2.05"}
+{"instruction": "Bench: a wheel is at 49 C. Convert to Fahrenheit. Number only.", "input": "", "output": "120.2"}
+{"instruction": "Reply as exact JSON with key n set to 14. JSON only.", "input": "", "output": "{\"n\":14}"}
+{"instruction": "Asha Patel is taller than Arjun Mehta. Arjun Mehta is taller than Maya Desai. Who is tallest? Name only.", "input": "", "output": "Asha Patel"}
+{"instruction": "Translate to Gujarati: I have 6 (money).", "input": "", "output": "Maari paase chha paisa chhe."}
+{"instruction": "Translate to Hindi: This is my help.", "input": "", "output": "Yeh mera madad hai."}
+{"instruction": "How many lb-ft is 46.99 Nm? Number only.", "input": "", "output": "34.66"}
+{"instruction": "Labels: bread $32.62, other item $48.18. Which price is lower? Price only.", "input": "", "output": "$32.62"}
+{"instruction": "Kiran Rao is taller than Priya Nair. Priya Nair is taller than Ravi Shah. Who is tallest? Name only.", "input": "", "output": "Kiran Rao"}
+{"instruction": "Odd one out for fruit: peach, grape, carrot. One word only.", "input": "", "output": "carrot"}
+{"instruction": "Labels: tea $73.44, rice $31.84. Which price is lower? Price only.", "input": "", "output": "$31.84"}
+{"instruction": "Document: BOARDING PASS Passenger: Arjun Mehta To: Winnipeg Gate: C47 Seat: 20F Departs: 6:30\nWhere is this flight going? City only.", "input": "", "output": "Winnipeg"}
+{"instruction": "School pickup starts at 6:10 and lasts 40 minutes. When does it end? Time only.", "input": "", "output": "6:50"}
+{"instruction": "Document: LABEL Model: Halo-826 Serial: 5AC9N0LB Torque: 110 Nm Voltage: 24 V\nWhat voltage? Short answer.", "input": "", "output": "24 V."}
+{"instruction": "Document: SCHOOL NOTE Student note for Maya Desai: reading on Wednesday in Room 466. Bring a water bottle.\nWhat room? Short answer.", "input": "", "output": "Room 466."}
+{"instruction": "What is 50 divided by 5? Number only.", "input": "", "output": "10"}
+{"instruction": "Soccer practice starts at 7:40 and lasts 90 minutes. When does it end? Time only.", "input": "", "output": "9:10"}
+{"instruction": "A child is 5 years old now. How old in 10 years? Number only.", "input": "", "output": "15"}
+{"instruction": "Sequence: 3, 13, 23, 33, ? Next number only.", "input": "", "output": "43"}
+{"instruction": "Document: INVOICE 56815 Customer: Kiran Rao Items: batteries $42.21, apples $30.31 Tax: $9.43 Total: $81.95\nWho is the customer? Name only.", "input": "", "output": "Kiran Rao"}
+{"instruction": "Say 'tea' in Gujarati, then use it in a short sentence.", "input": "", "output": "chaa. Mane chaa joiye chhe."}
+{"instruction": "What is 197 + 56 + 56? Number only.", "input": "", "output": "309"}
+{"instruction": "Translate to Gujarati: The phone is white.", "input": "", "output": "Phone safed chhe."}
+{"instruction": "What is 44 - 69? Number only.", "input": "", "output": "-25"}
+{"instruction": "Reply with only the number: 35 + 6", "input": "", "output": "41"}
+{"instruction": "It is 9:30. Bath time is at 11:00. How many minutes away? Number only.", "input": "", "output": "90"}
+{"instruction": "A child is 10 years old now. How old in 6 years? Number only.", "input": "", "output": "16"}
+{"instruction": "Document: INVOICE 50553 Customer: Asha Patel Items: filter $33.77, gloves $3.35 Tax: $4.83 Total: $41.95\nWho is the customer? Name only.", "input": "", "output": "Asha Patel"}
+{"instruction": "Translate to Gujarati: I have 8 (night).", "input": "", "output": "Maari paase aath raat chhe."}
+{"instruction": "The train starts at 2:05 and lasts 90 minutes. When does it end? Time only.", "input": "", "output": "3:35"}
+{"instruction": "Document: SCHOOL NOTE Student note for Arjun Mehta: art show on Wednesday in Room 110. Bring a water bottle.\nWhat is the event? Short answer.", "input": "", "output": "Art show."}
+{"instruction": "Say 'key' in Gujarati, then use it in a short sentence.", "input": "", "output": "chaavi. Mane chaavi joiye chhe."}
+{"instruction": "Translate to Hindi: I want daughter.", "input": "", "output": "Mujhe beti chahiye."}
+{"instruction": "It is 2:00. Grandma's call is at 2:30. How many minutes away? Number only.", "input": "", "output": "30"}
+{"instruction": "Image text: 'Gloves $47.74'. You pay $50.00. Change? Price only.", "input": "", "output": "$2.26"}
+{"instruction": "The train starts at 2:00 and lasts 25 minutes. When does it end? Time only.", "input": "", "output": "2:25"}
+{"instruction": "Labels: oil $76.04, rice $25.31. Which price is lower? Price only.", "input": "", "output": "$25.31"}
+{"instruction": "What does Gujarati 'junu' mean in English? One or two words only.", "input": "", "output": "old"}
+{"instruction": "Is Ankara the capital of Turkey? Yes or no only.", "input": "", "output": "Yes"}
+{"instruction": "Image text: 'Cable $6.78'. You pay $50.00. Change? Price only.", "input": "", "output": "$43.22"}
+{"instruction": "How many feet is 209 metres? Number only.", "input": "", "output": "685.7"}
+{"instruction": "Image text: 'Batteries $4.35'. What do 5 cost before tax? Price only.", "input": "", "output": "$21.75"}
+{"instruction": "A child is 7 years old now. How old in 3 years? Number only.", "input": "", "output": "10"}
+{"instruction": "Labels: gloves $98.57, rice $35.63. Which price is lower? Price only.", "input": "", "output": "$35.63"}
+{"instruction": "What does Hindi 'khush' mean in English? One or two words only.", "input": "", "output": "happy"}
+{"instruction": "Sequence: 14, 20, 26, 32, 38, 44, 50, ? Next number only.", "input": "", "output": "56"}
+{"instruction": "What is 26 + 90? Number only.", "input": "", "output": "116"}
+{"instruction": "Reply as exact JSON with key n set to 215. JSON only.", "input": "", "output": "{\"n\":215}"}
+{"instruction": "What is 217 + 78 + 78? Number only.", "input": "", "output": "373"}
+{"instruction": "Translate to Gujarati: On Sunday, bring the big.", "input": "", "output": "Ravivaar e motu laavjo."}
+{"instruction": "Translate 'father' to Hindi. One or two words only.", "input": "", "output": "pita"}
+{"instruction": "What is 460 + 6 + 6? Number only.", "input": "", "output": "472"}
+{"instruction": "Labels: tea $59.36, rice $48.25. Which price is lower? Price only.", "input": "", "output": "$48.25"}
+{"instruction": "How many ml is 365 litres? Number only.", "input": "", "output": "365000"}
+{"instruction": "A rectangle is 7 by 40. What is its area? Number only.", "input": "", "output": "280"}
+{"instruction": "Nina Joshi is taller than Ravi Shah. Ravi Shah is taller than Kiran Rao. Who is tallest? Name only.", "input": "", "output": "Nina Joshi"}
+{"instruction": "How many psi is 2.39 kPa? Number only.", "input": "", "output": "0.3"}
+{"instruction": "Labels: notebook $75.28, rice $1.29. Which price is lower? Price only.", "input": "", "output": "$1.29"}
+{"instruction": "How many inches is 44.09 cm? Number only.", "input": "", "output": "17.36"}
+{"instruction": "It is 2:00. Reading time is at 3:30. How many minutes away? Number only.", "input": "", "output": "90"}
+{"instruction": "Sequence: 3, 18, 33, 48, 63, 78, 93, ? Next number only.", "input": "", "output": "108"}
+{"instruction": "Document: INVOICE 51635 Customer: Nina Joshi Items: filter $13.26, bread $13.89 Tax: $3.53 Total: $30.68\nWho is the customer? Name only.", "input": "", "output": "Nina Joshi"}
+{"instruction": "Translate 'goodbye' to Gujarati. One or two words only.", "input": "", "output": "aavjo"}
+{"instruction": "Reply with only the number: 18 + 40", "input": "", "output": "58"}
+{"instruction": "Convert 49.09 litres to US gallons. Short answer with unit.", "input": "", "output": "12.97 US gallons."}
+{"instruction": "How many psi is 104 bar? Number only.", "input": "", "output": "1508.4"}
+{"instruction": "Say 'coffee' in Hindi, then use it in a short sentence.", "input": "", "output": "coffee. Mujhe coffee chahiye."}
+{"instruction": "Translate to Gujarati: This is my tomorrow.", "input": "", "output": "Aa maaru kaale chhe."}
+{"instruction": "Translate 'today' to Gujarati. One or two words only.", "input": "", "output": "aaje"}
+{"instruction": "What is 47 + 41 + 41? Number only.", "input": "", "output": "129"}
+{"instruction": "Translate to Gujarati: The house is red.", "input": "", "output": "Ghar laal chhe."}
+{"instruction": "Labels: apples $3.36, other item $17.25. Which price is lower? Price only.", "input": "", "output": "$3.36"}
+{"instruction": "Dinner starts at 2:05 and lasts 20 minutes. When does it end? Time only.", "input": "", "output": "2:25"}
+{"instruction": "What does Hindi 'Shukravaar' mean in English? One or two words only.", "input": "", "output": "Friday"}
+{"instruction": "A rectangle is 12 by 45. What is its area? Number only.", "input": "", "output": "540"}
+{"instruction": "Translate to Gujarati: On Friday, bring the road.", "input": "", "output": "Shukravaar e rasto laavjo."}
+{"instruction": "Document: INVOICE 80962 Customer: Arjun Mehta Items: tea $58.09, cable $18.48 Tax: $9.95 Total: $86.52\nWhat is the invoice number? Number only.", "input": "", "output": "80962"}
+{"instruction": "Reading time starts at 3:40 and lasts 30 minutes. When does it end? Time only.", "input": "", "output": "4:10"}
+{"instruction": "Image text: 'Apples $14.03'. Read the price exactly. Price only.", "input": "", "output": "$14.03"}
+{"instruction": "Asha Patel is taller than Priya Nair. Priya Nair is taller than Kiran Rao. Who is tallest? Name only.", "input": "", "output": "Asha Patel"}
+{"instruction": "Document: LABEL Model: Halo-698 Serial: Z4AFQS29 Torque: 79 Nm Voltage: 120 V\nWhat is the serial? Exact only.", "input": "", "output": "Z4AFQS29"}
+{"instruction": "Document: INVOICE 67536 Customer: Maya Desai Items: apples $18.35, notebook $34.54 Tax: $6.88 Total: $59.77\nWhat is the invoice number? Number only.", "input": "", "output": "67536"}
+{"instruction": "Image text: 'Rice $34.80'. Read the price exactly. Price only.", "input": "", "output": "$34.80"}
+{"instruction": "Document: LABEL Model: Halo-788 Serial: 3ZEA55CS Torque: 122 Nm Voltage: 24 V\nWhat voltage? Short answer.", "input": "", "output": "24 V."}
+{"instruction": "Convert 11.45 metres to feet. Short answer with unit.", "input": "", "output": "37.566 feet."}
+{"instruction": "Translate to Gujarati: I have 9 (tea).", "input": "", "output": "Maari paase nav chaa chhe."}
+{"instruction": "It is 3:45. Soccer practice is at 4:00. How many minutes away? Number only.", "input": "", "output": "15"}
+{"instruction": "Document: LABEL Model: Halo-977 Serial: 553KWL7A Torque: 70 Nm Voltage: 12 V\nWhat torque? Short answer.", "input": "", "output": "70 Nm."}
+{"instruction": "Bench: a plate is at 88 C. Convert to Fahrenheit. Number only.", "input": "", "output": "190.4"}
+{"instruction": "Translate to Hindi: The friend is white.", "input": "", "output": "Dost safed hai."}
+{"instruction": "What does Hindi 'kitaab' mean in English? One or two words only.", "input": "", "output": "book"}
+{"instruction": "Reply with only the number: 2 + 26", "input": "", "output": "28"}
+{"instruction": "What is 187 divided by 11? Number only.", "input": "", "output": "17"}
+{"instruction": "Translate to Gujarati: I have 4 (yes).", "input": "", "output": "Maari paase chaar haa chhe."}
+{"instruction": "Document: LABEL Model: Halo-812 Serial: 5CE5L456 Torque: 109 Nm Voltage: 12 V\nWhat is the serial? Exact only.", "input": "", "output": "5CE5L456"}
+{"instruction": "If a machine makes 28 parts per hour, how many in 2 hours? Number only.", "input": "", "output": "56"}
+{"instruction": "Translate to Hindi: The name is pink.", "input": "", "output": "Naam gulaabi hai."}
+{"instruction": "Reply as exact JSON with key n set to 864. JSON only.", "input": "", "output": "{\"n\":864}"}
+{"instruction": "What is 140 + 25 + 25? Number only.", "input": "", "output": "190"}
+{"instruction": "There are 3 family members and each needs 10 minutes to get ready, one after another. Total minutes? Number only.", "input": "", "output": "30"}
+{"instruction": "Translate 'key' to Gujarati. One or two words only.", "input": "", "output": "chaavi"}
+{"instruction": "Translate to Gujarati: Where is the doctor?", "input": "", "output": "Doctor kya chhe?"}
+{"instruction": "Translate to Gujarati: I have 15 (no).", "input": "", "output": "Maari paase pandar naa chhe."}
+{"instruction": "A rectangle is 47 by 40. What is its area? Number only.", "input": "", "output": "1880"}
+{"instruction": "Document: SCHOOL NOTE Student note for Maya Desai: maths test on Thursday in Room 195. Bring a water bottle.\nWhat is the event? Short answer.", "input": "", "output": "Maths test."}
+{"instruction": "Translate to Hindi: On Saturday, bring the good.", "input": "", "output": "Shanivaar ko accha laana."}
+{"instruction": "Document: BOARDING PASS Passenger: Maya Desai To: Montreal Gate: E49 Seat: 7C Departs: 4:00\nWho is the passenger? Name only.", "input": "", "output": "Maya Desai"}
+{"instruction": "It is 8:15. The train is at 8:30. How many minutes away? Number only.", "input": "", "output": "15"}
+{"instruction": "The dentist starts at 6:00 and lasts 40 minutes. When does it end? Time only.", "input": "", "output": "6:40"}
+{"instruction": "If a machine makes 39 parts per hour, how many in 6 hours? Number only.", "input": "", "output": "234"}
+{"instruction": "Reply with only the number: 33 + 6", "input": "", "output": "39"}
+{"instruction": "Convert 125 kg to grams. Short answer with unit.", "input": "", "output": "125000 grams."}
+{"instruction": "Document: BOARDING PASS Passenger: Priya Nair To: Montreal Gate: E33 Seat: 1A Departs: 7:00\nWhere is this flight going? City only.", "input": "", "output": "Montreal"}
+{"instruction": "The train starts at 4:05 and lasts 30 minutes. When does it end? Time only.", "input": "", "output": "4:35"}
+{"instruction": "Translate to Hindi: This is my money.", "input": "", "output": "Yeh mera paisa hai."}
+{"instruction": "Reply as exact JSON with key n set to 678. JSON only.", "input": "", "output": "{\"n\":678}"}
+{"instruction": "How many inches is 156.2 mm? Number only.", "input": "", "output": "6.15"}
+{"instruction": "It is 3:30. School pickup is at 3:50. How many minutes away? Number only.", "input": "", "output": "20"}
+{"instruction": "If a machine makes 21 parts per hour, how many in 2 hours? Number only.", "input": "", "output": "42"}
+{"instruction": "What is 67 + 69 + 69? Number only.", "input": "", "output": "205"}
+{"instruction": "It is 3:10. Homework is at 5:10. How many minutes away? Number only.", "input": "", "output": "120"}
+{"instruction": "Translate to Gujarati: Where is the market?", "input": "", "output": "Bajaar kya chhe?"}
+{"instruction": "What does Gujarati 'leelo' mean in English? One or two words only.", "input": "", "output": "green"}
+{"instruction": "Document: INVOICE 15689 Customer: Dev Amin Items: rice $34.43, oil $43.66 Tax: $10.15 Total: $88.24\nWhat is the invoice number? Number only.", "input": "", "output": "15689"}
+{"instruction": "Reply with only the number: 18 + 17", "input": "", "output": "35"}
+{"instruction": "Reply as exact JSON with key n set to 28. JSON only.", "input": "", "output": "{\"n\":28}"}
+{"instruction": "Is Tokyo the capital of Japan? Yes or no only.", "input": "", "output": "Yes"}
+{"instruction": "Say 'today' in Gujarati, then use it in a short sentence.", "input": "", "output": "aaje. Mane aaje joiye chhe."}
+{"instruction": "Say 'school' in Hindi, then use it in a short sentence.", "input": "", "output": "vidyaalay. Mujhe vidyaalay chahiye."}
+{"instruction": "What is 15 + 97 + 97? Number only.", "input": "", "output": "209"}
+{"instruction": "Translate to Gujarati: On Thursday, bring the car.", "input": "", "output": "Guruvaar e gaadi laavjo."}
+{"instruction": "Image text: 'Batteries $56.47'. Read the price exactly. Price only.", "input": "", "output": "$56.47"}
+{"instruction": "What does Hindi 'keemat' mean in English? One or two words only.", "input": "", "output": "price"}
+{"instruction": "It is 6:00. Grandma's call is at 6:20. How many minutes away? Number only.", "input": "", "output": "20"}
+{"instruction": "Translate to Gujarati: I have 4 (morning).", "input": "", "output": "Maari paase chaar savaar chhe."}
+{"instruction": "Labels: batteries $13.03, other item $81.92. Which price is lower? Price only.", "input": "", "output": "$13.03"}
+{"instruction": "Reply with only the number: 38 + 7", "input": "", "output": "45"}
+{"instruction": "Image text: 'Tea $42.71'. You pay $100.00. Change? Price only.", "input": "", "output": "$57.29"}
+{"instruction": "Document: INVOICE 97981 Customer: Arjun Mehta Items: cable $22.55, filter $12.72 Tax: $4.59 Total: $39.86\nWho is the customer? Name only.", "input": "", "output": "Arjun Mehta"}
+{"instruction": "Translate to Gujarati: I have 15 (school).", "input": "", "output": "Maari paase pandar shaala chhe."}
+{"instruction": "Asha Patel is taller than Ravi Shah. Ravi Shah is taller than Kiran Rao. Who is tallest? Name only.", "input": "", "output": "Asha Patel"}
+{"instruction": "What is 500 + 21 + 21? Number only.", "input": "", "output": "542"}
+{"instruction": "Convert 42.63 metres to cm. Short answer with unit.", "input": "", "output": "4263 cm."}
+{"instruction": "Bath time starts at 10:40 and lasts 20 minutes. When does it end? Time only.", "input": "", "output": "11:00"}
+{"instruction": "Image text: 'Gloves $59.17'. Read the price exactly. Price only.", "input": "", "output": "$59.17"}
+{"instruction": "Which is largest: 23, 58, 24? Number only.", "input": "", "output": "58"}
+{"instruction": "Translate to Gujarati: On Wednesday, bring the book.", "input": "", "output": "Budhvaar e chopdi laavjo."}
+{"instruction": "Image text: 'Tea $76.75'. Read the price exactly. Price only.", "input": "", "output": "$76.75"}
+{"instruction": "What is the capital of Brazil? Answer in one short sentence.", "input": "", "output": "The capital of Brazil is Brasilia."}
+{"instruction": "What does Hindi 'thanda' mean in English? One or two words only.", "input": "", "output": "cold"}
+{"instruction": "How many psi is 431 kPa? Number only.", "input": "", "output": "62.5"}
+{"instruction": "The train starts at 3:05 and lasts 40 minutes. When does it end? Time only.", "input": "", "output": "3:45"}
+{"instruction": "Image text: 'Apples $6.82'. Read the price exactly. Price only.", "input": "", "output": "$6.82"}
+{"instruction": "Translate to Gujarati: Where is the coffee?", "input": "", "output": "Coffee kya chhe?"}
+{"instruction": "Bench: a pipe is at 76 C. Convert to Fahrenheit. Number only.", "input": "", "output": "168.8"}
+{"instruction": "School pickup starts at 2:40 and lasts 10 minutes. When does it end? Time only.", "input": "", "output": "2:50"}
+{"instruction": "Grandma's call starts at 10:05 and lasts 45 minutes. When does it end? Time only.", "input": "", "output": "10:50"}
+{"instruction": "Document: LABEL Model: Halo-432 Serial: EQ0EB6CA Torque: 170 Nm Voltage: 12 V\nWhat is the serial? Exact only.", "input": "", "output": "EQ0EB6CA"}
