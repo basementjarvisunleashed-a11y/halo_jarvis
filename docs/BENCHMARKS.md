@@ -85,3 +85,6 @@ Acer — numbers publish when DONE line lands, whatever they are.
 
 ## Pinnacle v2 15-min proof FINAL (2026-12-24 20:11-20:26 ET)
 DONE asks 959 fails 0 skipped 0 accuracy 64% median 198ms p95 715ms max 1270ms unique 942. Weak: translation 4.2%, bench-unit 11.5%, document 37.7%, family-time 43.8%. Strong: memory/json/ambiguous 100%, vision-label 89.5%, vision-price 84.4%. Old v1 errors above retained transparently.
+
+### Plain English
+959 questions in 15 min, none crashed. Half answered in 198ms. 64% correct overall: perfect memory/JSON, good reading labels/prices, weak Hindi/Gujarati translation and unit conversions. Speed proven, accuracy gaps named.
