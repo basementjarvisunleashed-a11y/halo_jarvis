@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.95rem}
 th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid #eee;vertical-align:top}
 th{font-weight:600}.fail{color:#b00020;font-weight:600}
 </style></head><body>
-<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="LATENCY-MS.md">Voice latency</a><a href="STRESS-LOG.md">Stress tests</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
+<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="LATENCY-MS.md">Voice latency</a><a href="VOICE-STRESS.md">Voice stress</a><a href="STRESS-LOG.md">Stress tests</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
 <main>
 <p class="sub">For developers</p>
 <h1>Build on Halo.<br>Think on your own GPU.</h1>
@@ -32,6 +32,8 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <div class="card"><div class="big">959 / 0 · 64%</div>pinnacle scored accuracy, 15 min</div>
 <div class="card"><div class="big">6,186</div>tokens/Wh · 122 tok/s at 71 W</div>
 <div class="card"><div class="big">82</div>asks/Wh · 12.2 Wh per 1,000 asks</div>
+<div class="card"><div class="big">≈ 810 ms</div>voice p50: end of speech → Jarvis speaks (budget)</div>
+<div class="card"><div class="big">1 h</div>Hey Jarvis voice stress, queued next, ms by ms</div>
 <div class="card"><div class="big">13</div>platforms</div>
 <div class="card"><div class="big">100%</div>transparent, MIT, failures published</div></div>
 <h2>The glasses</h2>
@@ -68,6 +70,18 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <tr><td>Speaking a 10-word answer</td><td>≈ 3.6 s</td><td>—</td><td>≈165 words/min; short answers = speed</td></tr>
 </table>
 <p>Plain English: stop talking, and about <strong>0.8 seconds</strong> later Jarvis starts answering — if the budget rows measure as planned on hardware. The model itself is only ~0.1 s of that; knowing you finished speaking and starting the voice cost more. Glasses voice proof is still owed, and the doc says so.</p>
+<h2>Hey Jarvis voice stress — 1 hour, millisecond by millisecond</h2>
+<p>The next stress test, queued to run the moment the 24-hour pinnacle stress finishes. Slow ramp — warm → rev → full — shredding every millisecond of “Hey Jarvis” → response → stop. Full design: <a href="VOICE-STRESS.md">VOICE-STRESS.md</a>.</p>
+<table>
+<tr><th>Stage timed per ask</th><th>What it proves</th></tr>
+<tr><td>Wake-match</td><td>“Hey Jarvis” detection processing</td></tr>
+<tr><td>Endpoint silence 400 → 300 → 250 ms</td><td>knowing you finished, faster each phase</td></tr>
+<tr><td>Gateway TTFT · first speakable clause</td><td>model speed into speech</td></tr>
+<tr><td>TTS start · speaking duration</td><td>first word out, answer length</td></tr>
+<tr><td>Barge-in stop-to-silent</td><td>shutting up fast when interrupted</td></tr>
+<tr><td>False wakes · correctness</td><td>never triggers wrong, answers right</td></tr>
+</table>
+<p><strong>Gates:</strong> 0 fails, 0 false wakes, TTFT p95 ≤ 250 ms, end-of-speech → first word p95 ≤ 900 ms, stop p95 ≤ 250 ms, accuracy ≥ 90% — with GPU temperature, power, and VRAM at every summary. Honest limit: Acer-side stages measured, Windows SAPI is a labelled TTS proxy; iPhone/Halo mic, BLE, and Apple STT/TTS stay BUDGET until hardware proof. 15-minute proof first, then the full hour; the DONE line gets published whatever it says.</p>
 <h2>Stress tests — all of them</h2>
 <p>Every stress run, chronological, failures included. Full log: <a href="STRESS-LOG.md">STRESS-LOG.md</a> · <a href="STRESS-TRANSPARENCY.md">hourly table + method</a> · <a href="PINNACLE-STRESS.md">pinnacle design</a> · <a href="BENCHMARKS.md">benchmarks</a>.</p>
 <table>
@@ -76,14 +90,17 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <tr><td><strong>Overnight 8-hour stress</strong></td><td>2026-12-23 17:29 → 12-24 01:29</td><td><strong>37,130 / 0</strong></td><td>163 ms</td><td>503 ms</td><td>endurance</td></tr>
 <tr><td><strong>Pinnacle v2 15-min proof</strong> (scored, slow ramp)</td><td>2026-12-24 20:11–20:26</td><td><strong>959 / 0</strong></td><td>198 ms</td><td>715 ms</td><td><strong>64%</strong></td></tr>
 <tr><td>Pinnacle v1 attempts 1–3</td><td>2026-12-24 ~20:04–20:08</td><td>script bugs</td><td>—</td><td>—</td><td class="fail">FAILED, published</td></tr>
-<tr><td>Pinnacle v2 ultimate 24-hour</td><td>next</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td></tr>
+<tr><td>Pinnacle v2 ultimate 24-hour</td><td>2026-12-24 21:50 → 12-25 ~21:50</td><td>running</td><td>running</td><td>running</td><td>running</td></tr>
+<tr><td><strong>Hey Jarvis voice stress 1-hour</strong></td><td><strong>next, after 24 h</strong></td><td><strong>queued</strong></td><td>per-stage p50</td><td>per-stage p95</td><td>gate ≥ 90%</td></tr>
 </table>
 <p>Also in the full log: mock stress 8,252/0 (gateway only, labelled mock), 60-ask GPU stress 60/0 at median 179 ms, and a real-time spot test where price OCR dropped "$5" — the failure that drove the P0 fixes.</p>
 <h3>Plain English</h3>
 <p>Asked all night, never crashed, never slowed, never overheated — GPU 52–58 °C, VRAM ~3.2/6 GB, abliterated Qwen3.5-2B resident on the GPU, speed first. Then scored properly: 959 questions in 15 minutes, half answered in 0.2 seconds, <strong>64% correct</strong> — perfect memory and JSON (100%), good at reading prices (84%) and labels (90%), weak Hindi/Gujarati translation (4%) and unit conversions (12%). Speed proven; brains need training, and the gaps are printed, not buried.</p>
 <p>The three failed v1 attempts were PowerShell harness bugs — the model stayed healthy (54 requests, 0 errors). Published anyway, reviewed daily, so the same mistake never ships twice. Next: pinnacle 24-hour, then real-life 24/7 stress (<a href="REAL-LIFE-STRESS.md">design</a>), then glasses hardware proof.</p>
 <h2>Proven, not promised</h2>
-<ul><li><a href="ENERGY.md">Token/Energy — key pillar, formulas + measured table</a></li>
+<ul><li><a href="LATENCY-MS.md">Voice latency — worked out to the millisecond</a></li>
+<li><a href="VOICE-STRESS.md">Hey Jarvis voice stress — 1 hour, ms by ms, queued next</a></li>
+<li><a href="ENERGY.md">Token/Energy — key pillar, formulas + measured table</a></li>
 <li><a href="STRESS-LOG.md">Stress log — every run, failures included</a></li>
 <li><a href="BENCHMARKS.md">Benchmarks with method</a></li>
 <li><a href="EMULATOR-PROOF.md">Emulator HUD proof</a></li>

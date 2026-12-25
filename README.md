@@ -12,16 +12,22 @@
 [![Platforms](https://img.shields.io/badge/platforms-13-purple)](docs/PLATFORMS.md)
 [![Pinnacle](https://img.shields.io/badge/pinnacle_15min-959_asks_0_fails_64%25_accuracy-orange)](docs/STRESS-LOG.md)
 [![Energy](https://img.shields.io/badge/token%2Fenergy-6186_tokens%2FWh_-_82_asks%2FWh-yellow)](docs/ENERGY.md)
+[![Voice latency](https://img.shields.io/badge/voice_latency-810ms_p50_budget-blue)](docs/LATENCY-MS.md)
+[![Voice stress](https://img.shields.io/badge/Hey_Jarvis_voice_stress-1h_queued-orange)](docs/VOICE-STRESS.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
 [Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
-[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md)**
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md)**
 
 | 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
 | first token, abliterated Qwen3.5-2B | median 163 ms · p95 503 ms | median 433 ms · p95 512 ms | scored accuracy, median 198 ms |
+
+| ≈ 810 ms voice p50 | ≤ 300 ms wake trigger | ≤ 150 ms click-stop | 1 h Hey Jarvis stress |
+|---|---|---|---|
+| end of speech → Jarvis speaks (budget) | "Hey Jarvis" → trigger | tap → silence | queued next, ms by ms |
 
 </div>
 
@@ -76,6 +82,26 @@ Stopping: click/tap → silence ≤ 150 ms budget; spoken "stop"
 ≤ 600 ms. Speaking duration dominates the rest: a 10-word answer
 takes ≈ 3.6 s to say, which is why answers are trained short.
 
+## Hey Jarvis voice stress — 1 hour, millisecond by millisecond
+
+The next stress test, queued to run the moment the 24-hour pinnacle
+stress finishes: **[docs/VOICE-STRESS.md](docs/VOICE-STRESS.md)** ·
+script: [`scripts/stress-voice-1h.ps1`](scripts/stress-voice-1h.ps1).
+Slow ramp — warm → rev → full — shredding every millisecond of
+"Hey Jarvis" → response → stop: wake-match, endpoint silence
+(400 → 300 → 250 ms), gateway TTFT, first speakable clause,
+TTS start, speaking duration, barge-in stop-to-silent, false wakes,
+correctness — p50/p95 per stage, GPU temperature °C / power W /
+VRAM at every summary (token/energy pillar rule).
+
+Gates: 0 fails, 0 false wakes, TTFT p95 ≤ 250 ms, proxy-total
+(end-of-speech → first word) p95 ≤ 900 ms, stop p95 ≤ 250 ms,
+accuracy ≥ 90%. Honest limit: Acer-side stages measured, Windows
+SAPI is a labelled TTS proxy; iPhone/Halo mic, BLE, and Apple
+STT/TTS stay BUDGET in [docs/LATENCY-MS.md](docs/LATENCY-MS.md)
+until hardware proof. 15-minute proof first, then the full hour;
+the DONE line gets published whatever it says.
+
 ## Stress tests — all of them, failures included
 
 Every stress run, chronological, 100% transparent. Full log:
@@ -90,7 +116,8 @@ Every stress run, chronological, 100% transparent. Full log:
 | Overnight 8-hour stress | 2026-12-23 17:29 → 12-24 01:29 | **37,130 / 0** | 163 ms | 503 ms | endurance |
 | Pinnacle v2 15-min proof (scored) | 2026-12-24 20:11–20:26 | **959 / 0** | 198 ms | 715 ms | **64%** |
 | Pinnacle v1 attempts 1–3 | 2026-12-24 ~20:04–20:08 | script bugs | — | — | **FAILED, published** |
-| Pinnacle v2 ultimate 24-hour | next | pending | pending | pending | pending |
+| Pinnacle v2 ultimate 24-hour | 2026-12-24 21:50 → 12-25 ~21:50 | running | running | running | running |
+| **Hey Jarvis voice stress 1-hour** | **next, after 24 h** | **queued** | **per-stage p50** | **per-stage p95** | **gate ≥ 90%** |
 
 Plus, in the full log: mock stress 8,252/0 (gateway only, labelled mock),
 60-ask GPU stress 60/0 median 179 ms, and the 2026-12-24 real-time spot
