@@ -1,8 +1,9 @@
 {
   "platform": "chromeos",
   "name": "ChromeOS",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "Linux-container gateway + web console app",
   "proof": "documented, device pending",
-  "build": "enable Linux, run gateway, open /console"
+  "build": "enable Linux, run gateway, open /console",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

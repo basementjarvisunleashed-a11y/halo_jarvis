@@ -1,8 +1,9 @@
 {
   "platform": "android",
   "name": "Android",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "Flutter app apps/phone_bridge (backup bridge)",
   "proof": "compile pending CI",
-  "build": "flutter build apk --release"
+  "build": "flutter build apk --release",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

@@ -1,8 +1,9 @@
 {
   "platform": "linux",
   "name": "Linux",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "Flutter desktop app (linux/) + gateway systemd user unit",
   "proof": "gateway code proven; desktop compile pending",
-  "build": "flutter build linux --release"
+  "build": "flutter build linux --release",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

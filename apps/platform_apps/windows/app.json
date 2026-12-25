@@ -1,8 +1,9 @@
 {
   "platform": "windows",
   "name": "Windows",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "Flutter desktop app (windows/) + gateway scheduled task",
   "proof": "Acer-proven gateway 2026-12-23; desktop compile pending",
-  "build": "flutter build windows --release"
+  "build": "flutter build windows --release",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

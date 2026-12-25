@@ -19,7 +19,7 @@
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
 [Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
-[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Roadmap](docs/ROADMAP.md) · [⭐ All-Platforms App — MAIN FOCUS](docs/ALL-PLATFORMS-APP.md)**
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Roadmap](docs/ROADMAP.md) · [⭐ All-Platforms App — MAIN FOCUS](docs/ALL-PLATFORMS-APP.md) · [Halo Functionality Audit](docs/HALO-FUNCTIONALITY-AUDIT.md)**
 
 | 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
@@ -258,3 +258,7 @@ forbidden for the gateway. No cloud fallback by default.
 MIT — HGX Engineering. Open source from day one.
 
 @basementjarvisu · basementjarvisunleashed@gmail.com
+
+## Halo functionality — official + world, credited
+
+Ask/Make/Play, Narrative, BLE Lua cards, OTA, wake/STT/TTS, map, notifications, teleprompter, translation, notes, avatar and community mini-apps audited in [docs/HALO-FUNCTIONALITY-AUDIT.md](docs/HALO-FUNCTIONALITY-AUDIT.md), catalog `apps/halo_features.json` v0.4.1 on all 13 platforms. Credit Brilliant Labs, TheStage AI, Halo community. Honest status per feature.

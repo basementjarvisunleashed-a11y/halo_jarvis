@@ -1,0 +1,106 @@
+{
+  "version": "0.4.1",
+  "credit": "Brilliant Labs + TheStage AI + Halo community",
+  "features": [
+    {
+      "name": "Ask conversational AI + memory",
+      "credit": "Brilliant Noa",
+      "status": "LIVE gateway/memory; voice BUDGET"
+    },
+    {
+      "name": "Make voice mini-apps + store",
+      "credit": "Brilliant Noa Make",
+      "status": "CODE tools/catalog; store ROADMAP"
+    },
+    {
+      "name": "Play Narrative adaptive game",
+      "credit": "Brilliant Narrative",
+      "status": "ROADMAP family game; memory cards LIVE"
+    },
+    {
+      "name": "Phone mode without glasses",
+      "credit": "Noa app",
+      "status": "CODE Flutter"
+    },
+    {
+      "name": "BLE Lua display cards",
+      "credit": "halo-firmware/noa-app",
+      "status": "CODE emulator-proven; pairing owed"
+    },
+    {
+      "name": "Mic/speaker LC3 + AEC",
+      "credit": "halo-firmware",
+      "status": "BUDGET hardware owed"
+    },
+    {
+      "name": "Camera photo vision",
+      "credit": "Halo hardware/Noa",
+      "status": "LIVE Acer vision; BLE capture owed"
+    },
+    {
+      "name": "Firmware OTA auto-revert",
+      "credit": "halo-firmware",
+      "status": "DOCUMENTED vendored; never flash without word"
+    },
+    {
+      "name": "Wake word/VAD/STT/TTS on-device",
+      "credit": "Noa/TheStage AI",
+      "status": "CODE Hey Jarvis; engine ROADMAP"
+    },
+    {
+      "name": "Map friends posts MapLibre",
+      "credit": "Noa app",
+      "status": "ROADMAP compass card; no social tracking default"
+    },
+    {
+      "name": "Notifications ANCS",
+      "credit": "Halo community",
+      "status": "ROADMAP card"
+    },
+    {
+      "name": "Teleprompter",
+      "credit": "Brilliant samples",
+      "status": "ROADMAP HUD paging"
+    },
+    {
+      "name": "Translation captions",
+      "credit": "Halo/Noa",
+      "status": "CODE Hindi/Gujarati; accuracy training"
+    },
+    {
+      "name": "Conversation notes/transcription",
+      "credit": "Noa",
+      "status": "CODE dictation card; veil-gated"
+    },
+    {
+      "name": "Pixel avatar",
+      "credit": "Noa/Narrative",
+      "status": "CODE HUD persona"
+    },
+    {
+      "name": "Guitar tuner/photo edit mini-apps",
+      "credit": "Halo community",
+      "status": "ROADMAP mini-app templates"
+    },
+    {
+      "name": "15fps video / Pebble apps",
+      "credit": "Discord/community",
+      "status": "ROADMAP blink REA/retro pack, credit creators"
+    },
+    {
+      "name": "Battery/button/LED/sensors",
+      "credit": "halo-firmware",
+      "status": "DOCUMENTED; app status CODE"
+    },
+    {
+      "name": "AR Studio/SDKs",
+      "credit": "Brilliant developers",
+      "status": "DOCUMENTED vendored official"
+    },
+    {
+      "name": "Subscription tiers",
+      "credit": "Noa Plus/Pro",
+      "status": "REJECTED sovereign local unlimited"
+    }
+  ]
+}

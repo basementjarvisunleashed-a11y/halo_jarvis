@@ -1,8 +1,9 @@
 {
   "platform": "linux-arm64",
   "name": "Linux ARM64",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "gateway + Flutter linux-arm64 / console app",
   "proof": "documented, device pending",
-  "build": "flutter build linux --release (arm64 host)"
+  "build": "flutter build linux --release (arm64 host)",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

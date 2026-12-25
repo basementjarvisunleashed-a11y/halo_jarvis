@@ -1,8 +1,9 @@
 {
   "platform": "raspberry-pi",
   "name": "Raspberry Pi",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "always-on bridge/console app + gateway",
   "proof": "documented, device pending",
-  "build": "python3 run_gateway.py; console in browser"
+  "build": "python3 run_gateway.py; console in browser",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

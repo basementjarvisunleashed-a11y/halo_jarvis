@@ -1,8 +1,9 @@
 {
   "platform": "tvos",
   "name": "tvOS",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "glance/console app (status + answers on TV)",
   "proof": "roadmap, compile pending Xcode",
-  "build": "Xcode tvOS target"
+  "build": "Xcode tvOS target",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

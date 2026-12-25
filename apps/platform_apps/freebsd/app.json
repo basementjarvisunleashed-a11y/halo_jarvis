@@ -1,8 +1,9 @@
 {
   "platform": "freebsd",
   "name": "FreeBSD",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "gateway (stdlib Python) + web console app",
   "proof": "documented, device pending",
-  "build": "python3 run_gateway.py"
+  "build": "python3 run_gateway.py",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

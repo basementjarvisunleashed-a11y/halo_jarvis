@@ -5,3 +5,5 @@ Proof: gateway code proven; desktop compile pending. No compile claim beyond tha
 Build: `flutter build linux --release`
 Shared code: apps/phone_bridge (Flutter) · apps/watch_bridge (Watch) · services/acer-gateway (brain door) · docs/ALL-PLATFORMS-APP.md
 Footer: @basementjarvisu · basementjarvisunleashed@gmail.com
+
+Halo functionality: docs/HALO-FUNCTIONALITY-AUDIT.md + apps/halo_features.json v0.4.1, credited to Brilliant Labs/TheStage/community.

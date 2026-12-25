@@ -1,8 +1,9 @@
 {
   "platform": "visionos",
   "name": "visionOS",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "app": "spatial console app (status/memory/answers)",
   "proof": "roadmap, compile pending Xcode",
-  "build": "Xcode visionOS target"
+  "build": "Xcode visionOS target",
+  "halo_features": "apps/halo_features.json (20 credited features)"
 }

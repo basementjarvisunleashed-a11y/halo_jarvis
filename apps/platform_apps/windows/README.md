@@ -5,3 +5,5 @@ Proof: Acer-proven gateway 2026-12-23; desktop compile pending. No compile claim
 Build: `flutter build windows --release`
 Shared code: apps/phone_bridge (Flutter) · apps/watch_bridge (Watch) · services/acer-gateway (brain door) · docs/ALL-PLATFORMS-APP.md
 Footer: @basementjarvisu · basementjarvisunleashed@gmail.com
+
+Halo functionality: docs/HALO-FUNCTIONALITY-AUDIT.md + apps/halo_features.json v0.4.1, credited to Brilliant Labs/TheStage/community.
