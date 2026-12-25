@@ -60,9 +60,9 @@ function New-Case {
     "bench-unit" {
       $kind = [string](Pick @("Nm","km","C","kg","mm")); $v = [double](RInt 2 240)
       $conv = switch ($kind) {
-        "Nm" { @($v * 0.737562, "lb-ft") } "km" { @($v * 0.621371, "miles") }
-        "C"  { @(($v * 9 / 5) + 32, "Fahrenheit") } "kg" { @($v * 2.20462, "lb") }
-        "mm" { @($v / 25.4, "inches") }
+        "Nm" { @( ($v * 0.737562), "lb-ft") } "km" { @( ($v * 0.621371), "miles") }
+        "C"  { @(($v * 9 / 5) + 32, "Fahrenheit") } "kg" { @( ($v * 2.20462), "lb") }
+        "mm" { @( ($v / 25.4), "inches") }
       }
       $part = Pick $parts
       return @{ Cat=$cat; Vision=$false; Prompt="Bench: a $part spec is $v $kind. Convert to $($conv[1]). Number only, one decimal."; Type="number"; Expected=("{0:F2}" -f $conv[0]); Tol=[Math]::Max(0.6, [Math]::Abs($conv[0]) * 0.03) }
