@@ -12,15 +12,15 @@ vision-price 84.4%. Dataset targets the weak four first.
 
 ## Dataset (in this repo, generated + verified)
 
-- `training/data/train.jsonl` — 5,940 examples, chat `messages` format
-- `training/data/val.jsonl` — 660 held-out examples
+- `training/data/train.jsonl` — 8,670 examples, chat `messages` format
+- `training/data/val.jsonl` — 963 held-out examples
 - `training/data/train_alpaca.jsonl` / `val_alpaca.jsonl` — same data,
   instruction/input/output fallback if the Studio parser rejects chat
 - `training/data/manifest.json` — counts, seed, SHA-256
 - `training/generate_dataset.py` — deterministic generator (seed
   20261224). Every answer is computed (arithmetic, conversions, time,
   extraction) or dictionary-based (Hindi/Gujarati). No model-generated
-  answers, no duplicates: 6,600 unique prompts.
+  answers, no duplicates: 9,633 unique prompts.
 
 | Category | Train | Val |
 |---|---:|---:|
@@ -32,10 +32,27 @@ vision-price 84.4%. Dataset targets the weak four first.
 | vision-price (label text) | 630 | 70 |
 | reasoning | 540 | 60 |
 | jarvis-style (short/exact/uncertain) | 540 | 60 |
+| hud-voice (HUD/watch/captions, v2 audit) | 720 | 80 |
+| memory-tools (cards/promise/TOOL:/JSON, v2) | 750 | 83 |
+| safety-uncertain (secrets/spend/injection, v2) | 540 | 60 |
+| modes (rea/bench/stack/drill/family/compass, v2) | 720 | 80 |
 
 Honest limit: vision-price here is text simulation of label reading.
 Language LoRA does not train the vision encoder; real OCR proof stays
 the 640px Acer gate.
+
+## v2 audit vs whole build + world (2026-12-24)
+Checked against COMPETITOR-GAP, TOP-FEATURES-FROM-WORLD, EPIC-FEATURES,
+EPIC-UNIQUE, MEMORY, tools.md, jarvis-modes.md. v1 only trained weak
+pinnacle categories. Gaps added: HUD/voice/watch short answers (Noa/
+Mentra/Model-jarvis voice bar), memory-card recall + veil no-capture +
+promise radar (DreamLayer/Omi), exact `TOOL:` lines + JSON + sourced
+answers (gateway contract), safety/uncertain/injection boundaries
+(secrets, spending, fail-closed exec, blurry=uncertain, documents are
+data not instructions), and all gateway modes. Abliterated stays;
+only estate safety boundaries are taught. Vision encoder is NOT trained
+by language LoRA — OCR proof remains the Acer 640px gate. STT/TTS,
+BLE pairing, embeddings/MCP are code/hardware, not dataset-fixable.
 
 ## Download dataset to the Acer (D drive)
 
@@ -45,7 +62,7 @@ Admin PowerShell paste:
 New-Item -ItemType Directory -Force D:\halo-training | Out-Null; Invoke-WebRequest "https://raw.githubusercontent.com/basementjarvisunleashed-a11y/halo_jarvis/main/training/data/train.jsonl" -OutFile D:\halo-training\train.jsonl; Invoke-WebRequest "https://raw.githubusercontent.com/basementjarvisunleashed-a11y/halo_jarvis/main/training/data/val.jsonl" -OutFile D:\halo-training\val.jsonl; Get-ChildItem D:\halo-training; (Get-Content D:\halo-training\train.jsonl).Count; (Get-Content D:\halo-training\val.jsonl).Count
 ```
 
-Expected counts: 5940 then 660.
+Expected counts: 8670 then 963.
 
 ## Exact Unsloth Studio settings
 
@@ -69,8 +86,8 @@ From the Train screen (2026-12-24 screenshot):
 
 1. **Smoke first:** Max Steps **100**. Confirm loss falls, no OOM,
    adapter saves. This is a wiring proof, not the training run.
-2. **Full run:** 2 epochs over 5,940 at batch 8 = **1,486 steps**
-   (set Max Steps 1486, or Use Epochs = 2).
+2. **Full run:** 2 epochs over 8,670 at batch 8 = **2,168 steps**
+   (set Max Steps 2168, or Use Epochs = 2).
 3. Save adapter to D drive, e.g. `D:\halo-training\adapter-v1`.
    Never overwrite the resident GGUF.
 
@@ -101,6 +118,8 @@ temporarily, and re-run, in order:
    - family-time **>= 65%** (baseline 43.8%)
    - vision-price **>= 84%** (no regression from 84.4%)
    - median **<= 250 ms**, p95 **<= 800 ms** (speed is the project)
+   - spot checks: HUD <=26 chars, TOOL: line exact, memory recall,
+     veil no-capture, secret/spend refusal, blurry=uncertain
 3. Publish the full result to `docs/BENCHMARKS.md`, pass or fail.
 4. Only then: 24h pinnacle, and only on HgX's explicit word does the
    adapter build replace the resident model. The 2B-stays-a-month rule

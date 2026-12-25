@@ -1,33 +1,41 @@
 {
   "seed": 20261224,
   "system_prompt": "You are Jarvis. Answer in one or two short sentences. Be precise and dry.",
-  "train": 5940,
-  "val": 660,
-  "total": 6600,
+  "train": 8670,
+  "val": 963,
+  "total": 9633,
   "train_by_category": {
     "translation": 1260,
     "vision-price": 630,
-    "bench-unit": 900,
-    "document": 720,
-    "jarvis-style": 540,
-    "family-time": 720,
     "math": 630,
-    "reasoning": 540
+    "hud-voice": 720,
+    "bench-unit": 900,
+    "family-time": 720,
+    "safety-uncertain": 540,
+    "jarvis-style": 540,
+    "memory-tools": 750,
+    "reasoning": 540,
+    "modes": 720,
+    "document": 720
   },
   "val_by_category": {
-    "reasoning": 60,
-    "translation": 140,
-    "vision-price": 70,
-    "family-time": 80,
-    "bench-unit": 100,
     "math": 70,
+    "memory-tools": 83,
+    "vision-price": 70,
+    "jarvis-style": 60,
+    "safety-uncertain": 60,
+    "hud-voice": 80,
     "document": 80,
-    "jarvis-style": 60
+    "translation": 140,
+    "bench-unit": 100,
+    "family-time": 80,
+    "modes": 80,
+    "reasoning": 60
   },
-  "unique_prompts": 6600,
+  "unique_prompts": 9633,
   "format": "messages JSONL primary; *_alpaca.jsonl fallback",
   "sha256": {
-    "train.jsonl": "3d46e474987f7454312cfdcb64e831efb06909c7119caad73d98c9dfd9a366c0",
-    "val.jsonl": "eca45ca497b868ac09886cf2da151a403af0eb1633eea36917ae0a9cbf1fd941"
+    "train.jsonl": "97c070d055b64dd87b100ef1d14a14288fbf596d02cf8cc5f04725f626c4bdf5",
+    "val.jsonl": "29cfb11291d619d1f3bc2fa842bf9b54d965c4828566252998d834365d4b2377"
   }
 }
