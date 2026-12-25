@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.95rem}
 th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid #eee;vertical-align:top}
 th{font-weight:600}.fail{color:#b00020;font-weight:600}
 </style></head><body>
-<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="STRESS-LOG.md">Stress tests</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
+<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="STRESS-LOG.md">Stress tests</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
 <main>
 <p class="sub">For developers</p>
 <h1>Build on Halo.<br>Think on your own GPU.</h1>
@@ -30,6 +30,8 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <div class="card"><div class="big">37,130 / 0</div>asks / fails, overnight 8 h</div>
 <div class="card"><div class="big">4,339 / 0</div>asks / fails, epic 1 h</div>
 <div class="card"><div class="big">959 / 0 · 64%</div>pinnacle scored accuracy, 15 min</div>
+<div class="card"><div class="big">6,186</div>tokens/Wh · 122 tok/s at 71 W</div>
+<div class="card"><div class="big">82</div>asks/Wh · 12.2 Wh per 1,000 asks</div>
 <div class="card"><div class="big">13</div>platforms</div>
 <div class="card"><div class="big">100%</div>transparent, MIT, failures published</div></div>
 <h2>The glasses</h2>
@@ -38,6 +40,20 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <p>Abliterated Qwen3.5-2B resident on your GPU in Unsloth. Always on. Vision included. Gateway tailnet-only, scoped tokens, fail-closed exec.</p>
 <h2>Memory, languages, access</h2>
 <p>Unlimited persistent memory cards, veil-gated. Hindi and Gujarati first, open language packs. Voice-only, HUD-only, captions, large text, one-hand clicks.</p>
+<h2>Token / Energy — a key pillar</h2>
+<p>Token/energy is one of the key pillars of variables we measure for life: speed without energy is half a measurement. Every benchmark, stress test, and training run records tok/s, tokens/Wh, ms/token, GPU watts, temperature, VRAM, and energy per 1,000 asks. Full method: <a href="ENERGY.md">ENERGY.md</a>.</p>
+<table>
+<tr><th>Variable</th><th>Pinnacle 24 h checkpoint, 2026-12-25 12:41 ET</th></tr>
+<tr><td>Asks / fails · accuracy</td><td><strong>62,640 / 0 · 66.6%</strong></td></tr>
+<tr><td>Generation speed</td><td><strong>122 tok/s</strong></td></tr>
+<tr><td>GPU power · temperature · VRAM</td><td><strong>71 W · 57 °C · 3.2/6.0 GiB</strong></td></tr>
+<tr><td>Cumulative GPU energy</td><td>762.2 Wh</td></tr>
+<tr><td>tokens/Wh</td><td><strong>≈ 6,186</strong></td></tr>
+<tr><td>ms/token</td><td><strong>≈ 8.2 ms</strong></td></tr>
+<tr><td>Energy per 1,000 asks</td><td><strong>≈ 12.2 Wh</strong></td></tr>
+<tr><td>asks/Wh</td><td><strong>≈ 82</strong></td></tr>
+</table>
+<p>Plain English: about <strong>82 questions per watt-hour</strong> — roughly 12 watt-hours per thousand asks — at 122 tokens a second, 71 watts, 57 °C. GPU-only, monitor-reported scope; limits named in the doc, not buried.</p>
 <h2>Stress tests — all of them</h2>
 <p>Every stress run, chronological, failures included. Full log: <a href="STRESS-LOG.md">STRESS-LOG.md</a> · <a href="STRESS-TRANSPARENCY.md">hourly table + method</a> · <a href="PINNACLE-STRESS.md">pinnacle design</a> · <a href="BENCHMARKS.md">benchmarks</a>.</p>
 <table>
@@ -53,7 +69,8 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <p>Asked all night, never crashed, never slowed, never overheated — GPU 52–58 °C, VRAM ~3.2/6 GB, abliterated Qwen3.5-2B resident on the GPU, speed first. Then scored properly: 959 questions in 15 minutes, half answered in 0.2 seconds, <strong>64% correct</strong> — perfect memory and JSON (100%), good at reading prices (84%) and labels (90%), weak Hindi/Gujarati translation (4%) and unit conversions (12%). Speed proven; brains need training, and the gaps are printed, not buried.</p>
 <p>The three failed v1 attempts were PowerShell harness bugs — the model stayed healthy (54 requests, 0 errors). Published anyway, reviewed daily, so the same mistake never ships twice. Next: pinnacle 24-hour, then real-life 24/7 stress (<a href="REAL-LIFE-STRESS.md">design</a>), then glasses hardware proof.</p>
 <h2>Proven, not promised</h2>
-<ul><li><a href="STRESS-LOG.md">Stress log — every run, failures included</a></li>
+<ul><li><a href="ENERGY.md">Token/Energy — key pillar, formulas + measured table</a></li>
+<li><a href="STRESS-LOG.md">Stress log — every run, failures included</a></li>
 <li><a href="BENCHMARKS.md">Benchmarks with method</a></li>
 <li><a href="EMULATOR-PROOF.md">Emulator HUD proof</a></li>
 <li><a href="EPIC-FEATURES.md">Epic features</a> · <a href="100-EPIC-FEATURES.md">100 roadmap</a></li>

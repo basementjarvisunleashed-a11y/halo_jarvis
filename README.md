@@ -11,12 +11,13 @@
 [![Tailnet](https://img.shields.io/badge/tailnet-only-blue)](docs/UNSLOTH.md)
 [![Platforms](https://img.shields.io/badge/platforms-13-purple)](docs/PLATFORMS.md)
 [![Pinnacle](https://img.shields.io/badge/pinnacle_15min-959_asks_0_fails_64%25_accuracy-orange)](docs/STRESS-LOG.md)
+[![Energy](https://img.shields.io/badge/token%2Fenergy-6186_tokens%2FWh_-_82_asks%2FWh-yellow)](docs/ENERGY.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
 [Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
-[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md)**
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md)**
 
 | 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
@@ -45,6 +46,20 @@ timed grants, approval tiers, fail-closed exec, audit/redaction), and a
 MuseLink-inspired `/console` dashboard. Local model orders:
 `docs/UNSLOTH.md`. Full map: `docs/engineering-extraction.md`.
 
+
+## Token / Energy — a key pillar
+
+Token/energy is one of the key pillars of variables we measure for life:
+speed without energy is half a measurement. Every benchmark, stress test,
+and training run records tok/s, tokens/Wh, ms/token, GPU watts,
+temperature, VRAM, and energy per 1,000 asks. Full method:
+**[docs/ENERGY.md](docs/ENERGY.md)**.
+
+Pinnacle 24-hour checkpoint (2026-12-25 12:41 ET): 62,640 asks / 0 fails,
+122 tok/s at 71 W, 57 °C, VRAM 3.2/6.0 GiB, 762.2 Wh cumulative —
+**≈ 6,186 tokens/Wh · ≈ 8.2 ms/token · ≈ 12.2 Wh per 1,000 asks ·
+≈ 82 asks/Wh**. Plain English: about 82 questions per watt-hour.
+GPU-only, monitor-reported scope, limits named in the doc.
 
 ## Stress tests — all of them, failures included
 
