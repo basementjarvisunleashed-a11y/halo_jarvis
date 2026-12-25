@@ -67,3 +67,6 @@ Next: real-life 24/7 stress, installer, hardware proof.
 
 ## P0 fixes shipped 2026-12-24 (gateway, tests 45 green)
 Vision OCR: 640px enforced advice + OCR exact suffix + currency guard (malformed .49 flagged ocr_uncertain, never guessed). Answer-shape: one-word/number/OK/one-line enforced in code. Deep warmup generates text+vision. Boot auto-load + VRAM gate + proof ask. Acer re-proof pending install.
+
+## Failed pinnacle stress attempts — transparent (2026-12-24)
+Attempt 1-3 failed PowerShell array precedence / type bugs in bench-unit generator (op_Multiply/op_Addition, null conv). Model/gateway healthy (54 req 0 errors 298ms). Script rewritten slow-ramp. Failures published, not hidden.
