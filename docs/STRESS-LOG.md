@@ -118,3 +118,6 @@ only the pinnacle runs score accuracy.
 
 ## Pinnacle v2 24h STARTED 2026-12-24 21:50:21 ET seed 1798149021
 Warm phase 240 asks 0 fails accuracy 56.2% median 370ms p95 420ms GPU 44.8C. Finish ~2026-12-25 21:50 ET.
+
+## 24h checkpoint 2026-12-25 08:57 ET
+46,320 asks 0 fails accuracy 66.5% median 195ms p95 711ms GPU ~53C VRAM ~3.27GB. Unsloth 128 tok/s first token 108ms. Running, finish ~21:50 ET.
