@@ -58,7 +58,7 @@ function New-Case {
       return @{ Cat=$cat; Vision=$false; Prompt="What is $a $op $b ? Number only."; Type="number"; Expected="$ans"; Tol=0 }
     }
     "bench-unit" {
-      $kind = Pick @("Nm","km","C","kg","mm"); $v = RInt 2 240
+      $kind = [string](Pick @("Nm","km","C","kg","mm")); $v = [double](RInt 2 240)
       $conv = switch ($kind) {
         "Nm" { @($v * 0.737562, "lb-ft") } "km" { @($v * 0.621371, "miles") }
         "C"  { @(($v * 9 / 5) + 32, "Fahrenheit") } "kg" { @($v * 2.20462, "lb") }
