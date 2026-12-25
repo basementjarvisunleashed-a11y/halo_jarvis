@@ -17,7 +17,7 @@
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
 [Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
-[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md)**
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md)**
 
 | 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
@@ -60,6 +60,21 @@ Pinnacle 24-hour checkpoint (2026-12-25 12:41 ET): 62,640 asks / 0 fails,
 **≈ 6,186 tokens/Wh · ≈ 8.2 ms/token · ≈ 12.2 Wh per 1,000 asks ·
 ≈ 82 asks/Wh**. Plain English: about 82 questions per watt-hour.
 GPU-only, monitor-reported scope, limits named in the doc.
+
+## Voice latency — worked out to the millisecond
+
+Talk → answer → stop, stage by stage, every number labelled
+MEASURED, CODE, or BUDGET: **[docs/LATENCY-MS.md](docs/LATENCY-MS.md)**.
+
+End of your speech → Jarvis starts speaking: **≈ 810 ms p50 budget,
+≈ 1,630 ms p95** (direct tailnet). The measured anchors inside it:
+TTFT 74 ms median direct / 101 ms monitor-observed, decode
+122–134 tok/s (7.5–8.2 ms/token), gateway shaping < 5 ms. The
+biggest tail costs are speech endpointing (300–500 ms) and TTS
+first audio (150–300 ms) — both BUDGET until device proof.
+Stopping: click/tap → silence ≤ 150 ms budget; spoken "stop"
+≤ 600 ms. Speaking duration dominates the rest: a 10-word answer
+takes ≈ 3.6 s to say, which is why answers are trained short.
 
 ## Stress tests — all of them, failures included
 

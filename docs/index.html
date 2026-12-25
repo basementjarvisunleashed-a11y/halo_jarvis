@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.95rem}
 th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid #eee;vertical-align:top}
 th{font-weight:600}.fail{color:#b00020;font-weight:600}
 </style></head><body>
-<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="STRESS-LOG.md">Stress tests</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
+<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="LATENCY-MS.md">Voice latency</a><a href="STRESS-LOG.md">Stress tests</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
 <main>
 <p class="sub">For developers</p>
 <h1>Build on Halo.<br>Think on your own GPU.</h1>
@@ -54,6 +54,20 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <tr><td>asks/Wh</td><td><strong>≈ 82</strong></td></tr>
 </table>
 <p>Plain English: about <strong>82 questions per watt-hour</strong> — roughly 12 watt-hours per thousand asks — at 122 tokens a second, 71 watts, 57 °C. GPU-only, monitor-reported scope; limits named in the doc, not buried.</p>
+<h2>Voice latency — to the millisecond</h2>
+<p>Talk → answer → stop, stage by stage, every number labelled MEASURED, CODE, or BUDGET. Full table: <a href="LATENCY-MS.md">LATENCY-MS.md</a>.</p>
+<table>
+<tr><th>Moment</th><th>p50</th><th>p95</th><th>Status</th></tr>
+<tr><td>End of your speech → Jarvis starts speaking</td><td><strong>≈ 810 ms</strong></td><td><strong>≈ 1,630 ms</strong> direct tailnet</td><td>BUDGET sum, measured anchors inside</td></tr>
+<tr><td>Model first token (TTFT)</td><td><strong>74 ms</strong> direct · 101 ms monitor</td><td>250 ms budget</td><td>MEASURED</td></tr>
+<tr><td>Decode</td><td><strong>122–134 tok/s</strong> · 7.5–8.2 ms/token</td><td>—</td><td>MEASURED</td></tr>
+<tr><td>Speech endpointing (knowing you finished)</td><td>300 ms</td><td>500 ms</td><td>BUDGET — biggest tail cost</td></tr>
+<tr><td>TTS first audio (pre-warmed, clause start)</td><td>150 ms</td><td>300 ms</td><td>BUDGET; clause queue is CODE</td></tr>
+<tr><td>Click / tap → speech stops</td><td><strong>≤ 150 ms</strong></td><td>≤ 250 ms</td><td>BUDGET</td></tr>
+<tr><td>Spoken "stop" → speech stops</td><td><strong>≤ 600 ms</strong></td><td>≤ 900 ms</td><td>BUDGET</td></tr>
+<tr><td>Speaking a 10-word answer</td><td>≈ 3.6 s</td><td>—</td><td>≈165 words/min; short answers = speed</td></tr>
+</table>
+<p>Plain English: stop talking, and about <strong>0.8 seconds</strong> later Jarvis starts answering — if the budget rows measure as planned on hardware. The model itself is only ~0.1 s of that; knowing you finished speaking and starting the voice cost more. Glasses voice proof is still owed, and the doc says so.</p>
 <h2>Stress tests — all of them</h2>
 <p>Every stress run, chronological, failures included. Full log: <a href="STRESS-LOG.md">STRESS-LOG.md</a> · <a href="STRESS-TRANSPARENCY.md">hourly table + method</a> · <a href="PINNACLE-STRESS.md">pinnacle design</a> · <a href="BENCHMARKS.md">benchmarks</a>.</p>
 <table>
