@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.95rem}
 th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid #eee;vertical-align:top}
 th{font-weight:600}.fail{color:#b00020;font-weight:600}
 </style></head><body>
-<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="LATENCY-MS.md">Voice latency</a><a href="VOICE-STRESS.md">Voice stress</a><a href="STRESS-LOG.md">Stress tests</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
+<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="LATENCY-MS.md">Voice latency</a><a href="VOICE-STRESS.md">Voice stress</a><a href="STRESS-LOG.md">Stress tests</a><a href="ROADMAP.md">Roadmap</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
 <main>
 <p class="sub">For developers</p>
 <h1>Build on Halo.<br>Think on your own GPU.</h1>
@@ -97,6 +97,33 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <h3>Plain English</h3>
 <p>Asked all night, never crashed, never slowed, never overheated — GPU 52–58 °C, VRAM ~3.2/6 GB, abliterated Qwen3.5-2B resident on the GPU, speed first. Then scored properly: 959 questions in 15 minutes, half answered in 0.2 seconds, <strong>64% correct</strong> — perfect memory and JSON (100%), good at reading prices (84%) and labels (90%), weak Hindi/Gujarati translation (4%) and unit conversions (12%). Speed proven; brains need training, and the gaps are printed, not buried.</p>
 <p>The three failed v1 attempts were PowerShell harness bugs — the model stayed healthy (54 requests, 0 errors). Published anyway, reviewed daily, so the same mistake never ships twice. Next: pinnacle 24-hour, then real-life 24/7 stress (<a href="REAL-LIFE-STRESS.md">design</a>), then glasses hardware proof.</p>
+
+<h2>Roadmap — solved / working on now / future</h2>
+<p>Entire roadmap: <a href="ROADMAP.md">ROADMAP.md</a> — pillars (speed, token/energy, accuracy, sovereignty, transparency), proof gates, hardware, product, and the never list.</p>
+<h3>✅ Solved / proven</h3>
+<ul>
+<li>Abliterated Qwen3.5-2B resident on GPU — TTFT ~74 ms, ~122–134 tok/s, vision included</li>
+<li>Tailnet-only gateway, scoped tokens, fail-closed exec, unlimited persistent memory</li>
+<li>Answer-shape enforcement, OCR 640px + currency guard, deep text+vision warmup</li>
+<li>100 tools: 29 live · 18 code · 25 new · 28 roadmap; iOS / iPad / Watch + “Hey Jarvis” in code</li>
+<li>Voice latency ≈810 ms p50 budget to the millisecond; token/energy ≈6,186 tokens/Wh, ≈82 asks/Wh</li>
+<li>Stress endurance: 4,339/0 in 1 h, 37,130/0 overnight, scored 959/0 at 64% — failures published</li>
+</ul>
+<h3>🔨 Working on now</h3>
+<ul>
+<li><strong>Pinnacle 24-hour stress running</strong> — 62,640 asks / 0 fails, 66.6% accuracy, median 194 ms, p95 711 ms at the 2026-12-25 12:41 ET checkpoint (GPU 71 W, 57 °C); due ~21:50 ET, DONE published whatever it says</li>
+<li><strong>Hey Jarvis 1-hour voice stress queued next</strong> — wake → response → stop, ms by ms, GPU temp/power/VRAM</li>
+<li><strong>Training kit v2</strong> — 9,633 examples, speed-first short answers, targeting translation / bench / document weak spots; waits for the GPU, no swap without eval gate</li>
+<li>Daily failures review — GitHub failures memorized so they never repeat</li>
+</ul>
+<h3>🔭 Future</h3>
+<ul>
+<li>Publish 24 h + voice-stress finals; LoRA train + eval gate ≥75% before any model swap</li>
+<li>P0 Acer re-proof: price-OCR exactness, vision p95, cold-reboot boot button</li>
+<li>Physical Halo pairing, HUD, voice loop when glasses land; Flutter/Xcode/Watch compile proof</li>
+<li>Local STT/TTS, embeddings/MCP memory, miniapp templates, offline phone tier, CI proof matrix</li>
+<li>Real-life 24/7 scored stress; bigger models simulations only — resident abliterated 2B stays at least one month, speed first</li>
+</ul>
 <h2>Proven, not promised</h2>
 <ul><li><a href="LATENCY-MS.md">Voice latency — worked out to the millisecond</a></li>
 <li><a href="VOICE-STRESS.md">Hey Jarvis voice stress — 1 hour, ms by ms, queued next</a></li>
@@ -105,6 +132,7 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <li><a href="BENCHMARKS.md">Benchmarks with method</a></li>
 <li><a href="EMULATOR-PROOF.md">Emulator HUD proof</a></li>
 <li><a href="EPIC-FEATURES.md">Epic features</a> · <a href="100-EPIC-FEATURES.md">100 roadmap</a></li>
+<li><a href="ROADMAP.md">Entire roadmap — solved / now / future</a></li>
 <li><a href="INDEX.md">All documentation</a></li></ul>
 <p>If it is not proven, it is labelled roadmap. If it is proven, the proof is linked.</p>
 </main><footer>@basementjarvisu · basementjarvisunleashed@gmail.com</footer></body></html>

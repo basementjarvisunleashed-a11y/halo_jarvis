@@ -19,7 +19,7 @@
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
 [Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
-[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md)**
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Roadmap](docs/ROADMAP.md)**
 
 | 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
@@ -137,6 +137,34 @@ TTFT ~74 ms median (66–84 ms), decode ~130 tok/s, gateway ask 375–413 ms,
 vision OCR 5/5 at 566–976 ms. Next: pinnacle 24-hour, real-life 24/7
 stress ([docs/REAL-LIFE-STRESS.md](docs/REAL-LIFE-STRESS.md)), glasses
 hardware proof (pairing unproven until hardware lands).
+
+## Roadmap — solved / working on now / future
+
+Entire roadmap: **[docs/ROADMAP.md](docs/ROADMAP.md)** — pillars, proof
+gates, hardware, product, and the never list. Summary:
+
+**✅ Solved:** abliterated Qwen3.5-2B resident on GPU (TTFT ~74 ms,
+~130 tok/s) · tailnet-only gateway, scoped tokens, fail-closed exec ·
+unlimited persistent memory · answer-shape + OCR currency guard + deep
+warmup · 100 tools (29 live / 18 code / 25 new / 28 roadmap) · iOS/iPad/
+Watch + Hey Jarvis in code · voice latency ≈810 ms p50 budget to the ms ·
+token/energy ≈6,186 tokens/Wh, ≈82 asks/Wh · official Brilliant trees
+vendored · stress endurance 4,339/0 (1 h) and 37,130/0 (8 h), scored
+959/0 at 64% (15 min), failures published.
+
+**🔨 Working on now:** pinnacle 24-hour stress running (62,640/0, 66.6%,
+median 194 ms at the 12:41 ET checkpoint, due ~21:50 ET) · Hey Jarvis
+1-hour voice stress queued next, ms by ms · training kit v2 (9,633
+examples, speed-first short answers) waiting for the GPU · daily failures
+review so mistakes never repeat.
+
+**🔭 Future:** publish 24 h + voice-stress DONE lines whatever they say ·
+LoRA train + eval gate ≥75% before any swap · P0 Acer re-proof (price OCR,
+vision p95, cold-boot) · physical Halo pairing/HUD/voice when glasses land ·
+Flutter/Xcode/Watch compile proof · local STT/TTS, embeddings/MCP memory,
+miniapp templates, offline phone tier, CI proof matrix · real-life 24/7
+scored stress · bigger models simulations only — resident abliterated 2B
+stays at least one month, speed first.
 
 ## Platforms
 Linux, Windows (Acer-proven), macOS, Steam Deck, iPhone/iPad, Android:

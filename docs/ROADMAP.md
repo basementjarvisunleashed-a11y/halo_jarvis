@@ -1,6 +1,106 @@
-# Roadmap
-Done: epic-speed model, gateway, engineering extraction, memory cards,
-six platforms, Pages site, v0.3.0.
-Next: physical Halo pairing, phone binary-photo end-to-end, voice loop
-latency, CI workflow permission, 640px OCR retest, scoped phone token.
-Never: cloud brain default, Funnel exposure, exec on by default.
+# Halo Jarvis — Entire Roadmap
+
+Updated 2026-12-25. 100% transparent: **solved** means proven and linked,
+**working on now** means in motion, **future** means roadmap — never dressed
+up as done. Failures are published in [STRESS-LOG.md](STRESS-LOG.md) and
+reviewed daily so they do not repeat.
+
+## Pillars (measured for life)
+
+1. **Speed** — TTFT, median/p95, ms/token, voice latency to the millisecond.
+2. **Token / Energy** — tok/s, tokens/Wh, GPU W / °C / VRAM, Wh per 1,000 asks
+   ([ENERGY.md](ENERGY.md)). No number ships alone.
+3. **Accuracy** — scored stress, per-category, weak spots named.
+4. **Sovereignty** — local abliterated model, tailnet-only, no cloud brain,
+   no subscription rationing, unlimited local memory.
+5. **Transparency** — every stress test, failure, and gap on GitHub + website.
+
+## ✅ Solved / proven
+
+- Resident brain: Huihui Qwen3.5-2B **abliterated** Q4_K_M + vision, entirely
+  on RTX 2060 GPU in Unsloth, epic-speed profile (4096 ctx, q8_0 KV, MTP on,
+  thinking off, 64-token cap). TTFT ~74 ms median, ~122–134 tok/s.
+- Gateway on Acer: loopback + Tailscale Serve sole door, scoped hashed
+  tokens, timed grants, approval tiers, fail-closed exec, audit/redaction,
+  binary/chunked photo, idempotent DAG tasks + push feed, indexed search.
+- Unlimited persistent memory cards (veil-gated, D-drive JSON), answer-shape
+  enforcement, OCR 640px + currency guard, deep text+vision warmup.
+- 100 tools catalog: 29 LIVE · 18 CODE · 25 NEW (unit-tested) · 28 ROADMAP
+  ([100-TOOLS.md](100-TOOLS.md)); gateway model-callable tools: 27.
+- iOS / iPad / Apple Watch build-out in code + "Hey Jarvis" wake-word design
+  and state machine ([IOS-APP.md](IOS-APP.md), [WAKE-WORD.md](WAKE-WORD.md)).
+- Voice latency budget to the ms: ≈810 ms p50 / ≈1,630 ms p95 end-of-speech
+  → Jarvis speaks, measured anchors labelled ([LATENCY-MS.md](LATENCY-MS.md)).
+- Token/Energy pillar measured: ≈6,186 tokens/Wh, ≈82 asks/Wh,
+  ≈8.2 ms/token at 122 tok/s, 71 W, 57 °C.
+- Official Brilliant firmware + Noa vendored with provenance; MuseLink
+  engineering extracted (MIT); 13 platforms documented, same gateway code.
+- Emulator HUD proof; gateway tests green (51).
+- Stress endurance proven: epic 1 h 4,339/0, overnight 8 h 37,130/0,
+  pinnacle scored 15-min 959/0 at 64% accuracy. Failed v1 attempts published.
+
+## 🔨 Working on now (2026-12-25)
+
+- **Pinnacle v2 ultimate 24-hour stress** — running since 2026-12-24 21:50 ET,
+  due ~2026-12-25 21:50 ET. Checkpoint 12:41 ET: 62,640 asks / 0 fails,
+  66.6% accuracy, median 194 ms, p95 711 ms, GPU ~54–57 °C, 71 W.
+  DONE line published whatever it says.
+- **Hey Jarvis 1-hour voice stress** — built, queued next after the 24 h:
+  wake → endpoint → TTFT → first clause → TTS → stop/barge-in, ms by ms,
+  GPU temp/power/VRAM ([VOICE-STRESS.md](VOICE-STRESS.md)). 15-min proof first.
+- **Training kit v2** — 9,633 examples (8,670 train / 963 val) targeting weak
+  spots: Hindi/Gujarati translation, bench units, documents, family-time,
+  HUD/voice short answers, memory/tools, safety/uncertain, modes
+  ([TRAINING.md](TRAINING.md)). Speed training: short answers, fewer tokens.
+  Waits until stress finishes — one GPU. No swap without eval gate + HgX word.
+- Daily failures review routine: GitHub failures memorized so they never repeat.
+- Website + main GitHub kept current: stress, energy, latency, roadmap.
+
+## 🔭 Future
+
+### Next proof gates
+- Pinnacle 24 h DONE → publish final + per-category accuracy.
+- Voice stress 15-min proof → full 1 h → publish per-stage p50/p95.
+- LoRA training smoke (100 steps) → 2 epochs → eval gate ≥75% overall,
+  translation/bench ≥50%, median ≤250 ms, vision-price ≥84%, OCR 5/5.
+- P0 Acer re-proof: 20 price images exactness, vision p95, cache_prompt A/B,
+  cold-reboot boot button zero-click + model auto-load.
+
+### Hardware (when glasses land)
+- Physical Halo pairing → phone text ask → HUD paging → long-click photo
+  vision (binary path) → voice loop vs latency budgets (Issues #1/#3/#4).
+- Flutter/Xcode compile, TestFlight, Watch signing/complication/WCSession.
+- Real mic/BLE/STT/TTS measurements replacing BUDGET rows; echo cancellation.
+
+### Product catch-up + differentiate
+- Local STT/TTS voice loop, streaming first-sentence speech, barge-in proof.
+- Embeddings/provenance/MCP memory; signed miniapp templates; offline phone tier.
+- CI builds (workflow permission) + honest platform proof matrix.
+- Latency-adaptive answers, scene diffing, Hindi/Gujarati on-glass proof.
+- Real-life 24/7 stress with accuracy scoring ([REAL-LIFE-STRESS.md](REAL-LIFE-STRESS.md)).
+- 100 epic features ([100-EPIC-FEATURES.md](100-EPIC-FEATURES.md)),
+  100 future-proof ([100-FUTURE-PROOF.md](100-FUTURE-PROOF.md)),
+  top features from world ([TOP-FEATURES-FROM-WORLD.md](TOP-FEATURES-FROM-WORLD.md)).
+- Bigger models: simulations only for now; resident abliterated 2B stays
+  at least one month, abliterated-only on GPU, speed first
+  ([MODEL-SIMULATIONS.md](MODEL-SIMULATIONS.md), [BIGGER-MODELS.md](BIGGER-MODELS.md)).
+
+### Never
+- Cloud brain by default · Funnel exposure of gateway · exec on by default ·
+  secrets in git · "perfect/done" without proof · repeated-question stress
+  dressed as intelligence.
+
+## Stress tests — all of them
+
+Full chronological log with failures: [STRESS-LOG.md](STRESS-LOG.md).
+
+| Test | Asks / fails | Median | p95 | Accuracy |
+|---|---:|---:|---:|---|
+| Epic 1-hour (2026-12-23) | 4,339 / 0 | 433 ms | 512 ms | endurance |
+| Overnight 8-hour (2026-12-23→24) | 37,130 / 0 | 163 ms | 503 ms | endurance |
+| Pinnacle v2 15-min scored (2026-12-24) | 959 / 0 | 198 ms | 715 ms | 64% |
+| Pinnacle v1 attempts 1–3 | script bugs | — | — | FAILED, published |
+| Pinnacle v2 24-hour | running | running | running | running |
+| Hey Jarvis voice 1-hour | queued next | per-stage | per-stage | gate ≥90% |
+
+@basementjarvisu · basementjarvisunleashed@gmail.com
