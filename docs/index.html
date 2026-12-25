@@ -14,8 +14,11 @@ h2{font-size:1.6rem;font-weight:600;margin-top:3rem}h3{font-weight:600}
 .ghost{background:#fff;color:#111;border:1px solid #111}
 a{color:#111}ul{padding-left:1.2rem}footer{color:#888;border-top:1px solid #eee;padding:2rem;text-align:center;font-size:.9rem}
 code{background:#f5f5f5;padding:.15rem .4rem;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.95rem}
+th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid #eee;vertical-align:top}
+th{font-weight:600}.fail{color:#b00020;font-weight:600}
 </style></head><body>
-<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
+<nav><b>HALO JARVIS</b><span><a href="DEVELOPERS.md">Developers</a><a href="STRESS-LOG.md">Stress tests</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
 <main>
 <p class="sub">For developers</p>
 <h1>Build on Halo.<br>Think on your own GPU.</h1>
@@ -24,20 +27,34 @@ code{background:#f5f5f5;padding:.15rem .4rem;border-radius:6px}
 <a class="btn ghost" href="https://brilliant.xyz/pages/developers">Brilliant developers</a></p>
 <div class="grid">
 <div class="card"><div class="big">74 ms</div>median first token</div>
-<div class="card"><div class="big">37,130</div>asks, 0 fails, overnight 8 h</div>
+<div class="card"><div class="big">37,130 / 0</div>asks / fails, overnight 8 h</div>
+<div class="card"><div class="big">4,339 / 0</div>asks / fails, epic 1 h</div>
+<div class="card"><div class="big">959 / 0 · 64%</div>pinnacle scored accuracy, 15 min</div>
 <div class="card"><div class="big">13</div>platforms</div>
-<div class="card"><div class="big">100%</div>transparent, MIT</div></div>
+<div class="card"><div class="big">100%</div>transparent, MIT, failures published</div></div>
 <h2>The glasses</h2>
 <p>640×480 micro-OLED · VGA optical sensor · dual MEMS mics · bone conduction · Alif Balletto B1 NPU · BLE 5.3 · Zephyr OS + Lua · open firmware.</p>
 <h2>The brain</h2>
 <p>Abliterated Qwen3.5-2B resident on your GPU in Unsloth. Always on. Vision included. Gateway tailnet-only, scoped tokens, fail-closed exec.</p>
 <h2>Memory, languages, access</h2>
 <p>Unlimited persistent memory cards, veil-gated. Hindi and Gujarati first, open language packs. Voice-only, HUD-only, captions, large text, one-hand clicks.</p>
-<h2>Overnight stress — FINAL</h2>
-<p><strong>37,130 asks, 0 fails, median 163 ms, p95 503 ms</strong> (2026-12-23 17:29 to 2026-12-24 01:29 ET). GPU 52-58 °C, VRAM ~3.2 GB stable, no degradation. Epic 1-hour stress: 4,339 asks, 0 fails, median 433 ms, p95 512 ms. TTFT 74 ms median, abliterated Qwen3.5-2B resident on GPU, speed first.</p>
-<p>Plain English: asked all night, never crashed, never slowed, never overheated. Why: glasses need an always-on brain you can trust 24/7. Future: real-life 24/7 stress, installer, hardware proof. <a href="STRESS-TRANSPARENCY.md">Stress transparency — hourly table, method, prompts</a> · <a href="BENCHMARKS.md">Benchmarks</a> · <a href="REAL-LIFE-STRESS.md">Real-life stress design</a></p>
+<h2>Stress tests — all of them</h2>
+<p>Every stress run, chronological, failures included. Full log: <a href="STRESS-LOG.md">STRESS-LOG.md</a> · <a href="STRESS-TRANSPARENCY.md">hourly table + method</a> · <a href="PINNACLE-STRESS.md">pinnacle design</a> · <a href="BENCHMARKS.md">benchmarks</a>.</p>
+<table>
+<tr><th>Test</th><th>When (ET)</th><th>Asks / fails</th><th>Median</th><th>p95</th><th>Accuracy</th></tr>
+<tr><td><strong>Epic 1-hour stress</strong></td><td>2026-12-23 14:49–15:49</td><td><strong>4,339 / 0</strong></td><td>433 ms</td><td>512 ms</td><td>endurance</td></tr>
+<tr><td><strong>Overnight 8-hour stress</strong></td><td>2026-12-23 17:29 → 12-24 01:29</td><td><strong>37,130 / 0</strong></td><td>163 ms</td><td>503 ms</td><td>endurance</td></tr>
+<tr><td><strong>Pinnacle v2 15-min proof</strong> (scored, slow ramp)</td><td>2026-12-24 20:11–20:26</td><td><strong>959 / 0</strong></td><td>198 ms</td><td>715 ms</td><td><strong>64%</strong></td></tr>
+<tr><td>Pinnacle v1 attempts 1–3</td><td>2026-12-24 ~20:04–20:08</td><td>script bugs</td><td>—</td><td>—</td><td class="fail">FAILED, published</td></tr>
+<tr><td>Pinnacle v2 ultimate 24-hour</td><td>next</td><td>pending</td><td>pending</td><td>pending</td><td>pending</td></tr>
+</table>
+<p>Also in the full log: mock stress 8,252/0 (gateway only, labelled mock), 60-ask GPU stress 60/0 at median 179 ms, and a real-time spot test where price OCR dropped "$5" — the failure that drove the P0 fixes.</p>
+<h3>Plain English</h3>
+<p>Asked all night, never crashed, never slowed, never overheated — GPU 52–58 °C, VRAM ~3.2/6 GB, abliterated Qwen3.5-2B resident on the GPU, speed first. Then scored properly: 959 questions in 15 minutes, half answered in 0.2 seconds, <strong>64% correct</strong> — perfect memory and JSON (100%), good at reading prices (84%) and labels (90%), weak Hindi/Gujarati translation (4%) and unit conversions (12%). Speed proven; brains need training, and the gaps are printed, not buried.</p>
+<p>The three failed v1 attempts were PowerShell harness bugs — the model stayed healthy (54 requests, 0 errors). Published anyway, reviewed daily, so the same mistake never ships twice. Next: pinnacle 24-hour, then real-life 24/7 stress (<a href="REAL-LIFE-STRESS.md">design</a>), then glasses hardware proof.</p>
 <h2>Proven, not promised</h2>
-<ul><li><a href="BENCHMARKS.md">Benchmarks with method</a></li>
+<ul><li><a href="STRESS-LOG.md">Stress log — every run, failures included</a></li>
+<li><a href="BENCHMARKS.md">Benchmarks with method</a></li>
 <li><a href="EMULATOR-PROOF.md">Emulator HUD proof</a></li>
 <li><a href="EPIC-FEATURES.md">Epic features</a> · <a href="100-EPIC-FEATURES.md">100 roadmap</a></li>
 <li><a href="INDEX.md">All documentation</a></li></ul>

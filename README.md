@@ -9,7 +9,8 @@
 [![OCR](https://img.shields.io/badge/OCR_gate-5%2F5-green)](docs/BENCHMARKS.md)
 [![Stress](https://img.shields.io/badge/overnight_8h-37130_asks_0_fails-green)](docs/BENCHMARKS.md)
 [![Tailnet](https://img.shields.io/badge/tailnet-only-blue)](docs/UNSLOTH.md)
-[![Platforms](https://img.shields.io/badge/platforms-6-purple)](docs/PLATFORMS.md)
+[![Platforms](https://img.shields.io/badge/platforms-13-purple)](docs/PLATFORMS.md)
+[![Pinnacle](https://img.shields.io/badge/pinnacle_15min-959_asks_0_fails_64%25_accuracy-orange)](docs/STRESS-LOG.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
@@ -17,9 +18,9 @@
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
 [Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md)**
 
-| 74 ms TTFT | 37,130 asks / 0 fails | 163 ms median · 503 ms p95 | 4,339 / 0 in 1 h |
+| 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
-| first token, abliterated Qwen3.5-2B | overnight 8 h stress FINAL | overnight, RTX 2060 6 GB | epic 1-hour stress |
+| first token, abliterated Qwen3.5-2B | median 163 ms · p95 503 ms | median 433 ms · p95 512 ms | scored accuracy, median 198 ms |
 
 </div>
 
@@ -45,11 +46,40 @@ MuseLink-inspired `/console` dashboard. Local model orders:
 `docs/UNSLOTH.md`. Full map: `docs/engineering-extraction.md`.
 
 
-## Proven numbers (real Acer hardware, 100% transparent)
-- **Overnight 8 h stress FINAL (2026-12-23 17:29 → 2026-12-24 01:29 ET): 37,130 asks, 0 fails, median 163 ms, p95 503 ms**, max 4,682 ms. GPU 52-58 °C, VRAM ~3.2 GB stable, no degradation (hourly median 172→163 ms). Mixed text/vision every 3rd ask, 500 ms pacing.
-- **Epic 1-hour stress: 4,339 asks, 0 fails, median 433 ms, p95 512 ms.**
-- **TTFT ~74 ms median** (66-84 ms), decode ~130 tok/s, gateway ask 375-413 ms, vision OCR 5/5 at 566-976 ms, VRAM 3.2/6 GiB.
-- Resident model: abliterated Qwen3.5-2B only on the GPU, speed first. Plain English: asked all night, never crashed, never slowed, never overheated — an always-on brain you can trust. Full method + hourly lines: [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · [docs/STRESS-TRANSPARENCY.md](docs/STRESS-TRANSPARENCY.md). Next: real-life 24/7 stress ([docs/REAL-LIFE-STRESS.md](docs/REAL-LIFE-STRESS.md)), installer, glasses hardware proof (pairing unproven until hardware lands).
+## Stress tests — all of them, failures included
+
+Every stress run, chronological, 100% transparent. Full log:
+**[docs/STRESS-LOG.md](docs/STRESS-LOG.md)** · method + hourly lines:
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md) ·
+[docs/STRESS-TRANSPARENCY.md](docs/STRESS-TRANSPARENCY.md) ·
+[docs/PINNACLE-STRESS.md](docs/PINNACLE-STRESS.md).
+
+| Test | When (ET) | Asks / fails | Median | p95 | Accuracy |
+|---|---|---:|---:|---:|---|
+| Epic 1-hour stress | 2026-12-23 14:49–15:49 | **4,339 / 0** | 433 ms | 512 ms | endurance |
+| Overnight 8-hour stress | 2026-12-23 17:29 → 12-24 01:29 | **37,130 / 0** | 163 ms | 503 ms | endurance |
+| Pinnacle v2 15-min proof (scored) | 2026-12-24 20:11–20:26 | **959 / 0** | 198 ms | 715 ms | **64%** |
+| Pinnacle v1 attempts 1–3 | 2026-12-24 ~20:04–20:08 | script bugs | — | — | **FAILED, published** |
+| Pinnacle v2 ultimate 24-hour | next | pending | pending | pending | pending |
+
+Plus, in the full log: mock stress 8,252/0 (gateway only, labelled mock),
+60-ask GPU stress 60/0 median 179 ms, and the 2026-12-24 real-time spot
+test where price OCR dropped "$5" — the failure that drove the P0 fixes.
+
+**Plain English:** asked all night, never crashed, never slowed, never
+overheated (GPU 52–58 °C, VRAM ~3.2/6 GB). Then scored: 959 questions in
+15 minutes, half answered in 0.2 s, 64% correct — perfect memory/JSON,
+good at reading prices (84%) and labels (90%), weak Hindi/Gujarati
+translation (4%) and unit conversions (12%). Speed proven; accuracy gaps
+named, not hidden. The three failed v1 attempts were PowerShell harness
+bugs (model healthy, 54 req / 0 errors) — published so the lesson sticks:
+no computed array literals, explicit casts, slow ramp, test before paste.
+
+Resident model: abliterated Qwen3.5-2B only on the GPU, speed first.
+TTFT ~74 ms median (66–84 ms), decode ~130 tok/s, gateway ask 375–413 ms,
+vision OCR 5/5 at 566–976 ms. Next: pinnacle 24-hour, real-life 24/7
+stress ([docs/REAL-LIFE-STRESS.md](docs/REAL-LIFE-STRESS.md)), glasses
+hardware proof (pairing unproven until hardware lands).
 
 ## Platforms
 Linux, Windows (Acer-proven), macOS, Steam Deck, iPhone/iPad, Android:

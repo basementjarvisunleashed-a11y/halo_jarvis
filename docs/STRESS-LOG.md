@@ -1,0 +1,117 @@
+# Stress log — every stress test, chronological, failures included
+
+100% transparent. Every stress run on Halo Jarvis is logged here in order —
+passes, failures, and gaps. Nothing hidden, nothing rounded up.
+Model throughout (real-hardware runs): Huihui Qwen3.5-2B abliterated
+Q4_K_M + BF16 mmproj, resident entirely on an RTX 2060 6 GB in the Acer
+Nitro, epic-speed profile (ctx 4096, KV q8_0, flash-attn, MTP, reasoning 0,
+slots 1, mlock, temp 0.2, max 64 tokens). Method detail:
+[BENCHMARKS.md](BENCHMARKS.md) · [STRESS-TRANSPARENCY.md](STRESS-TRANSPARENCY.md)
+· [PINNACLE-STRESS.md](PINNACLE-STRESS.md).
+
+Plain English up front: we asked Jarvis tens of thousands of questions,
+for an hour, then all night, then with scored right/wrong answers.
+It never crashed. It is fast. It is not always right — translation and
+unit conversions are weak, and that is printed below, not buried.
+
+## Summary — all stress tests
+
+| # | When (ET) | Test | Asks | Fails | Median | p95 | Accuracy |
+|---|---|---|---:|---:|---:|---:|---|
+| 1 | 2026-12-22 | Mock stress (gateway only, no model) | 8,252 | 0 errors | — | 12.65 ms | n/a (mock) |
+| 2 | 2026-12-23 ~14:41 | 60-ask GPU stress | 60 | 0 | 179 ms | 488 ms | vision label read correct |
+| 3 | 2026-12-23 14:49–15:49 | Epic 1-hour stress | 4,339 | 0 | 433 ms | 512 ms | endurance, not scored |
+| 4 | 2026-12-23 17:29 → 12-24 01:29 | Overnight 8-hour stress | 37,130 | 0 | 163 ms | 503 ms | endurance, not scored |
+| 5 | 2026-12-24 19:49 | Real-time spot test (5 checks) | 5 | 0 crashes, 1 wrong | — | — | price OCR dropped $5 |
+| 6 | 2026-12-24 ~20:04–20:08 | Pinnacle v1 attempts 1–3 | — | script bugs | — | — | FAILED — see below |
+| 7 | 2026-12-24 20:11–20:26 | Pinnacle v2 15-min proof (scored) | 959 | 0 | 198 ms | 715 ms | **64%** |
+| 8 | next | Pinnacle v2 ultimate 24-hour | pending | pending | pending | pending | pending |
+
+## 1. Mock stress — 2026-12-22
+8,252 requests, 0 errors, p95 12.65 ms. Gateway/mock only — proves the
+plumbing, **not** the model. Labelled mock wherever cited.
+
+## 2. 60-ask GPU stress — 2026-12-23 ~14:41 ET
+60/60 ok, 0 fails, wall 14.5 s, min 133 ms, **median 179 ms, p95 488 ms**,
+max 596 ms. Vision every 5th ask ("STRESS 42" read correctly).
+GPU 37.6→47.7 °C, VRAM 3398→3429 MiB stable. No throttling, no leak.
+
+## 3. Epic 1-hour stress — FINAL, 2026-12-23 14:49–15:49 ET
+**4,339 asks, 0 fails, median 433 ms, p95 512 ms, max 663 ms.**
+Phased: text 0–15 m (median ~157 ms, p95 ~179 ms), vision 15–30 m
+(p95 ~494 ms), memory-card 30–45 m, mixed 45–60 m (p95 ~512 ms).
+500 ms pacing, gateway loopback, log `D:\halo-stress-epic-1h.csv`.
+GPU 46.6–58.3 °C, VRAM ~3.26–3.48 GB stable.
+Plain English: an hour of constant questions, half answered in about
+0.43 s, nothing crashed, nothing overheated.
+
+## 4. Overnight 8-hour stress — FINAL, 2026-12-23 17:29 → 2026-12-24 01:29 ET
+**37,130 asks, 0 fails, median 163 ms, p95 503 ms, max 4,682 ms.**
+Mixed text/vision every 3rd ask, 500 ms pacing,
+log `D:\halo-stress-overnight.csv`. GPU 52–58 °C, VRAM ~3.2 GB stable,
+no degradation — hourly medians eased 172→163 ms.
+Plain English: asked all night, never crashed, never slowed, never
+overheated. An always-on brain you can trust. Hourly table + exact
+prompts: [STRESS-TRANSPARENCY.md](STRESS-TRANSPARENCY.md).
+
+## 5. Real-time spot test — 2026-12-24 19:49 ET
+Text 458 ms ("Ottawa"), math 224 ms ("81"), Hindi 239 ms ("Namaste"),
+vision 1,512 ms — **price OCR failed**: image "HALO JARVIS $5.49" read as
+"HALO JARVIS.49", the $5 dropped. Memory-card recall OK.
+GPU 59.2 °C, 3,086 MiB. This failure drove the P0 fixes shipped the same
+evening: 640 px OCR enforcement, currency guard (malformed prices flagged
+uncertain, never guessed), answer-shape enforcement, deep vision warmup.
+
+## 6. Pinnacle v1 attempts 1–3 — FAILED, 2026-12-24 ~20:04–20:08 ET
+Transparent failure record. Three runs of the first scored stress script
+died on PowerShell bugs in the bench-unit generator: array-precedence /
+type traps (`op_Multiply`, `op_Addition` on `System.Object[]`, null
+conversion array, null category key). The model and gateway stayed
+healthy throughout (54 requests, 0 errors, 298 ms avg) — the test
+harness was broken, not Jarvis. Lesson recorded and reviewed daily so
+it does not repeat: no computed values inside `@(...)` literals, no
+nested arrays, explicit casts, null-case guards, test the generator
+before sending the paste, start slow and rev up.
+Full error text retained in [BENCHMARKS.md](BENCHMARKS.md).
+
+## 7. Pinnacle v2 15-minute proof — FINAL, 2026-12-24 20:11–20:26 ET
+Script rewritten clean, slow ramp: warm 2000 ms text-only → rev 1000 ms
++vision → full 500 ms all 13 categories + memory proof every 50th.
+Unique combinatorial prompts (942 unique), scored against computed
+expected answers, log `D:\halo-pinnacle-stress.csv`.
+**DONE: 959 asks, 0 fails, 0 skipped, accuracy 64%, median 198 ms,
+p95 715 ms, max 1,270 ms.**
+
+| Category | Score |
+|---|---|
+| ambiguous (must say uncertain) | 5/5 = 100% |
+| memory write+recall | 17/17 = 100% |
+| exact JSON | 70/70 = 100% |
+| vision-label | 68/76 = 89.5% |
+| vision-price | 119/141 = 84.4% |
+| math | 121/175 = 69.1% |
+| errand-price | 65/95 = 68.4% |
+| reasoning | 71/112 = 63.4% |
+| family-time | 42/96 = 43.8% |
+| document | 26/69 = 37.7% |
+| bench-unit conversions | 9/78 = 11.5% |
+| Hindi/Gujarati translation | 1/24 = 4.2% |
+| geography | 0/1 = 0% (single sample) |
+
+Plain English: 959 questions in 15 minutes, none crashed, half answered
+in 0.2 seconds. 64% correct — perfect memory and JSON, good at reading
+prices and labels, weak Hindi/Gujarati translation and unit conversions.
+Speed proven; brains need training. That gap is the training target.
+
+## 8. Pinnacle v2 ultimate 24-hour — pending
+Same v2 script, `-Hours 24`: warm 30 min, rev to 1 h, full pace 23 h.
+Numbers publish here when the DONE line lands, whatever they are.
+After that: real-life 24/7 stress ([REAL-LIFE-STRESS.md](REAL-LIFE-STRESS.md)).
+
+## Honest limits
+Synthetic vision images, transliterated Hindi/Gujarati, substring/numeric
+scoring, single Acer, glasses not yet paired — physical Halo proof is
+still owed. Endurance runs (1 h / 8 h) prove stability, not correctness;
+only the pinnacle runs score accuracy.
+
+@basementjarvisu · basementjarvisunleashed@gmail.com
