@@ -130,3 +130,6 @@ Every stress/benchmark/training entry records GPU temp C, power W, VRAM MiB, ene
 
 ## Hey Jarvis voice stress 1h — READY (queued after 24h)
 scripts/stress-voice-1h.ps1 + docs/VOICE-STRESS.md. Slow ramp endpoint 400->300->250ms, wake/TTFT/clause/TTS-start/stop p50/p95, false-wake, GPU temp/power/VRAM. Acer proxy; phone/Halo mic/BLE/STT/TTS remain budget until hardware proof. Run -Hours 0.25 proof, then -Hours 1 after 24h DONE (~2026-12-25 21:50 ET).
+
+## 24h checkpoint 2026-12-25 14:11 ET
+69,120 asks 0 fails accuracy 66.6% median 195ms p95 711ms GPU 53.7C power 37W VRAM 3.1/6.0 energy 838.1Wh tok/s 128 first token 111ms.
