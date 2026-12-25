@@ -79,3 +79,6 @@ proof shows all phases, -Hours 24 is the ultimate run. Unique scored
 prompts, per-category accuracy, phase column in CSV. No nested arrays, no
 computed array literals, explicit casts, null-case guard. NOT yet run on
 Acer — numbers publish when DONE line lands, whatever they are.
+
+## Pinnacle v2 start (2026-12-24 20:11 ET)
+15-min proof started clean: warm 2000ms -> rev 1000ms, 56 req 0 errors, avg 305ms, 121 tok/s, text first token ~101ms, vision ~580ms, GPU 50C VRAM 3.17/6. 24h follows clean DONE.
