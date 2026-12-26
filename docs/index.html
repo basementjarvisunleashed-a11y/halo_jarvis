@@ -33,7 +33,7 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <div class="card"><div class="big">6,186</div>tokens/Wh · 122 tok/s at 71 W</div>
 <div class="card"><div class="big">82</div>asks/Wh · 12.2 Wh per 1,000 asks</div>
 <div class="card"><div class="big">≈ 810 ms</div>voice p50: end of speech → Jarvis speaks (budget)</div>
-<div class="card"><div class="big">1 h</div>Hey Jarvis voice stress, queued next, ms by ms</div>
+<div class="card"><div class="big">770 / 0 · 68.8%</div>Hey Jarvis voice stress 1 h FINAL · proxy 736/905 ms</div>
 <div class="card"><div class="big">⭐ 13</div><strong>platforms, 1 app, simultaneous — MAIN FOCUS</strong></div>
 <div class="card"><div class="big">100%</div>transparent, MIT, failures published</div></div>
 <h2>The glasses</h2>
@@ -70,8 +70,9 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <tr><td>Speaking a 10-word answer</td><td>≈ 3.6 s</td><td>—</td><td>≈165 words/min; short answers = speed</td></tr>
 </table>
 <p>Plain English: stop talking, and about <strong>0.8 seconds</strong> later Jarvis starts answering — if the budget rows measure as planned on hardware. The model itself is only ~0.1 s of that; knowing you finished speaking and starting the voice cost more. Glasses voice proof is still owed, and the doc says so.</p>
-<h2>Hey Jarvis voice stress — 1 hour, millisecond by millisecond, all 20 features</h2>
-<p>The next stress test, queued to run now — 24-hour pinnacle FINAL 101,593/0, 66.8% is in. Slow ramp — warm → rev → full — shredding every millisecond of “Hey Jarvis” → response → stop. <strong>All 20 audited Halo features rotate round-robin through it</strong> — Ask/memory, Make, Narrative, phone mode, BLE Lua cards, LC3/AEC, camera vision, OTA, wake/VAD/STT/TTS, map/compass, ANCS notifications, teleprompter, translation, notes, pixel avatar, tuner/photo mini-apps, 15 fps video/Pebble, battery/sensors, AR Studio/SDKs, subscription-rejected (credit: Brilliant Labs, TheStage AI, Halo community) — equal coverage, honest probe class per feature, per-feature accuracy at DONE. Dedicated deep-probe harness: <a href="FEATURE-STRESS.md">FEATURE-STRESS.md</a>. Sequence: 24 h pinnacle → 1 h voice+features → feature stress proof → <strong>speed test after</strong>. Full design: <a href="VOICE-STRESS.md">VOICE-STRESS.md</a>.</p>
+<h2>Hey Jarvis voice stress — 1 hour FINAL, millisecond by millisecond, all 20 features</h2>
+<p><strong>FINAL (2026-12-25 21:52:23 → ~22:52 ET): 770 asks / 0 fails, 68.8% accuracy, 0 false wakes.</strong> TTFT 394/500 ms · first clause 465/576 ms · barge-in stop 46/49 ms · <strong>proxy-total 736/905 ms</strong> · GPU 43.9 °C / 34.87 W / 3,373 MiB. Triple-verified: per-feature asks sum to 770; correct 530/770 = 68.83% → 68.8%; checkpoint 720 + 50 = 770. Honest gates: 0 fails ✅, 0 false wakes ✅, stop ✅ — TTFT p95 ❌, proxy p95 905 &gt; 900 ❌ marginal, accuracy &lt; 90% ❌. Weak: phone-mode 0/39, wake-vad-stt-tts 0/39, translation 0/38, firmware-ota 1/39, ar-studio-sdk 4/38. Full per-feature table: <a href="STRESS-LOG.md">STRESS-LOG.md</a>. Next: feature stress proof → speed test → train all night.</p>
+<p>Design as run — 24-hour pinnacle FINAL 101,593/0, 66.8% preceded it. Slow ramp — warm → rev → full — shredding every millisecond of “Hey Jarvis” → response → stop. <strong>All 20 audited Halo features rotate round-robin through it</strong> — Ask/memory, Make, Narrative, phone mode, BLE Lua cards, LC3/AEC, camera vision, OTA, wake/VAD/STT/TTS, map/compass, ANCS notifications, teleprompter, translation, notes, pixel avatar, tuner/photo mini-apps, 15 fps video/Pebble, battery/sensors, AR Studio/SDKs, subscription-rejected (credit: Brilliant Labs, TheStage AI, Halo community) — equal coverage, honest probe class per feature, per-feature accuracy at DONE. Dedicated deep-probe harness: <a href="FEATURE-STRESS.md">FEATURE-STRESS.md</a>. Sequence: 24 h pinnacle → 1 h voice+features → feature stress proof → <strong>speed test after</strong>. Full design: <a href="VOICE-STRESS.md">VOICE-STRESS.md</a>.</p>
 <table>
 <tr><th>Stage timed per ask</th><th>What it proves</th></tr>
 <tr><td>Wake-match</td><td>“Hey Jarvis” detection processing</td></tr>
@@ -91,14 +92,14 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <tr><td><strong>Pinnacle v2 15-min proof</strong> (scored, slow ramp)</td><td>2026-12-24 20:11–20:26</td><td><strong>959 / 0</strong></td><td>198 ms</td><td>715 ms</td><td><strong>64%</strong></td></tr>
 <tr><td>Pinnacle v1 attempts 1–3</td><td>2026-12-24 ~20:04–20:08</td><td>script bugs</td><td>—</td><td>—</td><td class="fail">FAILED, published</td></tr>
 <tr><td><strong>Pinnacle v2 ultimate 24-hour FINAL</strong></td><td>2026-12-24 21:50 → 12-25 ~21:50</td><td><strong>101,593 / 0</strong></td><td><strong>197 ms</strong></td><td><strong>745 ms</strong></td><td><strong>66.8%</strong></td></tr>
-<tr><td><strong>Hey Jarvis voice stress 1-hour (all 20 features)</strong></td><td><strong>next, now</strong></td><td><strong>queued</strong></td><td>per-stage p50</td><td>per-stage p95</td><td>gate ≥ 90%</td></tr>
+<tr><td><strong>Hey Jarvis voice stress 1-hour FINAL (all 20 features)</strong></td><td>2026-12-25 21:52–~22:52</td><td><strong>770 / 0</strong></td><td><strong>proxy 736 ms</strong></td><td><strong>proxy 905 ms</strong></td><td><strong>68.8%</strong></td></tr>
 <tr><td><strong>Feature stress (all 20, deep probes)</strong></td><td><strong>after voice 1 h</strong></td><td><strong>queued</strong></td><td>per-feature</td><td>per-feature</td><td>published as-is</td></tr>
 <tr><td><strong>Speed test re-score</strong></td><td><strong>after feature stress</strong></td><td><strong>queued</strong></td><td>TTFT/tok/s</td><td>tokens/Wh</td><td>vs anchors</td></tr>
 </table>
 <p>Also in the full log: mock stress 8,252/0 (gateway only, labelled mock), 60-ask GPU stress 60/0 at median 179 ms, and a real-time spot test where price OCR dropped "$5" — the failure that drove the P0 fixes.</p>
 <h3>Plain English</h3>
 <p>Asked all night, never crashed, never slowed, never overheated — GPU 52–58 °C, VRAM ~3.2/6 GB, abliterated Qwen3.5-2B resident on the GPU, speed first. Then scored properly: 959 questions in 15 minutes, half answered in 0.2 seconds, <strong>64% correct</strong> — perfect memory and JSON (100%), good at reading prices (84%) and labels (90%), weak Hindi/Gujarati translation (4%) and unit conversions (12%). Speed proven; brains need training, and the gaps are printed, not buried.</p>
-<p>The three failed v1 attempts were PowerShell harness bugs — the model stayed healthy (54 requests, 0 errors). Published anyway, reviewed daily, so the same mistake never ships twice. 24-hour FINAL in: 101,593/0, 66.8%, weak translation/bench/document named. Next: 1h voice+features, feature stress, speed test, train all night, then real-life 24/7 stress (<a href="REAL-LIFE-STRESS.md">design</a>), then glasses hardware proof.</p>
+<p>The three failed v1 attempts were PowerShell harness bugs — the model stayed healthy (54 requests, 0 errors). Published anyway, reviewed daily, so the same mistake never ships twice. 24-hour FINAL in: 101,593/0, 66.8%, weak translation/bench/document named. Voice 1h FINAL in: 770/0, 68.8%, proxy 736/905 ms, stop 46/49 ms, gates named. Next: feature stress, speed test, train all night, then real-life 24/7 stress (<a href="REAL-LIFE-STRESS.md">design</a>), then glasses hardware proof.</p>
 
 <h2>Training month — nightly LoRA for one month</h2>
 <p>After the 1-hour voice stress: train all night, then <strong>nightly LoRA for one month</strong> on the resident abliterated Qwen3.5-2B — no downloads, no other model, adapters on D drive, resident model untouched, no swap without gates + HgX's word. Full programme: <a href="TRAINING-MONTH.md">TRAINING-MONTH.md</a> · kit/settings: <a href="TRAINING.md">TRAINING.md</a>.</p>
@@ -124,13 +125,13 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <h3>🔨 Working on now</h3>
 <ul>
 <li><strong>Pinnacle 24-hour stress FINAL</strong> — 101,593 asks / 0 fails / 0 skipped, 66.8% accuracy, median 197 ms, p95 745 ms, max 6,612 ms, 99,604 unique prompts, GPU 55 °C / 45 W final (86.5 °C peak), 1,262.6 Wh, triple-verified per-category</li>
-<li><strong>Hey Jarvis 1-hour voice stress queued next</strong> — all 20 audited features round-robin, wake → response → stop, ms by ms, GPU temp/power/VRAM; then feature stress proof, then speed test</li>
+<li><strong>Hey Jarvis 1-hour voice stress FINAL</strong> — 770/0, 68.8%, 0 false wakes, proxy 736/905 ms, stop 46/49 ms, GPU 43.9 °C / 34.87 W, triple-verified; then feature stress proof, then speed test</li>
 <li><strong>Training kit v2</strong> — 9,633 examples, speed-first short answers, targeting translation / bench / document weak spots; waits for the GPU, no swap without eval gate</li>
 <li>Daily failures review — GitHub failures memorized so they never repeat</li>
 </ul>
 <h3>🔭 Future</h3>
 <ul>
-<li>Publish voice-stress final; LoRA train + eval gate ≥75% before any model swap</li>
+<li>Feature stress proof + speed test re-score; LoRA train + eval gate ≥75% before any model swap</li>
 <li>P0 Acer re-proof: price-OCR exactness, vision p95, cold-reboot boot button</li>
 <li>Physical Halo pairing, HUD, voice loop when glasses land; Flutter/Xcode/Watch compile proof</li>
 <li>Local STT/TTS, embeddings/MCP memory, miniapp templates, offline phone tier, CI proof matrix</li>
@@ -139,7 +140,7 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <h2>⭐ MAIN FOCUS: Platforms — app for all, updated simultaneously</h2><p>Windows · Linux · macOS · iOS/iPad · Android · ARM64 · Raspberry Pi · Steam Deck · ChromeOS · Wear OS · tvOS · visionOS · FreeBSD = 13 platforms, an app for each, same version. Update one = update all 13 same commit, parity-gated. <a href="ALL-PLATFORMS-APP.md">All-platforms app</a>. Honest proof: Windows gateway Acer-proven; other compiles pending.</p>
 <h2>Proven, not promised</h2>
 <ul><li><a href="LATENCY-MS.md">Voice latency — worked out to the millisecond</a></li>
-<li><a href="VOICE-STRESS.md">Hey Jarvis voice stress — 1 hour, ms by ms, all 20 features, queued next</a></li>
+<li><a href="VOICE-STRESS.md">Hey Jarvis voice stress — 1 hour FINAL 770/0 · 68.8%, ms by ms, all 20 features</a></li>
 <li><a href="FEATURE-STRESS.md">Feature stress — all 20 audited features, probe classes + gates</a></li>
 <li><a href="ENERGY.md">Token/Energy — key pillar, formulas + measured table</a></li>
 <li><a href="STRESS-LOG.md">Stress log — every run, failures included</a></li>

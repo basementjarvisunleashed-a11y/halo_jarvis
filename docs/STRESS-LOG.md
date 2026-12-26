@@ -176,3 +176,41 @@ Triple-verified: per-category denominators sum to exactly 101,593; correct 67,82
 | vision-price | 17,067/19,883 | 85.8% |
 
 GPU: 55-57C final (peak 86.5C afternoon, fans max, CPU 81C), power 45W final, VRAM ~3.3/6.0 GiB, energy 1,262.6 Wh monitor-cumulative (~12.4 Wh/1,000 asks, ~80.5 asks/Wh), decode 121-125 tok/s, first token 108ms final monitor. No fails, no degradation: median held 194-197ms all day; p95 drifted 711→745ms during hot afternoon, accuracy rose 64% (15-min proof) → 66.8% (24h). Weak spots unchanged and named: translation, bench-unit, document, family-time — training month targets exactly these. Next: 1h Hey Jarvis voice+features stress, feature stress, speed test, then train all night / training month.
+
+
+## Hey Jarvis voice stress 1-hour — FINAL (2026-12-25 21:52:23 → ~22:52 ET)
+
+**DONE asks 770 fails 0 accuracy 68.8% false-wakes 0** · seed 1798235542 · log `D:\halo-voice-stress.csv` · TTS proxy: True (Windows SAPI, labelled)
+
+Triple-verified: (1) per-feature denominators sum to exactly 770 (10 features x 39 + 10 x 38); (2) correct 530/770 = 68.83% -> 68.8%; (3) final checkpoint 720 asks at 22:49:00 + 50 asks = DONE 770.
+
+Stages p50/p95: wake-match 0/0ms · TTFT 394/500ms · first clause 465/576ms · TTS-start 0/0ms · barge-in stop 46/49ms · **proxy-total (endpoint+clause+TTS-start, Acer proxy) 736/905ms**.
+Ramp checkpoints: warm 60 asks 70% proxy 894/986ms GPU 45.3C 34.14W; rev 240 asks 67.5% proxy 811/957ms; full 720 asks 68.9% proxy 738/909ms stop p95 48ms.
+GPU final: **43.9C, 34.87W, 3,373 MiB VRAM**.
+
+Honest gates: 0 fails PASS · 0 false wakes PASS · stop p95 49 <= 250ms PASS · TTFT p95 500 > 250ms FAIL · proxy-total p95 905 > 900ms FAIL (marginal, 5ms) · accuracy 68.8% < 90% FAIL. Published as-is; training month targets the weak features.
+
+| Feature | Correct | Accuracy |
+|---|---:|---:|
+| ask-memory | 39/39 | 100.0% |
+| make-miniapp | 39/39 | 100.0% |
+| play-narrative | 39/39 | 100.0% |
+| phone-mode | 0/39 | 0.0% |
+| ble-lua-card | 39/39 | 100.0% |
+| mic-lc3-aec | 39/39 | 100.0% |
+| camera-vision | 39/39 | 100.0% |
+| firmware-ota | 1/39 | 2.6% |
+| wake-vad-stt-tts | 0/39 | 0.0% |
+| map-compass | 19/39 | 48.7% |
+| notifications-ancs | 38/38 | 100.0% |
+| teleprompter | 38/38 | 100.0% |
+| translation | 0/38 | 0.0% |
+| notes-transcription | 38/38 | 100.0% |
+| pixel-avatar | 38/38 | 100.0% |
+| miniapp-tuner-photo | 33/38 | 86.8% |
+| video-pebble | 23/38 | 60.5% |
+| battery-sensors | 27/38 | 71.1% |
+| ar-studio-sdk | 4/38 | 10.5% |
+| subscription-rejected | 37/38 | 97.4% |
+
+Weak named: phone-mode 0/39, wake-vad-stt-tts 0/39, translation 0/38, firmware-ota 1/39 (2.6%), ar-studio-sdk 4/38 (10.5%), map-compass 19/39 (48.7%). Perfect 100%: ask-memory, make-miniapp, play-narrative, ble-lua-card, mic-lc3-aec, camera-vision, notifications-ancs, teleprompter, notes-transcription, pixel-avatar. Honest limits: Acer-measured stages, SAPI TTS proxy; iPhone/Halo mic, BLE, Apple STT/TTS remain BUDGET until hardware proof; several weak rows are probe-expectation/sim classes, not live hardware. Next: feature stress proof, then speed test re-score, then train all night / training month.
