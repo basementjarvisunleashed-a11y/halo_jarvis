@@ -1,0 +1,30 @@
+{
+  "seed": 20261226,
+  "system_prompt": "You are Jarvis. Answer in one or two short sentences. Be precise and dry.",
+  "train": 7200,
+  "val": 800,
+  "total": 8000,
+  "train_by_category": {
+    "family-time": 1710,
+    "bench-unit": 2340,
+    "document": 1710,
+    "price-compare": 720,
+    "memory-json": 720
+  },
+  "val_by_category": {
+    "memory-json": 80,
+    "family-time": 190,
+    "bench-unit": 260,
+    "price-compare": 80,
+    "document": 190
+  },
+  "deduped_against": [
+    "train.jsonl",
+    "val.jsonl"
+  ],
+  "format": "messages JSONL",
+  "sha256": {
+    "train-hard-v3.jsonl": "935dd54d309176f3b19164e307041731a5205f5ae5505025adca19e15b33a0c2",
+    "val-hard-v3.jsonl": "69090b06c6142ab0ffb55b9f880cfd31029c088d7768f68d9468bbe1a2c0c2d7"
+  }
+}
