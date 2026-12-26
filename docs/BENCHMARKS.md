@@ -112,3 +112,29 @@ Triple-verified: per-category denominators sum to exactly 101,593; correct 67,82
 | vision-price | 17,067/19,883 | 85.8% |
 
 GPU: 55-57C final (peak 86.5C afternoon, fans max, CPU 81C), power 45W final, VRAM ~3.3/6.0 GiB, energy 1,262.6 Wh monitor-cumulative (~12.4 Wh/1,000 asks, ~80.5 asks/Wh), decode 121-125 tok/s, first token 108ms final monitor. No fails, no degradation: median held 194-197ms all day; p95 drifted 711→745ms during hot afternoon, accuracy rose 64% (15-min proof) → 66.8% (24h). Weak spots unchanged and named: translation, bench-unit, document, family-time — training month targets exactly these. Next: 1h Hey Jarvis voice+features stress, feature stress, speed test, then train all night / training month.
+
+## Trained-model pinnacle 15-min FINAL (2026-12-26 18:13:08 ET)
+
+**DONE asks 880 fails 0 skipped 0 accuracy 83.6% median 260ms p95 828ms max 944ms unique-prompts 865** · seed 1798308788 · log `D:\halo-pinnacle-stress.csv` · loaded LoRA model proof only — no resident-model swap claimed.
+
+Triple-verified: (1) per-category denominators sum to exactly 880; (2) correct 736/880 = 83.64% -> 83.6%; (3) checkpoints 240 -> 480 -> 720 asks, then 720 + 160 = DONE 880.
+
+Ramp checkpoints: 240 asks 82.9% median 269ms p95 823ms GPU 67.2C 3,722MiB; 480 asks 84.2% median 262ms p95 828ms GPU 69.0C 3,827MiB; 720 asks 83.3% median 260ms p95 828ms GPU 70.1C 3,819MiB. GPU final reported 70.1C, 3,819 MiB VRAM (power not in DONE line).
+
+| Category | Correct | Accuracy | 24h baseline |
+|---|---:|---:|---:|
+| ambiguous | 5/5 | 100% | 100% |
+| bench-unit | 71/76 | 93.4% | 12.3% |
+| document | 18/71 | 25.4% | 38.5% |
+| errand-price | 74/75 | 98.7% | 70.4% |
+| family-time | 63/88 | 71.6% | 45.8% |
+| geography | 0/1 | 0% | 0% |
+| json | 64/64 | 100% | 100% |
+| math | 130/133 | 97.7% | 70.4% |
+| memory | 15/15 | 100% | 100% |
+| reasoning | 77/101 | 76.2% | 70.2% |
+| translation | 17/24 | 70.8% | 0/24 (0%) |
+| vision-label | 69/79 | 87.3% | 91.7% |
+| vision-price | 133/148 | 89.9% | 85.8% |
+
+Vs 24h baseline (101,593/0, 66.8%, median 197ms, p95 745ms): accuracy +16.8 points; bench-unit 12.3% -> 93.4%, translation 0/24 -> 17/24 (70.8%), family-time 45.8% -> 71.6%. Honest regressions/fails: document 38.5% -> 25.4% (regressed); median 260ms vs gate <=250ms FAIL by 10ms; p95 828ms vs gate <=800ms FAIL by 28ms. Accuracy gate >=75% PASS. Speed bought accuracy here — not a graduation/swap claim; longer eval + speed/energy re-score still owed, swap only on HgX word.

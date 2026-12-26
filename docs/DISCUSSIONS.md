@@ -17,3 +17,7 @@ DONE 101,593/0/0 skipped, median 197ms, p95 745ms, max 6,612ms, 99,604 unique, G
 ## Hey Jarvis voice 1h FINAL — 770 asks, 0 fails, 68.8%
 
 DONE 770/0, 0 false wakes, TTFT 394/500ms, clause 465/576ms, stop 46/49ms, proxy-total 736/905ms, GPU 43.9C/34.87W/3,373MiB, seed 1798235542. Triple-verified per-feature in STRESS-LOG.md (asks sum 770; 530/770=68.8%; checkpoint 720+50). Gates honest: fails/false-wakes/stop PASS; TTFT p95, proxy p95 (905>900 marginal), accuracy <90% FAIL. Weak: phone-mode/wake/translation 0%, firmware-ota 2.6%, ar-studio-sdk 10.5%. Next: feature stress, speed test, train all night / training month. Comment/discuss on GitHub Discussions.
+
+## Trained-model pinnacle 15-min FINAL — 880 asks, 0 fails, 83.6%
+
+DONE 880/0/0 skipped, median 260ms, p95 828ms, max 944ms, 865 unique, GPU 70.1C/3,819MiB, seed 1798308788. Triple-verified: denominators sum 880; 736/880=83.6%; checkpoints 720+160=880. Vs 24h baseline 66.8%/197/745ms: bench-unit 12.3->93.4%, translation 0/24->70.8%, family-time 45.8->71.6%. Honest: document regressed 38.5->25.4%; median gate <=250 FAIL by 10ms, p95 <=800 FAIL by 28ms; accuracy >=75 PASS. Loaded LoRA proof only, no swap claim. Comment/discuss on GitHub Discussions.

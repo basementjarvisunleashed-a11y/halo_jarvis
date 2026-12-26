@@ -14,6 +14,7 @@
 [![Energy](https://img.shields.io/badge/token%2Fenergy-6186_tokens%2FWh_-_82_asks%2FWh-yellow)](docs/ENERGY.md)
 [![Voice latency](https://img.shields.io/badge/voice_latency-810ms_p50_budget-blue)](docs/LATENCY-MS.md)
 [![Voice stress](https://img.shields.io/badge/Hey_Jarvis_voice_1h-770_asks_0_fails_68.8%25-green)](docs/STRESS-LOG.md)
+[![Trained pinnacle](https://img.shields.io/badge/trained_LoRA_pinnacle_15min-880_asks_0_fails_83.6%25-green)](docs/STRESS-LOG.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
@@ -166,6 +167,19 @@ STT/TTS stay BUDGET in [docs/LATENCY-MS.md](docs/LATENCY-MS.md)
 until hardware proof. 15-minute proof first, then the full hour;
 the DONE line gets published whatever it says.
 
+## Trained model — pinnacle 15-min FINAL: 880/0, 83.6%
+
+**FINAL (2026-12-26 18:13:08 ET): 880 asks / 0 fails / 0 skipped,
+83.6% accuracy, median 260 ms, p95 828 ms, max 944 ms, 865 unique,
+GPU 70.1 °C / 3,819 MiB**, seed 1798308788. Triple-verified:
+denominators sum to 880; correct 736/880 = 83.6%; checkpoints
+720 + 160 = 880. Vs 24 h baseline 66.8% / 197 / 745 ms: bench-unit
+12.3% → 93.4%, translation 0/24 → 70.8%, family-time 45.8% → 71.6%.
+Honest: document regressed 38.5% → 25.4%; accuracy gate ≥75% ✅,
+median ≤250 ms ❌ by 10 ms, p95 ≤800 ms ❌ by 28 ms. Loaded LoRA
+proof only — no resident swap claimed. Full table:
+[docs/STRESS-LOG.md](docs/STRESS-LOG.md).
+
 ## Stress tests — all of them, failures included
 
 Every stress run, chronological, 100% transparent. Full log:
@@ -182,6 +196,7 @@ Every stress run, chronological, 100% transparent. Full log:
 | Pinnacle v1 attempts 1–3 | 2026-12-24 ~20:04–20:08 | script bugs | — | — | **FAILED, published** |
 | **Pinnacle v2 ultimate 24-hour FINAL** | 2026-12-24 21:50 → 12-25 ~21:50 | **101,593 / 0** | **197 ms** | **745 ms** | **66.8%** |
 | **Hey Jarvis voice stress 1-hour FINAL (all 20 features)** | 2026-12-25 21:52–~22:52 | **770 / 0** | **proxy 736 ms** | **proxy 905 ms** | **68.8%** |
+| **Trained-model (loaded LoRA) pinnacle 15-min FINAL** | 2026-12-26 18:13 | **880 / 0** | **260 ms** | **828 ms** | **83.6%** |
 | **Feature stress (all 20, deep probes)** | **after voice 1 h** | **queued** | **per-feature** | **per-feature** | **published as-is** |
 | **Speed test re-score** | **after feature stress** | **queued** | **TTFT/tok/s** | **tokens/Wh** | **vs anchors** |
 
