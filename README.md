@@ -19,7 +19,7 @@
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
 [Benchmarks](docs/BENCHMARKS.md) · [Epic features](docs/EPIC-FEATURES.md) ·
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
-[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Feature stress — all 20](docs/FEATURE-STRESS.md) · [Roadmap](docs/ROADMAP.md) · [⭐ All-Platforms App — MAIN FOCUS](docs/ALL-PLATFORMS-APP.md) · [Halo Functionality Audit](docs/HALO-FUNCTIONALITY-AUDIT.md)**
+[Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Feature stress — all 20](docs/FEATURE-STRESS.md) · [Roadmap](docs/ROADMAP.md) · [Training Month](docs/TRAINING-MONTH.md) · [⭐ All-Platforms App — MAIN FOCUS](docs/ALL-PLATFORMS-APP.md) · [Halo Functionality Audit](docs/HALO-FUNCTIONALITY-AUDIT.md)**
 
 | 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
 |---|---|---|---|
@@ -76,6 +76,26 @@ Pinnacle 24-hour checkpoint (2026-12-25 12:41 ET): 62,640 asks / 0 fails,
 **≈ 6,186 tokens/Wh · ≈ 8.2 ms/token · ≈ 12.2 Wh per 1,000 asks ·
 ≈ 82 asks/Wh**. Plain English: about 82 questions per watt-hour.
 GPU-only, monitor-reported scope, limits named in the doc.
+
+## Training month — train the model for the next month, nightly
+
+HgX order 2026-12-25: after the 1-hour voice stress, train all night,
+then **nightly LoRA for one month** on the resident abliterated
+Qwen3.5-2B — no downloads, no other model, adapters on D drive,
+resident GGUF untouched, no swap without gates + his word. Full
+programme: **[docs/TRAINING-MONTH.md](docs/TRAINING-MONTH.md)** ·
+kit/settings: [docs/TRAINING.md](docs/TRAINING.md).
+
+Week 1 weak-spot repair (translation 4.2%, bench-unit 11.5%, document
+37.7%, family-time 43.8% vs 64% overall baseline) → week 2 voice/HUD
+manners → week 3 memory/tools/modes → week 4 hardening + graduation.
+Weekly eval, same harness: pinnacle 15-min proof + speed re-score +
+energy re-score, published pass or fail. **Gates:** 0 fails, accuracy
+≥75%, median ≤250 ms, p95 ≤800 ms, TTFT ≤100 ms, decode ≥110 tok/s,
+≥5,500 tokens/Wh, ≥70 asks/Wh, ≤15 Wh per 1,000 asks, OCR 5/5 —
+accuracy bought with speed or energy is a fail. Nightly log with GPU
+°C / W / VRAM / Wh; failures published, resident model stays until
+graduation gates + 24 h pinnacle + HgX's explicit word.
 
 ## Voice latency — worked out to the millisecond
 

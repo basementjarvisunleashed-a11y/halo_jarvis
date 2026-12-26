@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.95rem}
 th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid #eee;vertical-align:top}
 th{font-weight:600}.fail{color:#b00020;font-weight:600}
 </style></head><body>
-<nav><b>HALO JARVIS</b><span><a href="ALL-PLATFORMS-APP.md"><strong>⭐ All Platforms</strong></a><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="LATENCY-MS.md">Voice latency</a><a href="VOICE-STRESS.md">Voice stress</a><a href="FEATURE-STRESS.md">Feature stress — all 20</a><a href="STRESS-LOG.md">Stress tests</a><a href="ROADMAP.md">Roadmap</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
+<nav><b>HALO JARVIS</b><span><a href="ALL-PLATFORMS-APP.md"><strong>⭐ All Platforms</strong></a><a href="DEVELOPERS.md">Developers</a><a href="ENERGY.md">Token/Energy</a><a href="LATENCY-MS.md">Voice latency</a><a href="VOICE-STRESS.md">Voice stress</a><a href="FEATURE-STRESS.md">Feature stress — all 20</a><a href="STRESS-LOG.md">Stress tests</a><a href="TRAINING-MONTH.md">Training Month</a><a href="ROADMAP.md">Roadmap</a><a href="BENCHMARKS.md">Benchmarks</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions">Community</a><a href="https://github.com/basementjarvisunleashed-a11y/halo_jarvis">GitHub</a></span></nav>
 <main>
 <p class="sub">⭐ MAIN FOCUS: One app. Every platform. Updated all at once.</p>
 <h1>13 platforms. One app.<br>Updated all at once.</h1><p class="sub"><strong>Windows · Linux · macOS · iOS · iPad · Apple Watch · Android · ARM64 · Raspberry Pi · Steam Deck · ChromeOS · Wear OS · tvOS · visionOS · FreeBSD.</strong> Update one = update ALL 13 in the same commit, parity-gated (PARITY OK, v0.4.0). Same 100 Tools, same “Hey Jarvis”, same memory everywhere — brain on your own GPU. <a href="ALL-PLATFORMS-APP.md">All-platforms app →</a></p><h1 style="font-size:2rem">Build on Halo. Think on your own GPU.</h1>
@@ -100,6 +100,16 @@ th{font-weight:600}.fail{color:#b00020;font-weight:600}
 <p>Asked all night, never crashed, never slowed, never overheated — GPU 52–58 °C, VRAM ~3.2/6 GB, abliterated Qwen3.5-2B resident on the GPU, speed first. Then scored properly: 959 questions in 15 minutes, half answered in 0.2 seconds, <strong>64% correct</strong> — perfect memory and JSON (100%), good at reading prices (84%) and labels (90%), weak Hindi/Gujarati translation (4%) and unit conversions (12%). Speed proven; brains need training, and the gaps are printed, not buried.</p>
 <p>The three failed v1 attempts were PowerShell harness bugs — the model stayed healthy (54 requests, 0 errors). Published anyway, reviewed daily, so the same mistake never ships twice. Next: pinnacle 24-hour, then real-life 24/7 stress (<a href="REAL-LIFE-STRESS.md">design</a>), then glasses hardware proof.</p>
 
+<h2>Training month — nightly LoRA for one month</h2>
+<p>After the 1-hour voice stress: train all night, then <strong>nightly LoRA for one month</strong> on the resident abliterated Qwen3.5-2B — no downloads, no other model, adapters on D drive, resident model untouched, no swap without gates + HgX's word. Full programme: <a href="TRAINING-MONTH.md">TRAINING-MONTH.md</a> · kit/settings: <a href="TRAINING.md">TRAINING.md</a>.</p>
+<table>
+<tr><th>Week</th><th>Theme</th><th>Eval focus</th></tr>
+<tr><td>1</td><td>Weak-spot repair</td><td>Translation / bench-unit / document / family-time</td></tr>
+<tr><td>2</td><td>Voice + HUD manners</td><td>Voice ms stages, false wakes, answer shape</td></tr>
+<tr><td>3</td><td>Memory, tools, modes</td><td>Memory/JSON/TOOL exactness, veil no-capture</td></tr>
+<tr><td>4</td><td>Hardening + graduation</td><td>Pinnacle + real-life mix, graduation gate</td></tr>
+</table>
+<p><strong>Weekly gates (speed + energy are pass/fail):</strong> 0 fails · accuracy ≥75% (baseline 64%) · median ≤250 ms · p95 ≤800 ms · TTFT ≤100 ms · decode ≥110 tok/s · ≥5,500 tokens/Wh · ≥70 asks/Wh · ≤15 Wh per 1,000 asks · OCR 5/5. Accuracy bought with speed or energy is a fail. Nightly log with GPU °C / W / VRAM / Wh, weekly tables published pass or fail.</p>
 <h2>Roadmap — solved / working on now / future</h2>
 <p>Entire roadmap: <a href="ROADMAP.md">ROADMAP.md</a> — pillars (speed, token/energy, accuracy, sovereignty, transparency), proof gates, hardware, product, and the never list.</p>
 <h3>✅ Solved / proven</h3>
