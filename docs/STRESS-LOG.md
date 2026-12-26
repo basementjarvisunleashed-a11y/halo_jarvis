@@ -149,3 +149,6 @@ community. Sequence: 24h pinnacle (running) -> 1h voice+features
 (TTFT/tok/s/tokens-per-Wh vs anchors). GPU temp/power/VRAM at every
 summary. Not yet run: first Acer proof is the proof; DONE lines
 published whatever they say.
+
+## 24h checkpoint 2026-12-25 21:42 ET
+101,040 asks 0 fails accuracy 66.8% median 197ms p95 745ms GPU 55C power 45W VRAM 3.3/6.0 energy 1262.6Wh tok/s 121-125 first token 108ms. CPU 81C fans max. Finish ~21:50 ET.
