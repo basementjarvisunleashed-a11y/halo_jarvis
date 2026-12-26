@@ -136,3 +136,124 @@ roman-transliteration Hindi/Gujarati in the kit-v2 style, not native
 script; run-1 loss/ETA beyond step 3, final loss, wall time, and
 training Wh are **unmeasured until the run lands** and will be
 published then, pass or fail.
+
+## Capability curriculum — "train the model to be the best of ur capability"
+
+HgX order (2026-12-26 00:32 ET). This is the full curriculum for the
+30-night programme ([TRAINING-MONTH.md](TRAINING-MONTH.md) holds the
+calendar and weekly gates; this section holds the nightly method and
+the measurable targets). No hype: every claim below is a number that
+gets published, pass or fail.
+
+### The nightly cycle (every night, same loop)
+
+1. **Train** — one LoRA run on that night's dataset, resident
+   abliterated 2B only, adapter saved separately on D drive
+   (`D:\halo-training\adapter-YYYYMMDD\`), resident GGUF untouched.
+   Never train while stress or serving holds the GPU.
+2. **Eval** — export/merge to a separate Q4_K_M GGUF, load
+   temporarily, score against **both** held-out sets (`val.jsonl`,
+   963, and `val-hard-v3.jsonl`, 800) plus the pinnacle 15-min proof.
+   Neither val set is ever trained on.
+3. **Failure mining** — every wrong answer is logged by category with
+   the prompt, the model's answer, and the correct answer. The
+   failure list, not intuition, decides tomorrow's dataset.
+4. **Next dataset weighted to failures** — fresh generated variants
+   concentrated in the categories that failed, in proportion to
+   their failure counts, plus a small anti-forgetting slice of the
+   strong categories. New numbers, new names, new phrasings — never
+   repeats of tonight's rows, never val rows.
+5. **Publish** — steps, wall time, start/end loss, per-category
+   accuracy, median/p95 ms, TTFT, tok/s, GPU °C / W / VRAM, Wh,
+   and the failures, on GitHub the same night. A failed night is
+   published as a failed night.
+
+### Category targets (from the 2026-12-25 24-hour stress)
+
+Baseline: 101,593 asks, 66.8% overall, median 197 ms, p95 745 ms.
+Bars ratchet only upward; a category that misses keeps its weight in
+the next dataset until it passes.
+
+| Category | Dec 25 baseline | Gate | Stretch (week 4) |
+|---|---:|---:|---:|
+| Overall | 66.8% | ≥ 75% | ≥ 85% |
+| Translation (Hindi/Gujarati) | 0/24 (0%) | ≥ 50% | ≥ 75% |
+| Bench-unit | 12.3% | ≥ 50% | ≥ 75% |
+| Document | 38.5% | ≥ 60% | ≥ 80% |
+| Family-time | 45.8% | ≥ 65% | ≥ 85% |
+| Vision-price (no regression) | 85.8% | ≥ 84% | ≥ 90% |
+| Vision-label (no regression) | 91.7% | ≥ 90% | ≥ 95% |
+| Memory/JSON (no regression) | 100% | 100% | 100% |
+| Fails | 0 | 0 | 0 |
+
+Curriculum order follows the failure weight: translation and
+bench-unit first (hard-v3 is already weighted there), then document
+and family-time, then voice/HUD manners (week 2), memory/tools/modes
+(week 3), hardening and real-life mixes (week 4) — per
+[TRAINING-MONTH.md](TRAINING-MONTH.md).
+
+### Speed guardrails (accuracy bought with speed is a fail)
+
+Re-measured after **every** adapter, same harness, published beside
+the accuracy:
+
+- Median complete answer **≤ 250 ms**, p95 **≤ 800 ms**
+  (baseline 197 / 745 ms).
+- TTFT median **≤ 100 ms** (baseline ~74 ms direct).
+- Decode **≥ 110 tok/s** (baseline 122–134 tok/s).
+- Energy: **≥ 5,500 tokens/Wh**, **≥ 70 asks/Wh**,
+  **≤ 15 Wh per 1,000 asks** (baselines ≈6,186 / ≈82 / ≈12.2).
+- GPU temp/power/VRAM recorded at every eval; sustained temp
+  **≤ 75 °C** during eval.
+- Short answers are part of the training: ≤55 chars typical, HUD
+  ≤26, one sentence, 64-token cap. Fewer tokens out = fewer ms and
+  fewer watt-hours per answer.
+- **No adapter swaps in** without the full gate (≥75% overall,
+  per-category bars, speed/energy bars, OCR 5/5, 0 fails) **and
+  HgX's explicit word**. Rollback is always one reload of the
+  untouched resident GGUF.
+
+### Dataset quality rules (every night, no exceptions)
+
+- **Computed/verified answers only.** Arithmetic, conversions, time,
+  extraction, and dictionary-composed translation. No
+  model-generated answers, no hand-typed guesses.
+- **Dedupe against both val sets and all prior training sets.**
+  Zero prompt overlap, checked by script before the night runs.
+- **No val contamination, ever.** Val rows are never trained on,
+  never paraphrased into training rows, never used for failure
+  mining beyond their category score.
+- **Fresh variants each night.** New values/names/phrasings from the
+  deterministic generators (seeded, manifest + SHA-256 published
+  before the night that trains on them), weighted to mined
+  failures — not repeats, which only teach memorisation.
+- **Independent verification** before training: a separate script
+  recomputes answers from prompt text alone (hard-v3:
+  `training/verify_hard_v3.py`, 4,121 recomputed, fails=0) and
+  checks JSON validity, duplicates, and overlap.
+- No secrets, no personal data, no screenshots in any dataset.
+
+### Honest limits of a 2B on an RTX 2060
+
+What training **can** fix, measurably: answer format and brevity,
+unit-conversion procedure, document field extraction, schedule
+arithmetic patterns, Hindi/Gujarati everyday vocabulary and sentence
+shapes, exact JSON/`TOOL:` output, HUD-length answers, and saying
+"uncertain" instead of guessing. These are exactly the categories
+that failed on Dec 25, and they are trainable.
+
+What training **cannot** fix: the vision encoder (language LoRA does
+not touch it — OCR stays the 640px Acer gate), STT/TTS quality, BLE
+pairing, microphone acoustics, or the physics of 6 GB VRAM (run 1
+offloads 15/24 layers to system RAM; that is why it runs at
+0.06 steps/s). A 2B also has a hard ceiling on multi-step reasoning
+and world knowledge: LoRA can make it precise, fast, and honest
+about uncertainty — it cannot make it a frontier model, and this
+programme does not claim otherwise. Where the 2B cannot know, the
+trained behaviour is a tool call or an honest "uncertain", never a
+confident guess.
+
+"Best of capability" therefore means, concretely: every trainable
+category at or above its gate, speed and energy bars held, failures
+published and shrinking night over night, and the resident model
+only ever replaced by proof plus HgX's word.
