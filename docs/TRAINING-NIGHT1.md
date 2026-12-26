@@ -90,18 +90,24 @@ run 1 lands and is evaluated.
 `training/data/manifest-hard-v3.json` (counts + SHA-256).
 
 Weighted at the measured weak spots (24-hour pinnacle, 2026-12-25:
-101,593 asks, 66.8%; translation 0/24, bench-unit 12.3%, document
-38.5%, family-time 45.8%; memory/JSON 100%, vision-label 91.7%,
-vision-price 85.8%):
+101,593 asks, 66.8%; bench-unit 12.3%, document 38.5%, family-time
+45.8%; memory/JSON 100%, vision-label 91.7%, vision-price 85.8%).
+
+**Hindi/Gujarati removed (HgX order, 2026-12-26 ~00:33 ET: "lets
+forget the hindi and gujurati").** The first hard-v3 cut carried
+2,800 Hindi/Gujarati translation rows; they are gone. That weight is
+redistributed to bench-unit, document, and family-time (and the
+anti-forgetting slices), keeping 8,000 rows total. Future runs do
+not train Hindi/Gujarati. Run 1 above is recorded as-run on kit v2
+unchanged — history is not rewritten.
 
 | Category | Train | Val |
 |---|---:|---:|
-| translation (Hindi/Gujarati) | 2,520 | 280 |
-| bench-unit | 1,440 | 160 |
-| document | 1,080 | 120 |
-| family-time | 1,080 | 120 |
-| price-compare (anti-forgetting) | 540 | 60 |
-| memory-json (anti-forgetting) | 540 | 60 |
+| bench-unit | 2,340 | 260 |
+| document | 1,710 | 190 |
+| family-time | 1,710 | 190 |
+| price-compare (anti-forgetting) | 720 | 80 |
+| memory-json (anti-forgetting) | 720 | 80 |
 | **Total** | **7,200** | **800** |
 
 How answers are verified — no hand-typed guesses, no model-generated
@@ -111,17 +117,12 @@ answers:
   answer, document total/discount/tax, family-time leave-by/date/
   duration/gap/age, and price comparison is calculated by the
   generator from the same numbers printed in the prompt.
-- **Dictionary-composed:** translation rows compose fixed
-  Hindi/Gujarati dictionaries (roman transliteration, same style as
-  kit v2) through sentence templates — need/bring/colour/place/day/
-  counting 1–30, fixed everyday phrases, and reverse
-  transliteration→English rows.
 - **Deduplicated** against `train.jsonl` **and** `val.jsonl` and
   within v3: 8,000 unique prompts, **zero overlap** with either v2
   file, so the v2 val gate stays honest and val-hard-v3 is a second
   untouched holdout.
 - **Independently re-verified** by `training/verify_hard_v3.py`,
-  which parses prompt text alone and recomputes 4,121 answers
+  which parses prompt text alone and recomputes 6,332 answers
   (conversions, temperatures, P=VI, V=IR, F=ma, torque, Wh,
   leave-by, weekday/date arithmetic, durations, gaps, ages, price
   maths, receipt/bill arithmetic, exact-JSON validity), plus JSON
@@ -131,9 +132,10 @@ answers:
   (SHA-256 in the manifest).
 
 Honest limits, unchanged: language LoRA does not train the vision
-encoder (OCR proof stays the 640px Acer gate); translation rows teach
-roman-transliteration Hindi/Gujarati in the kit-v2 style, not native
-script; run-1 loss/ETA beyond step 3, final loss, wall time, and
+encoder (OCR proof stays the 640px Acer gate); Hindi/Gujarati is
+dropped from training per HgX's 2026-12-26 order, so no translation
+improvement is claimed or targeted; run-1 loss/ETA beyond step 3,
+final loss, wall time, and
 training Wh are **unmeasured until the run lands** and will be
 published then, pass or fail.
 
@@ -177,7 +179,6 @@ the next dataset until it passes.
 | Category | Dec 25 baseline | Gate | Stretch (week 4) |
 |---|---:|---:|---:|
 | Overall | 66.8% | ≥ 75% | ≥ 85% |
-| Translation (Hindi/Gujarati) | 0/24 (0%) | ≥ 50% | ≥ 75% |
 | Bench-unit | 12.3% | ≥ 50% | ≥ 75% |
 | Document | 38.5% | ≥ 60% | ≥ 80% |
 | Family-time | 45.8% | ≥ 65% | ≥ 85% |
@@ -186,11 +187,12 @@ the next dataset until it passes.
 | Memory/JSON (no regression) | 100% | 100% | 100% |
 | Fails | 0 | 0 | 0 |
 
-Curriculum order follows the failure weight: translation and
-bench-unit first (hard-v3 is already weighted there), then document
-and family-time, then voice/HUD manners (week 2), memory/tools/modes
-(week 3), hardening and real-life mixes (week 4) — per
-[TRAINING-MONTH.md](TRAINING-MONTH.md).
+Curriculum order follows the failure weight: bench-unit first
+(hard-v3 is already weighted there), then document and family-time,
+then voice/HUD manners (week 2), memory/tools/modes (week 3),
+hardening and real-life mixes (week 4) — per
+[TRAINING-MONTH.md](TRAINING-MONTH.md). Hindi/Gujarati translation
+is out of the curriculum per HgX's 2026-12-26 order.
 
 ### Speed guardrails (accuracy bought with speed is a fail)
 
@@ -216,8 +218,8 @@ the accuracy:
 ### Dataset quality rules (every night, no exceptions)
 
 - **Computed/verified answers only.** Arithmetic, conversions, time,
-  extraction, and dictionary-composed translation. No
-  model-generated answers, no hand-typed guesses.
+  and extraction. No model-generated answers, no hand-typed
+  guesses.
 - **Dedupe against both val sets and all prior training sets.**
   Zero prompt overlap, checked by script before the night runs.
 - **No val contamination, ever.** Val rows are never trained on,
@@ -229,7 +231,7 @@ the accuracy:
   failures — not repeats, which only teach memorisation.
 - **Independent verification** before training: a separate script
   recomputes answers from prompt text alone (hard-v3:
-  `training/verify_hard_v3.py`, 4,121 recomputed, fails=0) and
+  `training/verify_hard_v3.py`, 6,332 recomputed, fails=0) and
   checks JSON validity, duplicates, and overlap.
 - No secrets, no personal data, no screenshots in any dataset.
 
@@ -237,8 +239,8 @@ the accuracy:
 
 What training **can** fix, measurably: answer format and brevity,
 unit-conversion procedure, document field extraction, schedule
-arithmetic patterns, Hindi/Gujarati everyday vocabulary and sentence
-shapes, exact JSON/`TOOL:` output, HUD-length answers, and saying
+arithmetic patterns, exact JSON/`TOOL:` output, HUD-length answers,
+and saying
 "uncertain" instead of guessing. These are exactly the categories
 that failed on Dec 25, and they are trainable.
 

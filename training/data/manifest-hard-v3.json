@@ -5,20 +5,18 @@
   "val": 800,
   "total": 8000,
   "train_by_category": {
-    "document": 1080,
-    "family-time": 1080,
-    "translation": 2520,
-    "memory-json": 540,
-    "bench-unit": 1440,
-    "price-compare": 540
+    "family-time": 1710,
+    "bench-unit": 2340,
+    "document": 1710,
+    "price-compare": 720,
+    "memory-json": 720
   },
   "val_by_category": {
-    "bench-unit": 160,
-    "memory-json": 60,
-    "translation": 280,
-    "document": 120,
-    "family-time": 120,
-    "price-compare": 60
+    "memory-json": 80,
+    "family-time": 190,
+    "bench-unit": 260,
+    "price-compare": 80,
+    "document": 190
   },
   "deduped_against": [
     "train.jsonl",
@@ -26,7 +24,7 @@
   ],
   "format": "messages JSONL",
   "sha256": {
-    "train-hard-v3.jsonl": "df1cffcada195fc676f0708e8452771ae709e9e9ece5c0c80cfc1a910fe087ea",
-    "val-hard-v3.jsonl": "150d84ec0551e53e33e60ee5dc8dba414a849403299115722bc4e9b0c04dd406"
+    "train-hard-v3.jsonl": "935dd54d309176f3b19164e307041731a5205f5ae5505025adca19e15b33a0c2",
+    "val-hard-v3.jsonl": "69090b06c6142ab0ffb55b9f880cfd31029c088d7768f68d9468bbe1a2c0c2d7"
   }
 }

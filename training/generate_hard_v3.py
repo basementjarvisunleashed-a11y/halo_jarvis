@@ -2,14 +2,14 @@
 """Generate hard-category v3 dataset for Halo Jarvis LoRA run 2.
 
 Deterministic (seed 20261226). Targets the weak categories measured in
-the 24-hour pinnacle stress (2026-12-25): translation 0/24, bench-unit
-12.3%, document 38.5%, family-time 45.8%, plus small price-compare and
-memory/JSON slices to prevent forgetting strong categories.
+the 24-hour pinnacle stress (2026-12-25): bench-unit 12.3%, document
+38.5%, family-time 45.8%, plus price-compare and memory/JSON slices
+to prevent forgetting strong categories. Hindi/Gujarati translation
+was removed 2026-12-26 on HgX's order ("lets forget the hindi and
+gujurati"); its weight is redistributed to the categories above.
 
 Every answer is computed by this code (arithmetic, conversions, time,
-extraction) or composed from fixed Hindi/Gujarati dictionaries in the
-same roman-transliteration style as training/data/train.jsonl.
-No model-generated answers. Prompts are deduplicated against
+extraction). No model-generated answers. Prompts are deduplicated against
 train.jsonl AND val.jsonl (val is never trained on) and within v3.
 """
 import json, random, hashlib
@@ -48,159 +48,11 @@ def fmt(x, d=2):
 def money(x):
     return f"${x:.2f}"
 
-TARGETS = {"translation": 2800, "bench-unit": 1600, "document": 1200,
-           "family-time": 1200, "price-compare": 600, "memory-json": 600}
+TARGETS = {"bench-unit": 2600, "document": 1900, "family-time": 1900,
+           "price-compare": 800, "memory-json": 800}
 
-# ---------------- translation (Hindi/Gujarati, roman transliteration) ----
-# (english, hindi, gujarati) nouns — extends the v2 vocabulary.
-nouns = [
-    ("water","paani","paani"),("food","khaana","khaavanu"),("house","ghar","ghar"),
-    ("school","vidyaalay","shaala"),("book","kitaab","chopdi"),("friend","dost","mitra"),
-    ("milk","doodh","doodh"),("tea","chai","chaa"),("car","gaadi","gaadi"),
-    ("road","sadak","rasto"),("city","sheher","sheher"),("market","bazaar","bajaar"),
-    ("shop","dukaan","dukaan"),("phone","phone","phone"),("key","chaabi","chaavi"),
-    ("bag","thaila","theli"),("chair","kursi","khurshi"),("table","mez","table"),
-    ("window","khidki","baari"),("door","darwaaza","darvaajo"),("son","beta","dikro"),
-    ("daughter","beti","dikri"),("mother","maa","baa"),("father","pita","pappa"),
-    ("doctor","doctor","doctor"),("train","train","train"),("money","paisa","paisa"),
-    ("name","naam","naam"),("help","madad","madad"),("village","gaon","gaam"),
-    ("rice","chaawal","chokha"),("bread","roti","rotli"),("apple","seb","safarjan"),
-    ("banana","kela","kela"),("mango","aam","keri"),("sugar","cheeni","khaand"),
-    ("salt","namak","mithu"),("shirt","kameez","khamees"),("shoes","joote","pagarkha"),
-    ("glasses","chashma","chashma"),("watch","ghadi","ghadiyaal"),("pen","kalam","pen"),
-    ("paper","kaagaz","kaagal"),("box","dabba","dabbo"),("bottle","botal","botal"),
-    ("plate","thali","thaali"),("spoon","chammach","chamchi"),("bed","bistar","palang"),
-    ("room","kamra","orodo"),("kitchen","rasoi","rasodu"),("garden","bageecha","bageecho"),
-    ("tree","ped","zaad"),("flower","phool","phool"),("rain","baarish","varsaad"),
-    ("sun","sooraj","sooraj"),("moon","chaand","chandra"),("dog","kutta","kutro"),
-    ("cat","billi","biladi"),("horse","ghoda","ghodo"),("cow","gaay","gaay"),
-    ("bicycle","saikal","saikal"),("bus","bus","bus"),("ticket","ticket","ticket"),
-    ("letter","patra","patra"),("gift","tohfa","bhet"),("toy","khilona","ramkadu"),
-    ("ball","gend","dado"),("game","khel","ramat"),("song","gaana","geet"),
-    ("story","kahaani","vaarta"),("photo","tasveer","photo"),("map","naksha","naksho"),
-]
-colors = [("red","laal","laal"),("blue","neela","vaadli"),("green","hara","leelo"),
-          ("yellow","peela","peelo"),("black","kaala","kaalu"),("white","safed","safed"),
-          ("orange","narangi","kesari"),("pink","gulaabi","gulaabi")]
-adjs = [("big","bada","motu"),("small","chhota","naanu"),("new","naya","navu"),
-        ("old","puraana","junu"),("hot","garam","garam"),("cold","thanda","thandu"),
-        ("good","accha","saaru"),("fast","tez","zadpi"),("slow","dheere","dheemu")]
-nums = [(1,"ek","ek"),(2,"do","be"),(3,"teen","tran"),(4,"chaar","chaar"),(5,"paanch","paanch"),
-        (6,"chheh","chha"),(7,"saat","saat"),(8,"aath","aath"),(9,"nau","nav"),(10,"dus","das"),
-        (11,"gyarah","agiyaar"),(12,"baarah","baar"),(13,"terah","ter"),(14,"chaudah","chauda"),
-        (15,"pandrah","pandar"),(16,"solah","sol"),(17,"satrah","sattar"),(18,"atharah","athaar"),
-        (19,"unnees","oganees"),(20,"bees","vees"),(21,"ikkees","ekvees"),(22,"baaees","baavees"),
-        (23,"teis","trevees"),(24,"chaubees","chovees"),(25,"pachchees","pachchees"),
-        (26,"chhabbees","chhavees"),(27,"sattaaees","sattaavees"),(28,"atthaaees","athaavees"),
-        (29,"untees","ogantrees"),(30,"tees","trees")]
-days = [("Monday","Somvaar","Somvaar"),("Tuesday","Mangalvaar","Mangalvaar"),
-        ("Wednesday","Budhvaar","Budhvaar"),("Thursday","Guruvaar","Guruvaar"),
-        ("Friday","Shukravaar","Shukravaar"),("Saturday","Shanivaar","Shanivaar"),
-        ("Sunday","Ravivaar","Ravivaar")]
-whens = [("today","aaj","aaje"),("tomorrow","kal","kaale"),("now","abhi","hamna"),
-         ("later","baad mein","pachhi"),("in the morning","subah","savaare"),
-         ("at night","raat ko","raate")]
-places = [("near","paas","najik"),("far","door","door"),("here","yahaan","ahiya"),
-          ("there","wahaan","tya"),("inside","andar","andar"),("outside","baahar","bahaar")]
-# Fixed everyday sentence pairs (english, hindi, gujarati), hand-checked.
-phrases = [
-    ("I am ready.","Main taiyaar hoon.","Hu taiyaar chhu."),
-    ("We are going home.","Hum ghar ja rahe hain.","Ame ghar jaaiye chhiye."),
-    ("Please sit here.","Kripya yahaan baithiye.","Maherbaani ahiya beso."),
-    ("The food is hot.","Khaana garam hai.","Khaavanu garam chhe."),
-    ("I am hungry.","Mujhe bhookh lagi hai.","Mane bhukh laagi chhe."),
-    ("I am thirsty.","Mujhe pyaas lagi hai.","Mane taras laagi chhe."),
-    ("What is your name?","Aapka naam kya hai?","Tamaaru naam shu chhe?"),
-    ("My name is Jarvis.","Mera naam Jarvis hai.","Maaru naam Jarvis chhe."),
-    ("Thank you very much.","Bahut dhanyavaad.","Khub aabhaar."),
-    ("See you tomorrow.","Kal milte hain.","Kaale maliye."),
-    ("Be careful.","Dhyaan se.","Saavdhaan raho."),
-    ("Wait for me.","Mera intezaar karo.","Maari raah juo."),
-    ("Come with me.","Mere saath aao.","Maari saathe aavo."),
-    ("It is raining.","Baarish ho rahi hai.","Varsaad pade chhe."),
-    ("The child is happy.","Baccha khush hai.","Baalak khush chhe."),
-    ("We need more time.","Humein aur samay chahiye.","Aapne vadhaare samay joiye chhe."),
-    ("The door is open.","Darwaaza khula hai.","Darvaajo khullo chhe."),
-    ("The door is closed.","Darwaaza band hai.","Darvaajo bandh chhe."),
-    ("I do not understand.","Main nahi samjha.","Hu samjyo nathi."),
-    ("Please say it again.","Kripya phir se kahiye.","Maherbaani farithi kaho."),
-    ("Slowly, please.","Dheere, kripya.","Dheeme, maherbaani."),
-    ("The train is late.","Train der se hai.","Train modu chhe."),
-    ("We are almost there.","Hum lagbhag pahunch gaye.","Ame lagbhag pahonchi gaya."),
-    ("Good morning, everyone.","Sabko shubh prabhaat.","Badhaane shubh savaar."),
-    ("Good night, sleep well.","Shubh raatri, acchi neend lo.","Shubh raatri, saari ungh lo."),
-    ("The baby is sleeping.","Baccha so raha hai.","Baalak sue chhe."),
-    ("Dinner is ready.","Khaana taiyaar hai.","Jamvanu taiyaar chhe."),
-    ("Wash your hands.","Apne haath dho lo.","Tamaara haath dhoi lo."),
-    ("Put on your shoes.","Apne joote pehno.","Tamaara pagarkha pahero."),
-    ("Time to go to school.","Vidyaalay jaane ka samay hai.","Shaalae javaano samay chhe."),
-]
-
-def translation_row():
-    en, hi, gu = R.choice(nouns)
-    lang = R.choice(["Hindi", "Gujarati"])
-    w = hi if lang == "Hindi" else gu
-    t = R.randrange(12)
-    if t == 0:
-        wen, whi, wgu = R.choice(whens); ww = whi if lang == "Hindi" else wgu
-        add("translation", f"Translate to {lang}: I need the {en} {wen}.",
-            f"Mujhe {ww} {w} chahiye." if lang == "Hindi" else f"Mane {ww} {w} joiye chhe.")
-    elif t == 1:
-        pen, phi, pgu = R.choice(places); pw = phi if lang == "Hindi" else pgu
-        add("translation", f"Translate to {lang}: The {en} is {pen}.",
-            f"{w.capitalize()} {pw} hai." if lang == "Hindi" else f"{w.capitalize()} {pw} chhe.")
-    elif t == 2:
-        n, nhi, ngu = R.choice(nums); nw = nhi if lang == "Hindi" else ngu
-        add("translation", f"Translate to {lang}: Please bring {n} ({en}).",
-            f"Kripya {nw} {w} laaiye." if lang == "Hindi" else f"Maherbaani {nw} {w} laavo.")
-    elif t == 3:
-        cen, chi, cgu = R.choice(colors); cw = chi if lang == "Hindi" else cgu
-        add("translation", f"Colour check — translate to {lang}: My {en} is {cen}.",
-            f"Mera {w} {cw} hai." if lang == "Hindi" else f"Maaru {w} {cw} chhe.")
-    elif t == 4:
-        aen, ahi, agu = R.choice(adjs); aw = ahi if lang == "Hindi" else agu
-        add("translation", f"Translate to {lang}: the {aen} {en}. Short phrase only.",
-            f"{aw} {w}")
-    elif t == 5:
-        den, dhi, dgu = R.choice(days); dw = dhi if lang == "Hindi" else dgu
-        add("translation", f"Translate to {lang}: We go to the {en} on {den}.",
-            f"Hum {dw} ko {w} jaate hain." if lang == "Hindi" else f"Ame {dw} e {w} jaaiye chhiye.")
-    elif t == 6:
-        pen, phi, pgu = R.choice(phrases); pw = phi if lang == "Hindi" else pgu
-        style = R.randrange(3)
-        if style == 0:
-            add("translation", f"Say in {lang}: {pen}", pw)
-        elif style == 1:
-            add("translation", f"Family phrase — translate to {lang}: {pen}", pw)
-        else:
-            add("translation", f"A family member says '{pw}' in {lang}. Translate to English. Short answer.", pen)
-    elif t == 7:
-        n, nhi, ngu = R.choice(nums[20:]); nw = nhi if lang == "Hindi" else ngu
-        add("translation", f"Counting — how do you say {n} in {lang}? One word only.", nw)
-    elif t == 8:
-        # reverse: transliterated sentence -> english
-        wen, whi, wgu = R.choice(whens); ww = whi if lang == "Hindi" else wgu
-        sent = f"Mujhe {ww} {w} chahiye." if lang == "Hindi" else f"Mane {ww} {w} joiye chhe."
-        add("translation", f"Translate from {lang} to English: {sent}",
-            f"I need the {en} {wen}.")
-    elif t == 9:
-        en2, hi2, gu2 = R.choice(nouns)
-        if en2 == en:
-            return
-        w2 = hi2 if lang == "Hindi" else gu2
-        add("translation", f"Translate to {lang}: The {en} and the {en2} are here.",
-            f"{w.capitalize()} aur {w2} yahaan hain." if lang == "Hindi"
-            else f"{w.capitalize()} ane {w2} ahiya chhe.")
-    elif t == 10:
-        n, nhi, ngu = R.choice(nums); nw = nhi if lang == "Hindi" else ngu
-        cen, chi, cgu = R.choice(colors); cw = chi if lang == "Hindi" else cgu
-        add("translation", f"Translate to {lang}: I see {n} ({cen} {en}).",
-            f"Main {nw} {cw} {w} dekhta hoon." if lang == "Hindi"
-            else f"Hu {nw} {cw} {w} jou chhu.")
-    else:
-        add("translation", f"Translate '{en}' to {lang}, then say where it is: near. Short answer.",
-            f"{w.capitalize()}. " + (f"{w.capitalize()} paas hai." if lang == "Hindi"
-                                      else f"{w.capitalize()} najik chhe."))
+days = [("Monday",),("Tuesday",),("Wednesday",),("Thursday",),
+        ("Friday",),("Saturday",),("Sunday",)]
 
 # ---------------- bench-unit ----------------------------------------------
 # (from, to, factor) exact/standard conversion factors.
@@ -507,7 +359,7 @@ def memory_row():
             f"Reply exact JSON only: key ok true, key asks {n}, key errors 0.",
             json.dumps({"ok": True, "asks": n, "errors": 0}, separators=(",", ":")))
 
-GEN = {"translation": translation_row, "bench-unit": bench_row,
+GEN = {"bench-unit": bench_row,
        "document": document_row, "family-time": family_row,
        "price-compare": price_row, "memory-json": memory_row}
 
