@@ -10,7 +10,7 @@
 [![Stress](https://img.shields.io/badge/overnight_8h-37130_asks_0_fails-green)](docs/BENCHMARKS.md)
 [![Tailnet](https://img.shields.io/badge/tailnet-only-blue)](docs/UNSLOTH.md)
 [![MAIN FOCUS](https://img.shields.io/badge/MAIN_FOCUS-13_platforms_1_app_simultaneous-purple)](docs/ALL-PLATFORMS-APP.md)
-[![Pinnacle](https://img.shields.io/badge/pinnacle_15min-959_asks_0_fails_64%25_accuracy-orange)](docs/STRESS-LOG.md)
+[![Pinnacle 24h](https://img.shields.io/badge/pinnacle_24h-101593_asks_0_fails_66.8%25_accuracy-green)](docs/STRESS-LOG.md)
 [![Energy](https://img.shields.io/badge/token%2Fenergy-6186_tokens%2FWh_-_82_asks%2FWh-yellow)](docs/ENERGY.md)
 [![Voice latency](https://img.shields.io/badge/voice_latency-810ms_p50_budget-blue)](docs/LATENCY-MS.md)
 [![Voice stress](https://img.shields.io/badge/Hey_Jarvis_voice_stress-1h_queued-orange)](docs/VOICE-STRESS.md)
@@ -21,9 +21,9 @@
 [Landscape](docs/HALO-LANDSCAPE.md) · [Discussions](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/discussions) ·
 [Releases](https://github.com/basementjarvisunleashed-a11y/halo_jarvis/releases) · [100% Transparency](TRANSPARENCY.md) · [Epic Unique](docs/EPIC-UNIQUE.md) · [Token/Energy](docs/ENERGY.md) · [100 Tools](docs/100-TOOLS.md) · [iOS/iPad/Watch](docs/IOS-APP.md) · [Hey Jarvis](docs/WAKE-WORD.md) · [Voice latency ms](docs/LATENCY-MS.md) · [1-hour voice stress](docs/VOICE-STRESS.md) · [Feature stress — all 20](docs/FEATURE-STRESS.md) · [Roadmap](docs/ROADMAP.md) · [Training Month](docs/TRAINING-MONTH.md) · [⭐ All-Platforms App — MAIN FOCUS](docs/ALL-PLATFORMS-APP.md) · [Halo Functionality Audit](docs/HALO-FUNCTIONALITY-AUDIT.md)**
 
-| 74 ms TTFT | 37,130 / 0 overnight 8 h | 4,339 / 0 epic 1 h | 959 / 0 · 64% pinnacle |
+| 74 ms TTFT | **101,593 / 0 pinnacle 24 h · 66.8%** | 37,130 / 0 overnight 8 h | 959 / 0 · 64% pinnacle 15 min |
 |---|---|---|---|
-| first token, abliterated Qwen3.5-2B | median 163 ms · p95 503 ms | median 433 ms · p95 512 ms | scored accuracy, median 198 ms |
+| first token, abliterated Qwen3.5-2B | median 197 ms · p95 745 ms | median 163 ms · p95 503 ms | scored accuracy, median 198 ms |
 
 | ≈ 810 ms voice p50 | ≤ 300 ms wake trigger | ≤ 150 ms click-stop | 1 h Hey Jarvis stress |
 |---|---|---|---|
@@ -71,10 +71,11 @@ and training run records tok/s, tokens/Wh, ms/token, GPU watts,
 temperature, VRAM, and energy per 1,000 asks. Full method:
 **[docs/ENERGY.md](docs/ENERGY.md)**.
 
-Pinnacle 24-hour checkpoint (2026-12-25 12:41 ET): 62,640 asks / 0 fails,
-122 tok/s at 71 W, 57 °C, VRAM 3.2/6.0 GiB, 762.2 Wh cumulative —
-**≈ 6,186 tokens/Wh · ≈ 8.2 ms/token · ≈ 12.2 Wh per 1,000 asks ·
-≈ 82 asks/Wh**. Plain English: about 82 questions per watt-hour.
+Pinnacle 24-hour FINAL (2026-12-25 ~21:50 ET): **101,593 asks / 0 fails,
+66.8% accuracy, median 197 ms, p95 745 ms**, GPU 55 °C / 45 W final
+(86.5 °C peak), VRAM 3.3/6.0 GiB, 1,262.6 Wh monitor-cumulative —
+**≈ 12.4 Wh per 1,000 asks · ≈ 80.5 asks/Wh** (checkpoint instantaneous:
+≈6,186 tokens/Wh). Plain English: about 80 questions per watt-hour.
 GPU-only, monitor-reported scope, limits named in the doc.
 
 ## Training month — train the model for the next month, nightly
@@ -114,8 +115,7 @@ takes ≈ 3.6 s to say, which is why answers are trained short.
 
 ## Hey Jarvis voice stress — 1 hour, millisecond by millisecond, all 20 features
 
-The next stress test, queued to run the moment the 24-hour pinnacle
-stress finishes: **[docs/VOICE-STRESS.md](docs/VOICE-STRESS.md)** ·
+The next stress test — 24-hour pinnacle FINAL is in (101,593/0, 66.8%) — queued to run now: **[docs/VOICE-STRESS.md](docs/VOICE-STRESS.md)** ·
 script: [`scripts/stress-voice-1h.ps1`](scripts/stress-voice-1h.ps1).
 **Every one of the 20 audited Halo features is stress-tested in it**
 — Ask/memory, Make, Narrative, phone mode, BLE Lua cards, LC3/AEC,
@@ -161,8 +161,8 @@ Every stress run, chronological, 100% transparent. Full log:
 | Overnight 8-hour stress | 2026-12-23 17:29 → 12-24 01:29 | **37,130 / 0** | 163 ms | 503 ms | endurance |
 | Pinnacle v2 15-min proof (scored) | 2026-12-24 20:11–20:26 | **959 / 0** | 198 ms | 715 ms | **64%** |
 | Pinnacle v1 attempts 1–3 | 2026-12-24 ~20:04–20:08 | script bugs | — | — | **FAILED, published** |
-| Pinnacle v2 ultimate 24-hour | 2026-12-24 21:50 → 12-25 ~21:50 | running | running | running | running |
-| **Hey Jarvis voice stress 1-hour (all 20 features)** | **next, after 24 h** | **queued** | **per-stage p50** | **per-stage p95** | **gate ≥ 90%** |
+| **Pinnacle v2 ultimate 24-hour FINAL** | 2026-12-24 21:50 → 12-25 ~21:50 | **101,593 / 0** | **197 ms** | **745 ms** | **66.8%** |
+| **Hey Jarvis voice stress 1-hour (all 20 features)** | **next, now** | **queued** | **per-stage p50** | **per-stage p95** | **gate ≥ 90%** |
 | **Feature stress (all 20, deep probes)** | **after voice 1 h** | **queued** | **per-feature** | **per-feature** | **published as-is** |
 | **Speed test re-score** | **after feature stress** | **queued** | **TTFT/tok/s** | **tokens/Wh** | **vs anchors** |
 
@@ -199,13 +199,13 @@ token/energy ≈6,186 tokens/Wh, ≈82 asks/Wh · official Brilliant trees
 vendored · stress endurance 4,339/0 (1 h) and 37,130/0 (8 h), scored
 959/0 at 64% (15 min), failures published.
 
-**🔨 Working on now:** pinnacle 24-hour stress running (62,640/0, 66.6%,
-median 194 ms at the 12:41 ET checkpoint, due ~21:50 ET) · Hey Jarvis
+**🔨 Working on now:** pinnacle 24-hour FINAL 101,593/0, 66.8%, median
+197 ms, p95 745 ms (triple-verified, per-category in STRESS-LOG) · Hey Jarvis
 1-hour voice stress queued next, ms by ms · training kit v2 (9,633
 examples, speed-first short answers) waiting for the GPU · daily failures
 review so mistakes never repeat.
 
-**🔭 Future:** publish 24 h + voice-stress DONE lines whatever they say ·
+**🔭 Future:** publish voice-stress DONE line whatever it says ·
 LoRA train + eval gate ≥75% before any swap · P0 Acer re-proof (price OCR,
 vision p95, cold-boot) · physical Halo pairing/HUD/voice when glasses land ·
 Flutter/Xcode/Watch compile proof · local STT/TTS, embeddings/MCP memory,

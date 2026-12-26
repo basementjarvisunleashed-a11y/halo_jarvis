@@ -88,3 +88,27 @@ DONE asks 959 fails 0 skipped 0 accuracy 64% median 198ms p95 715ms max 1270ms u
 
 ### Plain English
 959 questions in 15 min, none crashed. Half answered in 198ms. 64% correct overall: perfect memory/JSON, good reading labels/prices, weak Hindi/Gujarati translation and unit conversions. Speed proven, accuracy gaps named.
+
+## Pinnacle v2 24-hour stress — FINAL (2026-12-24 21:50:21 → 2026-12-25 ~21:50 ET)
+
+**DONE asks 101,593 fails 0 skipped 0 accuracy 66.8% median 197ms p95 745ms max 6,612ms unique-prompts 99,604** · seed 1798149021 · log `D:\halo-pinnacle-stress.csv`
+
+Triple-verified: per-category denominators sum to exactly 101,593; correct 67,829/101,593 = 66.77% → 66.8%; final checkpoint 101,520 at 21:49:21 + 73 asks to DONE.
+
+| Category | Correct | Accuracy |
+|---|---:|---:|
+| ambiguous | 5/5 | 100% |
+| bench-unit | 855/6,971 | 12.3% |
+| document | 4,155/10,790 | 38.5% |
+| errand-price | 7,793/11,069 | 70.4% |
+| family-time | 4,856/10,598 | 45.8% |
+| geography | 0/1 | 0% |
+| json | 6,498/6,498 | 100% |
+| math | 14,401/20,453 | 70.4% |
+| memory | 1,989/1,989 | 100% |
+| reasoning | 6,515/9,283 | 70.2% |
+| translation | 0/24 | 0% |
+| vision-label | 3,695/4,029 | 91.7% |
+| vision-price | 17,067/19,883 | 85.8% |
+
+GPU: 55-57C final (peak 86.5C afternoon, fans max, CPU 81C), power 45W final, VRAM ~3.3/6.0 GiB, energy 1,262.6 Wh monitor-cumulative (~12.4 Wh/1,000 asks, ~80.5 asks/Wh), decode 121-125 tok/s, first token 108ms final monitor. No fails, no degradation: median held 194-197ms all day; p95 drifted 711→745ms during hot afternoon, accuracy rose 64% (15-min proof) → 66.8% (24h). Weak spots unchanged and named: translation, bench-unit, document, family-time — training month targets exactly these. Next: 1h Hey Jarvis voice+features stress, feature stress, speed test, then train all night / training month.

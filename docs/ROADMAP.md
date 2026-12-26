@@ -36,16 +36,18 @@ reviewed daily so they do not repeat.
 - Official Brilliant firmware + Noa vendored with provenance; MuseLink
   engineering extracted (MIT); 13 platforms documented, same gateway code.
 - Emulator HUD proof; gateway tests green (51).
-- Stress endurance proven: epic 1 h 4,339/0, overnight 8 h 37,130/0,
-  pinnacle scored 15-min 959/0 at 64% accuracy. Failed v1 attempts published.
+- Stress proven: epic 1 h 4,339/0, overnight 8 h 37,130/0, pinnacle
+  15-min 959/0 at 64%, **pinnacle 24 h FINAL 101,593/0 at 66.8%,
+  median 197 ms, p95 745 ms** (triple-verified). Failed v1 published.
 
 ## 🔨 Working on now (2026-12-25)
 
-- **Pinnacle v2 ultimate 24-hour stress** — running since 2026-12-24 21:50 ET,
-  due ~2026-12-25 21:50 ET. Checkpoint 12:41 ET: 62,640 asks / 0 fails,
-  66.6% accuracy, median 194 ms, p95 711 ms, GPU ~54–57 °C, 71 W.
+- **Pinnacle v2 ultimate 24-hour stress — FINAL** 2026-12-25 ~21:50 ET:
+  101,593 asks / 0 fails / 0 skipped, 66.8% accuracy, median 197 ms,
+  p95 745 ms, max 6,612 ms, 99,604 unique prompts, GPU 55 °C/45 W final
+  (86.5 °C peak), 1,262.6 Wh. Per-category in STRESS-LOG/BENCHMARKS.
   DONE line published whatever it says.
-- **Hey Jarvis 1-hour voice stress** — built, queued next after the 24 h:
+- **Hey Jarvis 1-hour voice stress** — built, queued next, now:
   wake → endpoint → TTFT → first clause → TTS → stop/barge-in, ms by ms,
   GPU temp/power/VRAM ([VOICE-STRESS.md](VOICE-STRESS.md)). 15-min proof first.
 - **Training kit v2** — 9,633 examples (8,670 train / 963 val) targeting weak
@@ -59,7 +61,7 @@ reviewed daily so they do not repeat.
 ## 🔭 Future
 
 ### Next proof gates
-- Pinnacle 24 h DONE → publish final + per-category accuracy.
+- Pinnacle 24 h DONE published (101,593/0, 66.8%) → voice/feature/speed, train.
 - Voice stress 15-min proof → full 1 h → publish per-stage p50/p95.
 - LoRA training smoke (100 steps) → 2 epochs → eval gate ≥75% overall,
   translation/bench ≥50%, median ≤250 ms, vision-price ≥84%, OCR 5/5.
@@ -100,7 +102,7 @@ Full chronological log with failures: [STRESS-LOG.md](STRESS-LOG.md).
 | Overnight 8-hour (2026-12-23→24) | 37,130 / 0 | 163 ms | 503 ms | endurance |
 | Pinnacle v2 15-min scored (2026-12-24) | 959 / 0 | 198 ms | 715 ms | 64% |
 | Pinnacle v1 attempts 1–3 | script bugs | — | — | FAILED, published |
-| Pinnacle v2 24-hour | running | running | running | running |
+| Pinnacle v2 24-hour FINAL | 101,593/0 | 197 ms | 745 ms | 66.8% |
 | Hey Jarvis voice 1-hour | queued next | per-stage | per-stage | gate ≥90% |
 
 @basementjarvisu · basementjarvisunleashed@gmail.com
