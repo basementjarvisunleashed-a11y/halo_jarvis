@@ -3,6 +3,9 @@
 Train the weak spots, keep the speed. No new model, no download, no swap
 without proof and HgX's explicit word.
 
+Night 1 record (run 1 live 2026-12-26, hard-v3 dataset for run 2):
+**[TRAINING-NIGHT1.md](TRAINING-NIGHT1.md)**.
+
 ## Why (measured, pinnacle v2 15-min proof, 2026-12-24)
 
 959 asks, 0 fails, 64% accuracy, median 198 ms, p95 715 ms.
