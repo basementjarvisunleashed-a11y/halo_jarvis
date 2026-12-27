@@ -21,3 +21,7 @@ DONE 770/0, 0 false wakes, TTFT 394/500ms, clause 465/576ms, stop 46/49ms, proxy
 ## Trained-model pinnacle 15-min FINAL — 880 asks, 0 fails, 83.6%
 
 DONE 880/0/0 skipped, median 260ms, p95 828ms, max 944ms, 865 unique, GPU 70.1C/3,819MiB, seed 1798308788. Triple-verified: denominators sum 880; 736/880=83.6%; checkpoints 720+160=880. Vs 24h baseline 66.8%/197/745ms: bench-unit 12.3->93.4%, translation 0/24->70.8%, family-time 45.8->71.6%. Honest: document regressed 38.5->25.4%; median gate <=250 FAIL by 10ms, p95 <=800 FAIL by 28ms; accuracy >=75 PASS. Loaded LoRA proof only, no swap claim. Comment/discuss on GitHub Discussions.
+
+## Trained-model pinnacle 1-hour FINAL — 3,509 asks, 0 fails, 84.4%
+
+DONE 3509/0/0 skipped, median 262ms, p95 910ms, max 4961ms, 3449 unique, GPU peak 86.6C, seed 1798309810. Triple-verified: denominators sum 3509; 2961/3509=84.4%; checkpoints 3360+149=3509. Vs 24h baseline 66.8%/197/745ms: +17.6 points; bench-unit 12.3->94.7%, math 70.4->98.4%, family-time 45.8->75.8%. Vs 15-min trained 83.6%: held over 4x asks. Honest: document still weak 30.7% (96/313) = tonight's training target; median/p95 gates FAIL, thermal throttling late (GPU 58-61C -> 86.6C, p95 815->910ms, median held). Loaded LoRA proof only, no swap claim. Comment/discuss on GitHub Discussions.

@@ -138,3 +138,31 @@ Ramp checkpoints: 240 asks 82.9% median 269ms p95 823ms GPU 67.2C 3,722MiB; 480 
 | vision-price | 133/148 | 89.9% | 85.8% |
 
 Vs 24h baseline (101,593/0, 66.8%, median 197ms, p95 745ms): accuracy +16.8 points; bench-unit 12.3% -> 93.4%, translation 0/24 -> 17/24 (70.8%), family-time 45.8% -> 71.6%. Honest regressions/fails: document 38.5% -> 25.4% (regressed); median 260ms vs gate <=250ms FAIL by 10ms; p95 828ms vs gate <=800ms FAIL by 28ms. Accuracy gate >=75% PASS. Speed bought accuracy here — not a graduation/swap claim; longer eval + speed/energy re-score still owed, swap only on HgX word.
+
+## Trained-model pinnacle 1-hour FINAL (2026-12-26 18:30:10 ET)
+
+**DONE asks 3509 fails 0 skipped 0 accuracy 84.4% median 262ms p95 910ms max 4961ms unique-prompts 3449** · seed 1798309810 · log `D:\halo-pinnacle-stress.csv` · loaded LoRA model proof only — no resident-model swap claimed.
+
+Triple-verified: (1) per-category denominators sum to exactly 3,509; (2) correct 2,961/3,509 = 84.38% -> 84.4%; (3) checkpoints 240 -> 480 -> ... -> 3,360 asks, then 3,360 + 149 = DONE 3,509.
+
+Ramp/checkpoints: warm 18:30:10, rev 18:36:11, full 18:45:11. 240 asks 86.7% median 373ms p95 781ms GPU 58.2C; 720 asks 84.6% 267/810ms 59.9C; 1,440 asks 85.1% 265/814ms 61.0C; 2,160 asks 85.5% 260/815ms 61.0C; then heat: 2,400 asks 85.4% 260/816ms GPU 80.3C; 2,640 asks 85.3% 259/822ms 86.2C; 2,880 asks 85.0% 259/833ms 86.1C; 3,120 asks 84.6% 260/853ms **86.6C peak**; 3,360 asks 84.4% 262/896ms 86.2C. VRAM ~3,794-3,865 MiB. GPU power/energy not in DONE line.
+
+| Category | Correct | Accuracy | 24h baseline | 15-min trained |
+|---|---:|---:|---:|---:|
+| ambiguous | 5/5 | 100% | 100% | 100% |
+| bench-unit | 252/266 | 94.7% | 12.3% | 93.4% |
+| document | 96/313 | 30.7% | 38.5% | 25.4% |
+| errand-price | 326/337 | 96.7% | 70.4% | 98.7% |
+| family-time | 263/347 | 75.8% | 45.8% | 71.6% |
+| geography | 0/1 | 0% | 0% | 0% |
+| json | 257/257 | 100% | 100% | 100% |
+| math | 560/569 | 98.4% | 70.4% | 97.7% |
+| memory | 60/60 | 100% | 100% | 100% |
+| reasoning | 362/482 | 75.1% | 70.2% | 76.2% |
+| translation | 17/24 | 70.8% | 0/24 (0%) | 70.8% |
+| vision-label | 277/311 | 89.1% | 91.7% | 87.3% |
+| vision-price | 486/537 | 90.5% | 85.8% | 89.9% |
+
+Vs 24h baseline (101,593/0, 66.8%, median 197ms, p95 745ms): accuracy **+17.6 points**; bench-unit 12.3% -> 94.7%, math 70.4% -> 98.4%, family-time 45.8% -> 75.8%, translation 0/24 -> 70.8%. Vs 15-min trained proof (880/0, 83.6%, median 260ms, p95 828ms): accuracy held and rose slightly over ~4x the asks — training gain is real, not a small-sample fluke.
+
+Honest fails/targets: **document still weak at 30.7% (96/313), below the 38.5% baseline — tonight's training target** (failure-mining for next LoRA round); median 262ms vs gate <=250ms FAIL; p95 910ms vs gate <=800ms FAIL. Thermal throttling late: GPU 58-61C through 2,160 asks, then 80.3C -> 86.6C peak, p95 climbed 815 -> 910ms while median held ~259-262ms — tail latency is heat, not model collapse. Accuracy gate >=75% PASS. Not a graduation/swap claim; speed/energy re-score + document-focused training next, swap only on HgX word.
