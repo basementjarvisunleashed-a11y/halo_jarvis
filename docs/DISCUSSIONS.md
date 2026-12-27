@@ -25,3 +25,7 @@ DONE 880/0/0 skipped, median 260ms, p95 828ms, max 944ms, 865 unique, GPU 70.1C/
 ## Trained-model pinnacle 1-hour FINAL — 3,509 asks, 0 fails, 84.4%
 
 DONE 3509/0/0 skipped, median 262ms, p95 910ms, max 4961ms, 3449 unique, GPU peak 86.6C, seed 1798309810. Triple-verified: denominators sum 3509; 2961/3509=84.4%; checkpoints 3360+149=3509. Vs 24h baseline 66.8%/197/745ms: +17.6 points; bench-unit 12.3->94.7%, math 70.4->98.4%, family-time 45.8->75.8%. Vs 15-min trained 83.6%: held over 4x asks. Honest: document still weak 30.7% (96/313) = tonight's training target; median/p95 gates FAIL, thermal throttling late (GPU 58-61C -> 86.6C, p95 815->910ms, median held). Loaded LoRA proof only, no swap claim. Comment/discuss on GitHub Discussions.
+
+## Trained-model Hey Jarvis voice 1-hour FINAL — 967 asks, 0 fails, 75.5%
+
+DONE 967/0, 0 false wakes, TTFT 402/487ms, clause 446/546ms, stop 47/49ms, proxy-total 716/873ms, GPU 39.9C/6.55W/3,301MiB, seed 1798386634. Triple-verified per-feature in STRESS-LOG.md (asks sum 967; 730/967=75.5%; checkpoint 960+7). Vs pre-training voice 770/0, 68.8%, proxy 736/905ms: +6.7 points, proxy improved, translation 0->75%, ar-studio-sdk 10.5->100%. Weak: phone-mode/firmware-ota/wake 0%, video-pebble 20.8%, map-compass 22.9%. Gates: fails/false-wakes/stop/proxy-p95 PASS; TTFT p95, accuracy <90% FAIL. Next: feature stress proof, speed test. Comment/discuss on GitHub Discussions.

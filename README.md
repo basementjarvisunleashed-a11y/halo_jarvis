@@ -13,7 +13,7 @@
 [![Pinnacle 24h](https://img.shields.io/badge/pinnacle_24h-101593_asks_0_fails_66.8%25_accuracy-green)](docs/STRESS-LOG.md)
 [![Energy](https://img.shields.io/badge/token%2Fenergy-6186_tokens%2FWh_-_82_asks%2FWh-yellow)](docs/ENERGY.md)
 [![Voice latency](https://img.shields.io/badge/voice_latency-810ms_p50_budget-blue)](docs/LATENCY-MS.md)
-[![Voice stress](https://img.shields.io/badge/Hey_Jarvis_voice_1h-770_asks_0_fails_68.8%25-green)](docs/STRESS-LOG.md)
+[![Voice stress](https://img.shields.io/badge/trained_LoRA_voice_1h-967_asks_0_fails_75.5%25-green)](docs/STRESS-LOG.md)
 [![Trained pinnacle](https://img.shields.io/badge/trained_LoRA_pinnacle_1h-3509_asks_0_fails_84.4%25-green)](docs/STRESS-LOG.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -26,9 +26,9 @@
 |---|---|---|---|
 | first token, abliterated Qwen3.5-2B | median 197 ms · p95 745 ms | median 163 ms · p95 503 ms | scored accuracy, median 198 ms |
 
-| ≈ 810 ms voice p50 | ≤ 300 ms wake trigger | ≤ 150 ms click-stop | **770 / 0 voice 1 h · 68.8%** |
+| ≈ 810 ms voice p50 | ≤ 300 ms wake trigger | ≤ 150 ms click-stop | **967 / 0 trained voice 1 h · 75.5%** |
 |---|---|---|---|
-| end of speech → Jarvis speaks (budget) | "Hey Jarvis" → trigger | tap → silence | **proxy 736/905 ms · stop 46/49 ms** |
+| end of speech → Jarvis speaks (budget) | "Hey Jarvis" → trigger | tap → silence | **proxy 716/873 ms · stop 47/49 ms** |
 
 </div>
 
@@ -202,6 +202,7 @@ Every stress run, chronological, 100% transparent. Full log:
 | **Hey Jarvis voice stress 1-hour FINAL (all 20 features)** | 2026-12-25 21:52–~22:52 | **770 / 0** | **proxy 736 ms** | **proxy 905 ms** | **68.8%** |
 | **Trained-model (loaded LoRA) pinnacle 15-min FINAL** | 2026-12-26 18:13 | **880 / 0** | **260 ms** | **828 ms** | **83.6%** |
 | **Trained-model (loaded LoRA) pinnacle 1-hour FINAL** | 2026-12-26 18:30–19:30 | **3,509 / 0** | **262 ms** | **910 ms** | **84.4%** |
+| **Trained-model (loaded LoRA) Hey Jarvis voice 1-hour FINAL** | 2026-12-27 15:50–16:50 | **967 / 0** | **proxy 716 ms** | **proxy 873 ms** | **75.5%** |
 | **Feature stress (all 20, deep probes)** | **after voice 1 h** | **queued** | **per-feature** | **per-feature** | **published as-is** |
 | **Speed test re-score** | **after feature stress** | **queued** | **TTFT/tok/s** | **tokens/Wh** | **vs anchors** |
 
@@ -358,4 +359,10 @@ Monitor proof (2026-12-27 ~15:49 ET): **Ready, 4.1k context,
 VRAM 3.2/6.0 GiB, GPU 34 C, 7 W**, waiting for a request.
 
 Honest gaps: uninstall-after-restart root cause open; zero-click
-auto-load after reboot not yet proven; next voice stress run queued.
+auto-load after reboot not yet proven.
+
+## Trained-model Hey Jarvis voice 1-hour FINAL (2026-12-27 15:50:36 ET)
+
+**DONE asks 967 fails 0 accuracy 75.5% false-wakes 0** · seed 1798386634 · log `D:\halo-voice-stress.csv`. Stages p50/p95: TTFT 402/487 ms · first clause 446/546 ms · barge-in stop 47/49 ms · **proxy-total 716/873 ms** · GPU 39.9 °C / 6.55 W final / 3,301 MiB. Triple-verified: per-feature denominators sum to exactly 967; correct 730/967 = 75.49% -> 75.5%; checkpoint 960 asks at 16:50 + 7 = DONE 967.
+
+Vs pre-training voice 1h (2026-12-25, 770/0, 68.8%, proxy 736/905 ms): accuracy **+6.7 points**, proxy p50/p95 improved 736/905 -> 716/873 ms, stop held 47/49 ms, 0 false wakes again. Translation 0/38 -> 36/48 (75%), ar-studio-sdk 4/38 -> 48/48, miniapp-tuner-photo 33/38 -> 48/48, battery-sensors 27/38 -> 45/48. Honest weak named: phone-mode 0/49, firmware-ota 0/48, wake-vad-stt-tts 0/48, video-pebble 10/48 (20.8%), map-compass 11/48 (22.9%) — several are probe/sim classes, not live hardware. Gates: 0 fails, 0 false wakes, stop p95, proxy p95 <=900 ms PASS; TTFT p95 487 > 250 ms and accuracy 75.5% < 90% FAIL. Acer proxy (SAPI TTS); phone/Halo mic/BLE/STT/TTS still BUDGET. Full per-feature table in [docs/STRESS-LOG.md](docs/STRESS-LOG.md). Next: feature stress proof, then speed test re-score.
