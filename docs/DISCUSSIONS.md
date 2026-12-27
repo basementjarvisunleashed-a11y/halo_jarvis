@@ -29,3 +29,7 @@ DONE 3509/0/0 skipped, median 262ms, p95 910ms, max 4961ms, 3449 unique, GPU pea
 ## Trained-model Hey Jarvis voice 1-hour FINAL — 967 asks, 0 fails, 75.5%
 
 DONE 967/0, 0 false wakes, TTFT 402/487ms, clause 446/546ms, stop 47/49ms, proxy-total 716/873ms, GPU 39.9C/6.55W/3,301MiB, seed 1798386634. Triple-verified per-feature in STRESS-LOG.md (asks sum 967; 730/967=75.5%; checkpoint 960+7). Vs pre-training voice 770/0, 68.8%, proxy 736/905ms: +6.7 points, proxy improved, translation 0->75%, ar-studio-sdk 10.5->100%. Weak: phone-mode/firmware-ota/wake 0%, video-pebble 20.8%, map-compass 22.9%. Gates: fails/false-wakes/stop/proxy-p95 PASS; TTFT p95, accuracy <90% FAIL. Next: feature stress proof, speed test. Comment/discuss on GitHub Discussions.
+
+## Feature stress 15-min FINAL — all 20 features, 939 asks, 0 fails, 74.7%
+
+DONE 939/0, TTFT 191/468ms, complete 225/480ms, GPU 53C/36.76W/3,614MiB, seed 1798390295. Triple-verified per-feature in STRESS-LOG.md (asks sum 939 = 19x47+46; 701/939=74.7%; checkpoint 900+39). Perfect 100% on 12 features. Weak: phone-mode/firmware-ota/wake 0%, video-pebble 14.9%, map-compass 21.3%, camera-vision/translation 85.1%, battery-sensors 87.2% — several probe/sim/roadmap classes, not live hardware. Next: speed test re-score. Comment/discuss on GitHub Discussions.

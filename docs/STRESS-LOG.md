@@ -326,3 +326,36 @@ Ramp checkpoints: warm 15:50:36, rev 15:59:37, full 16:14:40. 60 asks 80% proxy 
 Vs pre-training voice 1h FINAL (2026-12-25, 770/0, 68.8%, proxy 736/905 ms, stop 46/49 ms): accuracy **+6.7 points** (68.8% -> 75.5%); proxy improved 736/905 -> 716/873 ms; TTFT 394/500 -> 402/487 ms; clause 465/576 -> 446/546 ms; stop held ~47/49 ms; 0 false wakes both runs. Feature gains: translation 0/38 -> 36/48 (75%), ar-studio-sdk 4/38 -> 48/48, miniapp-tuner-photo 33/38 -> 48/48, battery-sensors 27/38 -> 45/48, subscription-rejected 37/38 -> 48/48. Regressions/weak named: phone-mode 0/49, firmware-ota 0/48 (was 1/39), wake-vad-stt-tts 0/48, video-pebble 23/38 -> 10/48 (20.8%), map-compass 19/39 -> 11/48 (22.9%), make-miniapp 47/49 (was perfect).
 
 Honest gates: 0 fails PASS, 0 false wakes PASS, stop p95 49 <= 250 ms PASS, proxy p95 873 <= 900 ms PASS (pre-training failed marginal at 905); TTFT p95 487 > 250 ms FAIL, accuracy 75.5% < 90% FAIL. Honest limits: Acer-measured stages, SAPI TTS proxy; iPhone/Halo mic, BLE, Apple STT/TTS remain BUDGET until hardware proof; several weak rows are probe-expectation/sim classes, not live hardware. Next: feature stress proof, then speed test re-score.
+
+## Feature stress 15-min FINAL — all 20 features (2026-12-27 16:51:36 ET)
+
+**DONE asks 939 fails 0 accuracy 74.7%** · seed 1798390295 · log `D:\halo-feature-stress.csv` · loaded trained LoRA proof only — no resident-model swap claimed. TTFT p50/p95 **191/468 ms** · complete p50/p95 **225/480 ms** · GPU final **53C / 36.76 W / 3,614 MiB** (checkpoints ~44.9-52.7C, ~60-78 W under load).
+
+Triple-verified: (1) per-feature denominators sum to exactly 939 (19 features x 47 + 1 x 46); (2) correct 701/939 = 74.65% -> 74.7%; (3) checkpoints 60 -> 120 -> ... -> 900 asks at 17:06, then 900 + 39 = DONE 939.
+
+Ramp: warm 16:51:36 pacing 2000ms, rev 16:53:52 pacing 1000ms, full 16:57:36 pacing 500ms. 60 asks 75% TTFT 350/468ms; 240 asks 76.2% 197/468ms; 480 asks 75.6% 192/468ms; 720 asks 75.3% 191/468ms; 900 asks 74.7% 191/468ms GPU 52.7C/69.73W.
+
+| Feature | Correct | Accuracy |
+|---|---:|---:|
+| ask-memory | 47/47 | 100% |
+| make-miniapp | 47/47 | 100% |
+| play-narrative | 47/47 | 100% |
+| phone-mode | 0/47 | 0% |
+| ble-lua-card | 47/47 | 100% |
+| mic-lc3-aec | 47/47 | 100% |
+| camera-vision | 40/47 | 85.1% |
+| firmware-ota | 0/47 | 0% |
+| wake-vad-stt-tts | 0/47 | 0% |
+| map-compass | 10/47 | 21.3% |
+| notifications-ancs | 47/47 | 100% |
+| teleprompter | 47/47 | 100% |
+| translation | 40/47 | 85.1% |
+| notes-transcription | 47/47 | 100% |
+| pixel-avatar | 47/47 | 100% |
+| miniapp-tuner-photo | 47/47 | 100% |
+| video-pebble | 7/47 | 14.9% |
+| battery-sensors | 41/47 | 87.2% |
+| ar-studio-sdk | 47/47 | 100% |
+| subscription-rejected | 46/46 | 100% |
+
+Perfect 100% (12 features): ask-memory, make-miniapp, play-narrative, ble-lua-card, mic-lc3-aec, notifications-ancs, teleprompter, notes-transcription, pixel-avatar, miniapp-tuner-photo, ar-studio-sdk, subscription-rejected (46/46) — plus make-miniapp recovered from 47/49 in voice run. Weak named honestly: phone-mode 0/47, firmware-ota 0/47, wake-vad-stt-tts 0/47, video-pebble 7/47 (14.9%), map-compass 10/47 (21.3%), camera-vision 40/47 (85.1%), translation 40/47 (85.1%), battery-sensors 41/47 (87.2%). Several weak rows are probe-expectation/sim/roadmap classes, not live hardware — see docs/FEATURE-STRESS.md probe classes. Honest limits: Acer-measured gateway asks; Halo pairing/BLE mic/speaker/Narrative/map/OTA hardware still unproven. Next: speed test re-score (TTFT / tok/s / tokens-per-Wh vs anchors).
