@@ -1,0 +1,48 @@
+{
+  "dataset": "hard-v4 night-2",
+  "seed": 20261227,
+  "system_prompt": "You are Jarvis. Answer in one or two short sentences. Be precise and dry.",
+  "train": 2400,
+  "val": 300,
+  "total": 2700,
+  "train_by_category": {
+    "document": 500,
+    "phone-mode": 300,
+    "firmware-ota": 200,
+    "wake-vad-stt-tts": 300,
+    "map-compass": 250,
+    "video-pebble": 250,
+    "reasoning": 300,
+    "family-time": 300
+  },
+  "val_by_category": {
+    "document": 60,
+    "phone-mode": 40,
+    "firmware-ota": 25,
+    "wake-vad-stt-tts": 40,
+    "map-compass": 30,
+    "video-pebble": 30,
+    "reasoning": 40,
+    "family-time": 35
+  },
+  "unique_prompts": 2700,
+  "train_val_overlap": 0,
+  "hindi_gujarati_rows": 0,
+  "targets_measured": {
+    "document": "30.7%",
+    "phone-mode": "0%",
+    "firmware-ota": "0%",
+    "wake-vad-stt-tts": "0%",
+    "map-compass": "~21%",
+    "video-pebble": "~15%",
+    "reasoning": "75.1%",
+    "family-time": "75.8%"
+  },
+  "format": "messages JSONL primary; *_alpaca.jsonl fallback",
+  "sha256": {
+    "train.jsonl": "b203dad5b79f802660856ebdd79eaa8eb20464f9b8eca79b2acd260d4230164b",
+    "val.jsonl": "dba408e20568833e3f46926b86225e711ae868c55d12c7ab8f0bf3149bbcfa3e",
+    "train_alpaca.jsonl": "e394f5849dce02c17221ce16c2e58702ba066f9a7ac20a00482efe212575079e",
+    "val_alpaca.jsonl": "7b38b212e20f36b0d414ec3c9ae3c0a07ddba9f3350aba0569d5c70700746712"
+  }
+}
