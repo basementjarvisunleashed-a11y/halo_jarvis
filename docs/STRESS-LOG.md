@@ -268,3 +268,24 @@ Ramp/checkpoints: warm 18:30:10, rev 18:36:11, full 18:45:11. 240 asks 86.7% med
 Vs 24h baseline (101,593/0, 66.8%, median 197ms, p95 745ms): accuracy **+17.6 points**; bench-unit 12.3% -> 94.7%, math 70.4% -> 98.4%, family-time 45.8% -> 75.8%, translation 0/24 -> 70.8%. Vs 15-min trained proof (880/0, 83.6%, median 260ms, p95 828ms): accuracy held and rose slightly over ~4x the asks — training gain is real, not a small-sample fluke.
 
 Honest fails/targets: **document still weak at 30.7% (96/313), below the 38.5% baseline — tonight's training target** (failure-mining for next LoRA round); median 262ms vs gate <=250ms FAIL; p95 910ms vs gate <=800ms FAIL. Thermal throttling late: GPU 58-61C through 2,160 asks, then 80.3C -> 86.6C peak, p95 climbed 815 -> 910ms while median held ~259-262ms — tail latency is heat, not model collapse. Accuracy gate >=75% PASS. Not a graduation/swap claim; speed/energy re-score + document-focused training next, swap only on HgX word.
+
+## Restart recovery — 2026-12-27 ET
+
+After a laptop restart, Unsloth Desktop was missing again
+(uninstall-after-restart issue observed repeatedly; cause not yet
+diagnosed and **not claimed fixed**). Reinstalled via winget:
+`UnslothAI.Unsloth` **v0.1.942-beta**, install location
+`E:\Unsloth Studio (Desktop)\Unsloth`.
+
+Trained LoRA model loaded
+(`Huihui-Qwen3.5-2B-abliterated.Q4_K_M.gguf__project-halo-jarvis-lora`).
+Context had reset to ~203k after restart; fixed back to **4096** and
+saved with **Always load with these settings**. Epic-speed profile
+restored: KV cache **q8_0**, speculative decoding **MTP**, **mlock**,
+**Vision on**.
+
+Monitor proof (2026-12-27 ~15:49 ET): **Ready, 4.1k context,
+VRAM 3.2/6.0 GiB, GPU 34 C, 7 W**, waiting for a request.
+
+Honest gaps: uninstall-after-restart root cause open; zero-click
+auto-load after reboot not yet proven; next voice stress run queued.

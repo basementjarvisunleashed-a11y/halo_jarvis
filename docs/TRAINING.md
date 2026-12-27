@@ -127,3 +127,24 @@ temporarily, and re-run, in order:
 
 If the gate fails: keep resident model, publish failure, adjust dataset
 or LR, retrain. Failures are logged, per the daily failures routine.
+
+## Restart recovery — 2026-12-27 ET
+
+After a laptop restart, Unsloth Desktop was missing again
+(uninstall-after-restart issue observed repeatedly; cause not yet
+diagnosed and **not claimed fixed**). Reinstalled via winget:
+`UnslothAI.Unsloth` **v0.1.942-beta**, install location
+`E:\Unsloth Studio (Desktop)\Unsloth`.
+
+Trained LoRA model loaded
+(`Huihui-Qwen3.5-2B-abliterated.Q4_K_M.gguf__project-halo-jarvis-lora`).
+Context had reset to ~203k after restart; fixed back to **4096** and
+saved with **Always load with these settings**. Epic-speed profile
+restored: KV cache **q8_0**, speculative decoding **MTP**, **mlock**,
+**Vision on**.
+
+Monitor proof (2026-12-27 ~15:49 ET): **Ready, 4.1k context,
+VRAM 3.2/6.0 GiB, GPU 34 C, 7 W**, waiting for a request.
+
+Honest gaps: uninstall-after-restart root cause open; zero-click
+auto-load after reboot not yet proven; next voice stress run queued.
