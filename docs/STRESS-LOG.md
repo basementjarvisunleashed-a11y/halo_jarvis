@@ -360,7 +360,7 @@ Ramp: warm 16:51:36 pacing 2000ms, rev 16:53:52 pacing 1000ms, full 16:57:36 pac
 
 Perfect 100% (12 features): ask-memory, make-miniapp, play-narrative, ble-lua-card, mic-lc3-aec, notifications-ancs, teleprompter, notes-transcription, pixel-avatar, miniapp-tuner-photo, ar-studio-sdk, subscription-rejected (46/46) — plus make-miniapp recovered from 47/49 in voice run. Weak named honestly: phone-mode 0/47, firmware-ota 0/47, wake-vad-stt-tts 0/47, video-pebble 7/47 (14.9%), map-compass 10/47 (21.3%), camera-vision 40/47 (85.1%), translation 40/47 (85.1%), battery-sensors 41/47 (87.2%). Several weak rows are probe-expectation/sim/roadmap classes, not live hardware — see docs/FEATURE-STRESS.md probe classes. Honest limits: Acer-measured gateway asks; Halo pairing/BLE mic/speaker/Narrative/map/OTA hardware still unproven. Next: speed test re-score (TTFT / tok/s / tokens-per-Wh vs anchors).
 
-## Dec 27 evening — training run 2 + pinnacle grade running
+## Dec 27 evening — training run 2 + pinnacle grade FINAL
 
 Already published above: trained voice 1h FINAL **967/0, 75.5%** and feature
 15m FINAL **939/0, 74.7%**. Hard-v4 dataset (2,400 train / 300 val) built
@@ -371,7 +371,30 @@ rising ~0.06 -> ~0.13 (overfit, named honestly). checkpoint-150 exported
 Q8_0 GGUF LoRA (~17 MB), loaded 4.1k context, VRAM ~2.9/6.0 GiB, first
 token ~170 ms, ~92 tok/s average generation early.
 
-**Pinnacle v2 15-min grade RUNNING** started 2026-12-27 19:37:13 ET,
-seed 1798400232, hours 0.25, log `D:\halo-pinnacle-stress.csv`, ramp warm
-2000ms text-only / rev 1000ms +vision / full 500ms all+memory. DONE line
-and per-category table will be appended triple-verified; no claim until then.
+Grade result below.
+
+## Night-2 checkpoint-150 pinnacle 15-min grade FINAL — regression, published honestly (2026-12-27 19:37:13 ET)
+
+**DONE asks 925 fails 0 skipped 0 accuracy 75.9% median 232ms p95 765ms max 926ms unique-prompts 909** · seed 1798400232 · log `D:\halo-pinnacle-stress.csv` · night-2 checkpoint-150 LoRA loaded proof only — **no resident swap**.
+
+Triple-verified: (1) per-category denominators sum to exactly 925; (2) correct 702/925 = 75.89% -> 75.9%; (3) checkpoints 240 -> 480 -> 720 asks, then 720 + 205 = DONE 925.
+
+Ramp/checkpoints: warm 19:37:13 pacing 2000ms, rev 19:38:44 pacing 1000ms, full 19:40:58 pacing 500ms. 240 asks 71.2% median 242ms p95 765ms GPU 54.6C/3,426MiB; 480 asks 72.5% 241/769ms 54.5C/3,393MiB; 720 asks 74.9% 233/765ms 54.4C/3,418MiB. GPU power/energy not in DONE line.
+
+| Category | Correct | Accuracy |
+|---|---:|---:|
+| ambiguous | 5/5 | 100% |
+| bench-unit | 24/73 | 32.9% |
+| document | 19/80 | 23.8% |
+| errand-price | 89/93 | 95.7% |
+| family-time | 76/90 | 84.4% |
+| geography | 0/1 | 0% |
+| json | 64/64 | 100% |
+| math | 131/139 | 94.2% |
+| memory | 16/16 | 100% |
+| reasoning | 94/127 | 74.0% |
+| translation | 3/24 | 12.5% |
+| vision-label | 56/70 | 80.0% |
+| vision-price | 125/143 | 87.4% |
+
+**Honest regression vs night-1 trained LoRA:** accuracy 83.6% (15-min) / 84.4% (1-hour) -> **75.9%** (-7.7 / -8.5 points). bench-unit collapsed 93.4%/94.7% -> **32.9%**; document 25.4%/30.7% -> **23.8%** (hard-v4 target missed); translation 70.8% -> **12.5%** (small sample, 3/24). Gains: family-time 71.6%/75.8% -> **84.4%**; errand-price 95.7%, math 94.2%, json/memory/ambiguous 100% held. **Speed improved and gates pass:** median **232ms <= 250ms PASS**, p95 **765ms <= 800ms PASS** (night-1 260/828 and 262/910 both failed). Accuracy gate >=75% passes narrowly; night-2 eval gate (>=85% overall, document >=60%) **FAILS**. Verdict: checkpoint-150 does **not** replace night-1; no swap. Next run needs far fewer steps / lower LR, eval from ~step 10, >=10 checkpoints incl. early, and bench/document replay rows to prevent catastrophic forgetting.

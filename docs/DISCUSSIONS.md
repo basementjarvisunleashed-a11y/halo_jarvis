@@ -33,3 +33,7 @@ DONE 967/0, 0 false wakes, TTFT 402/487ms, clause 446/546ms, stop 47/49ms, proxy
 ## Feature stress 15-min FINAL — all 20 features, 939 asks, 0 fails, 74.7%
 
 DONE 939/0, TTFT 191/468ms, complete 225/480ms, GPU 53C/36.76W/3,614MiB, seed 1798390295. Triple-verified per-feature in STRESS-LOG.md (asks sum 939 = 19x47+46; 701/939=74.7%; checkpoint 900+39). Perfect 100% on 12 features. Weak: phone-mode/firmware-ota/wake 0%, video-pebble 14.9%, map-compass 21.3%, camera-vision/translation 85.1%, battery-sensors 87.2% — several probe/sim/roadmap classes, not live hardware. Next: speed test re-score. Comment/discuss on GitHub Discussions.
+
+## Night-2 checkpoint-150 pinnacle grade FINAL — 925 asks, 0 fails, 75.9% (regression)
+
+DONE 925/0/0 skipped, median 232ms, p95 765ms, max 926ms, 909 unique, GPU ~54.5C/3,418MiB, seed 1798400232. Triple-verified: denominators sum 925; 702/925=75.9%; checkpoints 720+205=925. Honest regression vs night-1 83.6%/84.4%: bench-unit collapsed 94.7->32.9%, document 30.7->23.8%, translation 70.8->12.5%; family-time up 75.8->84.4%. Speed gates PASS (232<=250, 765<=800). Night-2 eval gate FAILS, no resident swap; night-1 remains champion. Comment/discuss on GitHub Discussions.

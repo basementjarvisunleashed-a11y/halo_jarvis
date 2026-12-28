@@ -72,9 +72,21 @@ Publish pass or fail to GitHub either way.
   batch 2048 / micro 512, reasoning budget 0, mlock, flash-attn on,
   Vision on, Always-load saved. Monitor: VRAM ~2.9/6.0 GiB, GPU ~36-44 C.
   Early serving first token ~170 ms, generation ~87-92 tok/s average.
-- **Pinnacle 15-min grade running** from 19:37:13 ET, seed 1798400232.
-  Result, voice/feature re-probe, and speed/energy re-score to be published
-  pass or fail. No resident swap without gate + HgX word.
+- **Pinnacle 15-min grade FINAL (19:37:13 ET, seed 1798400232): 925 asks /
+  0 fails / 0 skipped, 75.9% accuracy, median 232 ms, p95 765 ms, max
+  926 ms, 909 unique.** Triple-verified: denominators sum 925; correct
+  702/925 = 75.89% -> 75.9%; checkpoints 720 + 205 = 925. GPU ~54.4-54.6 C,
+  VRAM ~3,393-3,426 MiB at checkpoints.
+- **Gate verdict: FAIL, no swap.** Overall 75.9% < 85% gate and document
+  23.8% (19/80) < 60% gate. Regression vs night-1 (83.6% 15-min / 84.4%
+  1-hour): bench-unit 93.4%/94.7% -> 32.9% (24/73, collapsed),
+  translation 70.8% -> 12.5% (3/24), document 25.4%/30.7% -> 23.8%.
+  Gains: family-time -> 84.4% (76/90), errand-price 95.7%, math 94.2%.
+  Speed gates PASS: median 232 <= 250 ms, p95 765 <= 800 ms.
+  Night-1 adapter remains champion/rollback. Voice/feature re-probe and
+  speed/energy re-score still owed; next run: far fewer steps/lower LR,
+  eval from ~step 10, >=10 checkpoints incl. early, bench/document replay
+  rows against catastrophic forgetting.
 - Lessons: packing + short rows memorize fast; next run needs fewer steps
   or lower LR, eval from step ~10, keep >=10 checkpoints incl. early ones,
   and context 512 for speed (answers are <=53 chars).

@@ -16,6 +16,7 @@
 [![Voice stress](https://img.shields.io/badge/trained_LoRA_voice_1h-967_asks_0_fails_75.5%25-green)](docs/STRESS-LOG.md)
 [![Trained pinnacle](https://img.shields.io/badge/trained_LoRA_pinnacle_1h-3509_asks_0_fails_84.4%25-green)](docs/STRESS-LOG.md)
 [![Feature stress](https://img.shields.io/badge/feature_stress_15m-939_asks_0_fails_74.7%25-green)](docs/STRESS-LOG.md)
+[![Night-2 grade](https://img.shields.io/badge/night2_checkpoint150-925_asks_0_fails_75.9%25_regression-orange)](docs/STRESS-LOG.md)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 **[Website](https://basementjarvisunleashed-a11y.github.io/halo_jarvis/) ·
@@ -205,6 +206,7 @@ Every stress run, chronological, 100% transparent. Full log:
 | **Trained-model (loaded LoRA) pinnacle 1-hour FINAL** | 2026-12-26 18:30–19:30 | **3,509 / 0** | **262 ms** | **910 ms** | **84.4%** |
 | **Trained-model (loaded LoRA) Hey Jarvis voice 1-hour FINAL** | 2026-12-27 15:50–16:50 | **967 / 0** | **proxy 716 ms** | **proxy 873 ms** | **75.5%** |
 | **Feature stress 15-min FINAL (all 20, deep probes)** | 2026-12-27 16:51–17:06 | **939 / 0** | **complete 225 ms** | **complete 480 ms** | **74.7%** |
+| **Night-2 checkpoint-150 pinnacle 15-min grade FINAL** | 2026-12-27 19:37–19:52 | **925 / 0** | **232 ms** | **765 ms** | **75.9% (regression)** |
 | **Speed test re-score** | **after feature stress** | **queued** | **TTFT/tok/s** | **tokens/Wh** | **vs anchors** |
 
 Plus, in the full log: mock stress 8,252/0 (gateway only, labelled mock),
@@ -380,4 +382,4 @@ Hard-v4 dataset built and pushed: **2,400 train / 300 val** targeting measured f
 
 Run 2 (fresh LoRA, LR 5e-5, cap 300 steps) was **stopped at step 165/300** on 2026-12-27 evening: train loss **0.0000**, eval loss rising (~0.06 -> ~0.13) — memorization/overfitting again, honestly named. Earliest retained **checkpoint-150 exported as Q8_0 GGUF LoRA adapter (~17 MB)**, base stays separate, resident GGUF untouched. Loaded at **4096 context (4.1k), VRAM ~2.9/6.0 GiB**, KV q8_0, MTP, mlock, Vision on, Always-load saved. Early serving: first token ~170 ms, ~87-92 tok/s average generation.
 
-**Pinnacle 15-min grade RUNNING** from 2026-12-27 19:37:13 ET, seed 1798400232, log `D:\halo-pinnacle-stress.csv`. No accuracy claim until DONE; no resident swap without eval gate + HgX word. Gaps: eval gate, voice/feature re-probe, speed/energy re-score, Discussion post, Pages live re-fetch all owed.
+**Pinnacle 15-min grade FINAL: 925 asks / 0 fails, 75.9%, median 232 ms, p95 765 ms**, seed 1798400232 — triple-verified (denominators sum 925; 702/925 = 75.9%; checkpoints 720 + 205 = 925). **Honest regression** vs night-1 83.6%/84.4%: bench-unit collapsed to 32.9%, document 23.8%, translation 12.5%; family-time up to 84.4%. Speed gates pass (232 ≤ 250, 765 ≤ 800). Night-2 eval gate FAILS — **no resident swap**; night-1 adapter remains the trained champion. Full table: [docs/STRESS-LOG.md](docs/STRESS-LOG.md).
