@@ -52,3 +52,29 @@ pinnacle 15m + voice/feature probes. Pass: 0 fails, overall >= 85%,
 document >= 60%, phone/firmware/wake > 0% and rising, median <= 250 ms,
 p95 <= 800 ms, OCR 5/5. No resident swap without passing + HgX's word.
 Publish pass or fail to GitHub either way.
+
+## Run 2 outcome — stopped step 165/300 (2026-12-27)
+
+- Dataset downloaded to Acer `D:\halo-training\hard-v4\` (2,400 / 300 verified).
+- Training ran fresh LoRA from resident abliterated base, LR 5e-5, cap 300.
+  An early attempt was stopped at step 21/300 (45m45s elapsed, ETA ~10h —
+  too slow); the continued run reached **step 165/300 (55%) in 1h22m**,
+  epoch counter 33.00 (packing counts passes differently), tokens 630,729.
+- **Stopped deliberately at step 165:** train loss **0.0000**, grad norm
+  0.002, eval loss rising through the run (~0.06 at first eval to ~0.13 by
+  step ~150). Same memorization signature as run 1, caught earlier.
+  GPU ~57-59 C, VRAM 5.64/6 GiB during training.
+- Checkpoints retained: checkpoint-150, checkpoint-166, final (all loss
+  0.0000 shown). **checkpoint-150 (earliest) exported** GGUF LoRA adapter
+  Q8_0, ~17 MB, base separate; export finished successfully 2026-12-27
+  ~19:29 ET. Resident GGUF untouched; run-1 adapter kept as rollback.
+- Loaded for grading at **4096 context (4.1k)**, KV q8_0, MTP, slots 1,
+  batch 2048 / micro 512, reasoning budget 0, mlock, flash-attn on,
+  Vision on, Always-load saved. Monitor: VRAM ~2.9/6.0 GiB, GPU ~36-44 C.
+  Early serving first token ~170 ms, generation ~87-92 tok/s average.
+- **Pinnacle 15-min grade running** from 19:37:13 ET, seed 1798400232.
+  Result, voice/feature re-probe, and speed/energy re-score to be published
+  pass or fail. No resident swap without gate + HgX word.
+- Lessons: packing + short rows memorize fast; next run needs fewer steps
+  or lower LR, eval from step ~10, keep >=10 checkpoints incl. early ones,
+  and context 512 for speed (answers are <=53 chars).

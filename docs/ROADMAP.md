@@ -40,7 +40,7 @@ reviewed daily so they do not repeat.
   15-min 959/0 at 64%, **pinnacle 24 h FINAL 101,593/0 at 66.8%,
   median 197 ms, p95 745 ms** (triple-verified). Failed v1 published.
 
-## 🔨 Working on now (2026-12-25)
+## 🔨 Working on now (updated 2026-12-27)
 
 - **Pinnacle v2 ultimate 24-hour stress — FINAL** 2026-12-25 ~21:50 ET:
   101,593 asks / 0 fails / 0 skipped, 66.8% accuracy, median 197 ms,
@@ -106,3 +106,17 @@ Full chronological log with failures: [STRESS-LOG.md](STRESS-LOG.md).
 | Hey Jarvis voice 1-hour | queued next | per-stage | per-stage | gate ≥90% |
 
 @basementjarvisu · basementjarvisunleashed@gmail.com
+
+### Dec 27 update — trained model, run 2, grading
+
+- Trained LoRA (run 1): pinnacle 1h **3,509/0, 84.4%**; voice 1h **967/0,
+  75.5%**, proxy 716/873 ms, 0 false wakes; feature 15m **939/0, 74.7%**,
+  complete 225/480 ms. Weak: document 30.7%, phone/firmware/wake 0%,
+  map ~21%, video ~15%.
+- Hard-v4 dataset 2,400/300 built from those failures (no Hindi/Gujarati).
+- Training run 2 stopped step **165/300**, loss 0.0000, eval rising —
+  overfit caught; checkpoint-150 exported Q8_0, loaded 4.1k, VRAM ~2.9 GiB.
+- **Now:** pinnacle 15m grade running (19:37 ET, seed 1798400232), then
+  voice/feature re-probe + speed/energy re-score. No swap without gate +
+  HgX word. Physical Halo pairing/voice still the ballgame.
+

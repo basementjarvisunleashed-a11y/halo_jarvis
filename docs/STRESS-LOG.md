@@ -359,3 +359,19 @@ Ramp: warm 16:51:36 pacing 2000ms, rev 16:53:52 pacing 1000ms, full 16:57:36 pac
 | subscription-rejected | 46/46 | 100% |
 
 Perfect 100% (12 features): ask-memory, make-miniapp, play-narrative, ble-lua-card, mic-lc3-aec, notifications-ancs, teleprompter, notes-transcription, pixel-avatar, miniapp-tuner-photo, ar-studio-sdk, subscription-rejected (46/46) — plus make-miniapp recovered from 47/49 in voice run. Weak named honestly: phone-mode 0/47, firmware-ota 0/47, wake-vad-stt-tts 0/47, video-pebble 7/47 (14.9%), map-compass 10/47 (21.3%), camera-vision 40/47 (85.1%), translation 40/47 (85.1%), battery-sensors 41/47 (87.2%). Several weak rows are probe-expectation/sim/roadmap classes, not live hardware — see docs/FEATURE-STRESS.md probe classes. Honest limits: Acer-measured gateway asks; Halo pairing/BLE mic/speaker/Narrative/map/OTA hardware still unproven. Next: speed test re-score (TTFT / tok/s / tokens-per-Wh vs anchors).
+
+## Dec 27 evening — training run 2 + pinnacle grade running
+
+Already published above: trained voice 1h FINAL **967/0, 75.5%** and feature
+15m FINAL **939/0, 74.7%**. Hard-v4 dataset (2,400 train / 300 val) built
+from those failures — see TRAINING-NIGHT2.md.
+
+Training run 2 stopped at **step 165/300**, train loss 0.0000, eval loss
+rising ~0.06 -> ~0.13 (overfit, named honestly). checkpoint-150 exported
+Q8_0 GGUF LoRA (~17 MB), loaded 4.1k context, VRAM ~2.9/6.0 GiB, first
+token ~170 ms, ~92 tok/s average generation early.
+
+**Pinnacle v2 15-min grade RUNNING** started 2026-12-27 19:37:13 ET,
+seed 1798400232, hours 0.25, log `D:\halo-pinnacle-stress.csv`, ramp warm
+2000ms text-only / rev 1000ms +vision / full 500ms all+memory. DONE line
+and per-category table will be appended triple-verified; no claim until then.

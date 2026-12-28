@@ -373,3 +373,11 @@ Vs pre-training voice 1h (2026-12-25, 770/0, 68.8%, proxy 736/905 ms): accuracy 
 **DONE asks 939 fails 0 accuracy 74.7%** · seed 1798390295 · log `D:\halo-feature-stress.csv`. TTFT **191/468 ms** · complete **225/480 ms** · GPU **53 °C / 36.76 W / 3,614 MiB**. Triple-verified: per-feature denominators sum to exactly 939 (19x47 + 46); correct 701/939 = 74.65% -> 74.7%; checkpoint 900 asks at 17:06 + 39 = DONE 939.
 
 Perfect 100% on 12 features incl. ask-memory, make-miniapp, play-narrative, ble-lua-card, mic-lc3-aec, notifications-ancs, teleprompter, notes-transcription, pixel-avatar, miniapp-tuner-photo, ar-studio-sdk, subscription-rejected. Weak named: phone-mode 0/47, firmware-ota 0/47, wake-vad-stt-tts 0/47, video-pebble 7/47 (14.9%), map-compass 10/47 (21.3%), camera-vision 40/47, translation 40/47, battery-sensors 41/47 — several are probe/sim/roadmap classes, not live hardware. Full per-feature table in [docs/STRESS-LOG.md](docs/STRESS-LOG.md). Next: speed test re-score.
+
+## Training run 2 — stopped at step 165/300, checkpoint-150 grading (2026-12-27)
+
+Hard-v4 dataset built and pushed: **2,400 train / 300 val** targeting measured failures (document 30.7%, phone-mode 0%, firmware-ota 0%, wake-vad-stt-tts 0%, map-compass ~21%, video-pebble ~15%, reasoning 75.1%, family-time 75.8%); zero Hindi/Gujarati rows, zero train/val overlap — see [docs/TRAINING-NIGHT2.md](docs/TRAINING-NIGHT2.md).
+
+Run 2 (fresh LoRA, LR 5e-5, cap 300 steps) was **stopped at step 165/300** on 2026-12-27 evening: train loss **0.0000**, eval loss rising (~0.06 -> ~0.13) — memorization/overfitting again, honestly named. Earliest retained **checkpoint-150 exported as Q8_0 GGUF LoRA adapter (~17 MB)**, base stays separate, resident GGUF untouched. Loaded at **4096 context (4.1k), VRAM ~2.9/6.0 GiB**, KV q8_0, MTP, mlock, Vision on, Always-load saved. Early serving: first token ~170 ms, ~87-92 tok/s average generation.
+
+**Pinnacle 15-min grade RUNNING** from 2026-12-27 19:37:13 ET, seed 1798400232, log `D:\halo-pinnacle-stress.csv`. No accuracy claim until DONE; no resident swap without eval gate + HgX word. Gaps: eval gate, voice/feature re-probe, speed/energy re-score, Discussion post, Pages live re-fetch all owed.
