@@ -37,3 +37,7 @@ DONE 939/0, TTFT 191/468ms, complete 225/480ms, GPU 53C/36.76W/3,614MiB, seed 17
 ## Night-2 checkpoint-150 pinnacle grade FINAL — 925 asks, 0 fails, 75.9% (regression)
 
 DONE 925/0/0 skipped, median 232ms, p95 765ms, max 926ms, 909 unique, GPU ~54.5C/3,418MiB, seed 1798400232. Triple-verified: denominators sum 925; 702/925=75.9%; checkpoints 720+205=925. Honest regression vs night-1 83.6%/84.4%: bench-unit collapsed 94.7->32.9%, document 30.7->23.8%, translation 70.8->12.5%; family-time up 75.8->84.4%. Speed gates PASS (232<=250, 765<=800). Night-2 eval gate FAILS, no resident swap; night-1 remains champion. Comment/discuss on GitHub Discussions.
+
+## Pinnacle 1-hour failure-mining FINAL — 3,706 asks, 0 fails, 76.7%
+
+DONE 3706/0/0 skipped, median 227ms, p95 758ms, max 2808ms, 3642 unique, GPU ~50-55.4C/3,439-3,501MiB, seed 1798401488. Triple-verified: denominators sum 3,706; 2842/3706=76.7%; checkpoints 3600+106=3706. Loaded-model identity uncertain — numbers track night-2 checkpoint-150, not claimed as night-1. Targets: bench-unit 25.8% (79/306), document 22.7% (68/299), translation 8.3% (2/24), vision-label 77.5%. Speed gates PASS. Comment/discuss on GitHub Discussions.

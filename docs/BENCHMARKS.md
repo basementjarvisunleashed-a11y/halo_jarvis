@@ -262,3 +262,32 @@ Ramp/checkpoints: warm 19:37:13 pacing 2000ms, rev 19:38:44 pacing 1000ms, full 
 | vision-price | 125/143 | 87.4% |
 
 **Honest regression vs night-1 trained LoRA:** accuracy 83.6% (15-min) / 84.4% (1-hour) -> **75.9%** (-7.7 / -8.5 points). bench-unit collapsed 93.4%/94.7% -> **32.9%**; document 25.4%/30.7% -> **23.8%** (hard-v4 target missed); translation 70.8% -> **12.5%** (small sample, 3/24). Gains: family-time 71.6%/75.8% -> **84.4%**; errand-price 95.7%, math 94.2%, json/memory/ambiguous 100% held. **Speed improved and gates pass:** median **232ms <= 250ms PASS**, p95 **765ms <= 800ms PASS** (night-1 260/828 and 262/910 both failed). Accuracy gate >=75% passes narrowly; night-2 eval gate (>=85% overall, document >=60%) **FAILS**. Verdict: checkpoint-150 does **not** replace night-1; no swap. Next run needs far fewer steps / lower LR, eval from ~step 10, >=10 checkpoints incl. early, and bench/document replay rows to prevent catastrophic forgetting.
+
+## Pinnacle 1-hour failure-mining FINAL (2026-12-27 19:58:08 ET)
+
+**DONE asks 3706 fails 0 skipped 0 accuracy 76.7% median 227ms p95 758ms max 2808ms unique-prompts 3642** · seed 1798401488 · log `D:\halo-pinnacle-stress.csv`.
+
+**Loaded-model identity uncertain:** numbers track the night-2 checkpoint-150 grade (75.9%, median 232ms, bench-unit 32.9%, document 23.8%), not the night-1 champion (84.4%, bench-unit 94.7%). This run is **not claimed as night-1**; identity must be confirmed from the loaded model name before any champion comparison. No resident swap.
+
+Triple-verified: (1) per-category denominators sum to exactly 3,706; (2) correct 2,842/3,706 = 76.69% -> 76.7%; (3) checkpoints 240 -> 480 -> ... -> 3,600 asks, then 3,600 + 106 = DONE 3,706.
+
+Ramp/checkpoints: warm 19:58:08 pacing 2000ms, rev 20:04:09 pacing 1000ms, full 20:13:09 pacing 500ms. 240 asks 75% median 367ms p95 737ms GPU 50C/3,453MiB; 960 asks 74.4% 241/761ms; 1,920 asks 75.8% 232/759ms; 3,600 asks 76.6% 227/758ms GPU 52.2C/3,449MiB. GPU ~50-55.4C, VRAM ~3,439-3,501MiB throughout; power/energy not in DONE line.
+
+| Category | Correct | Accuracy |
+|---|---:|---:|
+| ambiguous | 5/5 | 100% |
+| bench-unit | 79/306 | 25.8% |
+| document | 68/299 | 22.7% |
+| errand-price | 371/390 | 95.1% |
+| family-time | 287/370 | 77.6% |
+| geography | 0/1 | 0% |
+| json | 254/254 | 100% |
+| math | 589/629 | 93.6% |
+| memory | 64/64 | 100% |
+| reasoning | 404/494 | 81.8% |
+| translation | 2/24 | 8.3% |
+| vision-label | 224/289 | 77.5% |
+| vision-price | 495/581 | 85.2% |
+
+**Next-training targets (failure-mining verdict):** bench-unit **25.8% (79/306)** and document **22.7% (68/299)** are the dominant failure mass (227 + 231 wrong); translation **8.3% (2/24, small sample)**; vision-label **77.5% (224/289)**; family-time 77.6%, reasoning 81.8%. Held strong: ambiguous/json/memory 100%, errand-price 95.1%, math 93.6%, vision-price 85.2%. Speed gates pass: median **227ms <= 250ms**, p95 **758ms <= 800ms**. Next dataset must replay bench-unit/document at scale to prevent catastrophic forgetting, with far fewer steps / lower LR and early checkpoints retained.
+
